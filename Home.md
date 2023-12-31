@@ -1,5 +1,5 @@
-I will provide an example and specifications for the classes defined in this library.
-
+I will provide an example and specifications for the classes defined in this library.  
+[日本語](https://github.com/Houzkin/TreeStructure/wiki/Home_ja)
 # Contents
 * TreeStructures;
   + Example of use
