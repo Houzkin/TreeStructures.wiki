@@ -1,10 +1,12 @@
 このライブラリで定義されているクラスの使用例と仕様について説明します。
+ver-1.3.0
 # 目次
-* 使用例
+## overview
   + ツリー構造の構築
   + ツリーノードの操作
   + 非ツリー構造をラップする
 
+## 仕様・詳細
 * TreeStructures;
   + TreeNodeBase
   + GeneralTreeNode
