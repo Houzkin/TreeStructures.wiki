@@ -43,6 +43,8 @@ public static　partial class SampleA {
         Console.WriteLine(A.ToTreeDiagram(x => $"Name:{x.Name},Height:{x.Height()},Depth:{x.Depth()},NodeIndex:{x.NodeIndex()}"));
 
 ```
+![screenshot 14](https://github.com/Houzkin/TreeStructures/assets/12586097/7fa63230-1aea-49ba-8b3a-ce2c80954776)
+
 ノードを移動させるには、AddChildによって指定したノードの子ノードとして追加できます。  
 ただし、ノードが循環する、または兄弟ノードと重複する場合は追加できません。
 ```c#
@@ -61,6 +63,10 @@ public static　partial class SampleA {
         A.Disassemble();
 
 ```
+![screenshot 15](https://github.com/Houzkin/TreeStructures/assets/12586097/d25c0635-f69d-4938-98ca-9f43861746d4)
+![screenshot 16](https://github.com/Houzkin/TreeStructures/assets/12586097/a8281e22-f29b-4cd1-9fca-933c99cbc311)
+
+
 ノードインデックスを使用する例とAssembleAsNAryTreeメソッドを使用する例
 ```c#
         Console.WriteLine("Assembling from a Dictionary with specified indices.");
@@ -123,6 +129,9 @@ public static　partial class SampleA {
     }
 }
 ```
+![screenshot 17](https://github.com/Houzkin/TreeStructures/assets/12586097/77e20cb8-e0a1-425f-8414-eff4c0ca435f)
+![screenshot 18](https://github.com/Houzkin/TreeStructures/assets/12586097/0ce9c71f-aea5-4f1b-a848-73ab83585e88)
+
 # AddChild,RemoveChildの戻り値
 ノードの追加メソッドの戻り値はSelf、削除メソッドの戻り値は削除された子ノードが返ってきます。  
 
