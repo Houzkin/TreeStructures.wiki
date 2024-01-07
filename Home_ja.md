@@ -2,11 +2,11 @@
 ver-1.4.x
 # 目次
 * Useage
-  + [ツリー構造の構築](Useage/AssembleTreeSample_ja.md)
-  + [ObservableTreeNodeのイベント通知](Useage/NotificationStructureChanged_ja.md)
-  + [NaryTreeの構築](Useage/AssembleNaryTreeSample_ja.md)
-  + [Wrapper](Useage/WrapperSample_ja.md)
-  + [DisposableWrapper](Useage/DisposableWrapperSample_ja.md)
+  + [ツリー構造の構築](https://github.com/Houzkin/TreeStructures/wiki/AssembleTreeSample_ja)
+  + [ObservableTreeNodeのイベント通知](https://github.com/Houzkin/TreeStructures/wiki/NotificationStructureChanged_ja)
+  + [NaryTreeの構築](https://github.com/Houzkin/TreeStructures/wiki/AssembleNaryTreeSample_ja)
+  + [Wrapper](https://github.com/Houzkin/TreeStructures/wiki/rapperSample_ja)
+  + [DisposableWrapper](https://github.com/Houzkin/TreeStructures/wiki/DisposableWrapperSample_ja)
   + 拡張メソッド
       * 列挙
       * 移動
@@ -19,7 +19,7 @@ ver-1.4.x
   + TreeNodeBaseの継承
   + CompositeWrapperの継承
 * 周辺オブジェクト
-  + [ResultWithValue](Useage/ResultWithValue_ja.md)
+  + [ResultWithValue](https://github.com/Houzkin/TreeStructures/wiki/ResultWithValue_ja)
   + UniqueOperationExcuter
 * 定義済みTree
   + DateTimeTree
