@@ -1,6 +1,6 @@
 # Example of Wrapping an Object that Does Not Implement ITreeNode
 
-Define the source object.
+ソースとなる階層構造をなすオブジェクト
 ```c#
 public class OtherHierarchy{
 
@@ -20,7 +20,7 @@ public class ObservableOtherHierarchy : OtherHierarchy{
 }
 ```
 　　
-Define the wrapper.
+階層構造をなすオブジェクトのラッパーを定義
 ```c#
 public class OtherHierarchyWrapper : HierarchyWrapper<OtherHierarchy, OtherHierarchyWrapper> {
 
@@ -35,7 +35,7 @@ public class OtherHierarchyWrapper : HierarchyWrapper<OtherHierarchy, OtherHiera
 	public string SourceName => Source.Name;
 }
 ```
-Assemble and wrap an object with a hierarchical structure from a Dictionary.
+Dictionaryから階層構造を組み立てて、ラップしてみます。
 ```c#
 internal class SampleD {
 	public static void Method(){
@@ -58,7 +58,7 @@ internal class SampleD {
 
 ```
 
-To synchronize with the hierarchical structure that serves as the source, convert it to an Observable collection, as the collection needs to be observable.
+ソースとなる階層構造と連動させるにはコレクションがObservableである必要があるため変換します。
 ```c#
 		//Assemble Observable Hierarchy object
 		var obvableRt = wrapRt.Convert(x => new ObservableOtherHierarchy(x.SourceName), (p, c) => p.Nests.Add(c));
@@ -84,7 +84,7 @@ To synchronize with the hierarchical structure that serves as the source, conver
 ```
 
 
-The wrapped descendant nodes are lazily evaluated.
+ラッピングする子孫ノードは遅延評価されます。
 ```c#
 	public static void Method2(){
 		var root = "ABCDEFG".ToCharArray().Select(x=>x.ToString())
@@ -97,6 +97,7 @@ The wrapped descendant nodes are lazily evaluated.
 		Console.WriteLine(root.ToTreeDiagram(x => x.Name));
 	}
 ```
-# Wrapping an Object Implementing ITreeNode
+# ITreeNodeを実装しているオブジェクトのラッピング
 
-When wrapping a node implementing ITreeNode, you can use TreeNodeWrapper. This eliminates the need to override the `SourceChildren` property. There are no other differences.
+ITreeNodeを実装しているノードをラップする場合はTreeNodeWrapperを使用できます。  
+`SourceChildren`プロパティをoverrideする手間を省けます。それ以外に違いはありません。
