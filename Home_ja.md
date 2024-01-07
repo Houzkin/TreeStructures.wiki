@@ -2,11 +2,11 @@
 ver-1.4.x
 # 目次
 * Useage
-  + [ツリー構造の構築](AssembleTreeSample_ja)
-  + [ObservableTreeNodeのイベント通知](NotificationStructureChanged_ja)
-  + [NaryTreeの構築](AssembleNaryTreeSample_ja)
-  + [Wrapper](WrapperSample_ja)
-  + [DisposableWrapper](DisposableWrapperSample_ja)
+  + [ツリー構造の構築](Useage/AssembleTreeSample_ja.md)
+  + [ObservableTreeNodeのイベント通知](Useage/NotificationStructureChanged_ja.md)
+  + [NaryTreeの構築](Useage/AssembleNaryTreeSample_ja.md)
+  + [Wrapper](Useage/WrapperSample_ja.md)
+  + [DisposableWrapper](Useage/DisposableWrapperSample_ja.md)
   + 拡張メソッド
       * 列挙
       * 移動
