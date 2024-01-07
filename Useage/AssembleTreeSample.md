@@ -43,6 +43,8 @@ public static　partial class SampleA {
         Console.WriteLine(A.ToTreeDiagram(x => $"Name:{x.Name},Height:{x.Height()},Depth:{x.Depth()},NodeIndex:{x.NodeIndex()}"));
 
 ```
+![screenshot 14](https://github.com/Houzkin/TreeStructures/assets/12586097/7fa63230-1aea-49ba-8b3a-ce2c80954776)
+
 For moving nodes, you can use the `AddChild`method to add a node as a child node of another node.  
 However, it is not possible to add nodes if there is a cyclic relationship or if there are duplicate sibling nodes.
 ```c#
@@ -61,6 +63,9 @@ However, it is not possible to add nodes if there is a cyclic relationship or if
         A.Disassemble();
 
 ```
+![screenshot 15](https://github.com/Houzkin/TreeStructures/assets/12586097/d25c0635-f69d-4938-98ca-9f43861746d4)
+![screenshot 16](https://github.com/Houzkin/TreeStructures/assets/12586097/a8281e22-f29b-4cd1-9fca-933c99cbc311)
+
 Example of using `NodeIndex` and `AssembleAsNAryTree`method.
 ```c#
         Console.WriteLine("Assembling from a Dictionary with specified indices.");
@@ -123,6 +128,8 @@ Example of using `NodeIndex` and `AssembleAsNAryTree`method.
     }
 }
 ```
+![screenshot 17](https://github.com/Houzkin/TreeStructures/assets/12586097/77e20cb8-e0a1-425f-8414-eff4c0ca435f)
+![screenshot 18](https://github.com/Houzkin/TreeStructures/assets/12586097/0ce9c71f-aea5-4f1b-a848-73ab83585e88)
 # AddChild,RemoveChil Return Values
 
 The return value of the node's `AddChild` method is Self, and the return value of the `RemoveChild` method is the removed child node.

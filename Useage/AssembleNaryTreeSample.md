@@ -55,6 +55,7 @@ Therefore, you can use the following overload that takes the required indices as
         Console.WriteLine(assembledRoot.ToTreeDiagram(x => $"[{x.Name}]"));
         Console.WriteLine($"Inorder:{string.Join(",", assembledRoot.Inorder().Select(x => x.Name))}");
 ```
+![screenshot 26](https://github.com/Houzkin/TreeStructures/assets/12586097/cf8e83a8-8d13-468c-a4b2-c4883d59bb66)
 
 For comparison, let's convert it to `GeneralTree`.
 ```c#
@@ -67,4 +68,6 @@ For comparison, let's convert it to `GeneralTree`.
     }
 }
 ```
+![screenshot 27](https://github.com/Houzkin/TreeStructures/assets/12586097/6aa46167-44b9-442d-bf45-c17376dd734b)
+
 The tree display is the same, but in the case of `GeneralTree`, it cannot reproduce the state where `Left` is null, so it cannot replicate the order of Inorder.

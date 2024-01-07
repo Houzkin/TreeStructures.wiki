@@ -4,11 +4,11 @@ ver 1.4.x
 [日本語](https://github.com/Houzkin/TreeStructure/wiki/Home_ja)
 # Table of Contents
 * Usage
-  + [Building a Tree Structure](AssembleTreeSample)
-  + [Event Notification with ObservableTreeNode](NotificationStructureChanged)
-  + [Constructing an N-ary Tree](AssembleNaryTreeSample)
-  + [Wrapper](WrapperSample)
-  + [DisposableWrapper](DisposableWrapperSample)
+  + [Building a Tree Structure](Useage/AssembleTreeSample)
+  + [Event Notification with ObservableTreeNode](Useage/NotificationStructureChanged)
+  + [Constructing an N-ary Tree](Useage/AssembleNaryTreeSample)
+  + [Wrapper](Useage/WrapperSample)
+  + [DisposableWrapper](Useage/DisposableWrapperSample)
   + Extension Methods
       * Enumeration
       * Movement

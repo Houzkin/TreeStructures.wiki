@@ -64,6 +64,9 @@ public static class SampleB {
 In addition to the information common to all nodes, if there are changes in ancestor nodes, <font color="DeepPink">IsAncestorChanged = true</font> and AncestorInfo are stored. If there are changes in descendant nodes, <font color="DodgerBlue">IsDescendantChanged = true</font> and DescendantInfo are stored.
 
 ## Notification on Deletion
+![screenshot 19](https://github.com/Houzkin/TreeStructures/assets/12586097/0f1b8dbb-b48d-4400-a863-373a157c2c39)
+![screenshot 21](https://github.com/Houzkin/TreeStructures/assets/12586097/06be3df0-389f-42c4-a7aa-a3b01e9dad5c)
+![screenshot 20](https://github.com/Houzkin/TreeStructures/assets/12586097/df7794dd-756f-45c5-a4ac-c625c6955e85)  
 
 Nodes A and B, nodes C, E, F, G, nodes D, H, I have the same notification content.
 
@@ -72,14 +75,20 @@ Nodes A and B, nodes C, E, F, G, nodes D, H, I have the same notification conten
 Detached **Nodes D, H, I:** <font color="DeepPink">IsAncestorChanged is true</font>, and AncestorInfo is displayed.
 
 ## Notification on Addition
-Next, add the previously deleted node D as a child node of node E.
+Next, add the previously deleted node D as a child node of node E.  
+![screenshot 23](https://github.com/Houzkin/TreeStructures/assets/12586097/d50a34da-0eee-49d7-b737-fd035240d272)
+
+![screenshot 22](https://github.com/Houzkin/TreeStructures/assets/12586097/8ca82d3b-ed48-48eb-99d5-8f86df7434ab)  
 
 **Nodes A, B, E:** Since there are changes in descendants, <font color="DodgerBlue">IsDescendantChanged is true</font>,  
 **Nodes C, F, G:** Both are false,  
 **Nodes D, H, I:** Since there are changes in ancestors, <font color="DeepPink">IsAncestorChanged is true</font>.
 
 ## Notification on Movement
-Move node E to be a child node of node C.
+Move node E to be a child node of node C.  
+![screenshot 25](https://github.com/Houzkin/TreeStructures/assets/12586097/683a60cb-1e8c-42c8-b48f-90835e5f4fb6)
+
+![screenshot 24](https://github.com/Houzkin/TreeStructures/assets/12586097/27665b29-92a1-47c3-97ae-23383738de3c)
 
 Viewing the entire tree (node A), node E moved within the tree, so TreeAction is <font color="MediumSeaGreen">Move</font>.  
 Viewing from node B, it moved away from the SubTree, so SubTreeAction is <font color="MediumPurple">Deviate</font>.  
