@@ -98,4 +98,8 @@ internal class SampleE {
 	}
 }
 ```
+![screenshot 31](https://github.com/Houzkin/TreeStructures/assets/12586097/e9615c5c-a2e4-4d93-8db0-3a35ad495af8)
+![screenshot 32](https://github.com/Houzkin/TreeStructures/assets/12586097/b3369cb8-0270-40b2-8357-71f7a1e34b08)
+
+
 破棄されたWrapperノードはソースとの連動も停止します。
