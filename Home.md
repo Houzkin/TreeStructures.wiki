@@ -21,7 +21,7 @@ ver 1.4.x
   + Inheriting from TreeNodeBase
   + Inheriting from CompositeWrapper
 * Peripheral Objects
-  + ResultWithValue
+  + [ResultWithValue](https://github.com/Houzkin/TreeStructures/wiki/ResultWithValue)
   + UniqueOperationExcuter
 * Predefined Trees
   + DateTimeTree

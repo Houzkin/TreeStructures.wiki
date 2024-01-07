@@ -17,7 +17,7 @@ ver-1.4.x
       * 組立
 * 継承
   + TreeNodeBaseの継承
-  + CompositeWrapperの継承
+  + HierarchyWrapperの継承
 * 周辺オブジェクト
   + [ResultWithValue](https://github.com/Houzkin/TreeStructures/wiki/ResultWithValue_ja)
   + UniqueOperationExcuter
