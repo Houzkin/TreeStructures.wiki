@@ -86,7 +86,7 @@ node A,B、node C,E,F,G、node D,H,I はそれぞれ同じ通知内容になっ�
 **node D,H,I** は祖先に変更があったので <font color="DeepPink">IsAncestorChanged が true</font> です。  
 
 ## 移動時の通知
-node E を node C の子ノードに移動します。
+node E を node C の子ノードに移動します。  
 ![screenshot 25](https://github.com/Houzkin/TreeStructures/assets/12586097/683a60cb-1e8c-42c8-b48f-90835e5f4fb6)
 
 ![screenshot 24](https://github.com/Houzkin/TreeStructures/assets/12586097/27665b29-92a1-47c3-97ae-23383738de3c)
@@ -97,4 +97,4 @@ node E を node C の子ノードに移動します。
 node B から見てSubTreeから離れたので SubTreeAction は <font color="MediumPurple">Deviate</font>  
 node C から見てSubTree外から加わったので SubTreeAction は <font color="OrangeRed">Join</font>  
 
-ツリー内の移動なのでnode E,D,H,Iから見て <font color="Red">RootWasChanged は False</font> となります。
+ツリー内の移動なのでnode E,D,H,Iから見て <font color="Red">IsRootChanged は False</font> となります。
