@@ -43,16 +43,17 @@ NAryTreeNodeはGeneralTreeNodeと違い、既に用意された枝に要素を�
         Console.WriteLine($"Inorder:{string.Join(",", convertedRoot.Inorder().Select(x => x.Name))}");
 
         Console.WriteLine("\nConvert the value of each node into a node map represented by a Dictionary and assemble them.");
-		//Convert to a Dictionary with NodeIndex as the key.
-		var dic = A.ToNodeMap(x => x.Name);
-		//Assemble using NodeIndex.
-		var assembledRoot = dic.AssembleTree(
+	//Convert to a Dictionary with NodeIndex as the key.
+	var dic = A.ToNodeMap(x => x.Name);
+	//Assemble using NodeIndex.
+	var assembledRoot = dic.AssembleTree(
             x => new NamedBinaryNode() { Name = x },
             (i, p, c) => p.SetChild(i, c));
 
         Console.WriteLine(assembledRoot.ToTreeDiagram(x => $"[{x.Name}]"));
         Console.WriteLine($"Inorder:{string.Join(",", assembledRoot.Inorder().Select(x => x.Name))}");
 ```
+![screenshot 26](https://github.com/Houzkin/TreeStructures/assets/12586097/cf8e83a8-8d13-468c-a4b2-c4883d59bb66)
 
 比較のためGeneralTreeへ変換してみます。
 ```c#
@@ -65,4 +66,6 @@ NAryTreeNodeはGeneralTreeNodeと違い、既に用意された枝に要素を�
     }
 }
 ```
+![screenshot 27](https://github.com/Houzkin/TreeStructures/assets/12586097/6aa46167-44b9-442d-bf45-c17376dd734b)
+
 ツリーの表示は同じですがGeneral Treeの場合はLeftがnullの状態というのを再現できないのでInorderの順序も再現できません。
