@@ -135,11 +135,11 @@ public static　partial class SampleA {
 # AddChild,RemoveChildの戻り値
 ノードの追加メソッドの戻り値はSelf、削除メソッドの戻り値は削除された子ノードが返ってきます。  
 
-拡張メソッドのTry(Add|Remove)Childメソッドの場合、
-正常に追加された => true, self
-既に追加済みまたは、追加できなかった => false, child
-
-正常に削除された => true, child
-コレクションに存在しないまたは、削除できなかった => false, self
+拡張メソッドのTry(Add|Remove)Childメソッドの場合、  
+正常に追加された => true, self  
+既に追加済みまたは、追加できなかった => false, child  
+  
+正常に削除された => true, child  
+コレクションに存在しないまたは、削除できなかった => false, self  
 
 TryRemoveOwnメソッドでは何れもselfが返ってきます。
