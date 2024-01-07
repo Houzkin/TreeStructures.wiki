@@ -19,7 +19,7 @@ ver-1.4.x
   + TreeNodeBaseの継承
   + CompositeWrapperの継承
 * 周辺オブジェクト
-  + ResultWithValue
+  + [ResultWithValue](Useage/ResultWithValue_ja.md)
   + UniqueOperationExcuter
 * 定義済みTree
   + DateTimeTree
