@@ -57,6 +57,8 @@ internal class SampleD {
 		Console.WriteLine(wrapRt.ToTreeDiagram(x => x.SourceName));
 
 ```
+![screenshot 28](https://github.com/Houzkin/TreeStructures/assets/12586097/44f2b69b-a299-4de5-a077-f2fb8c0eb8be)
+
 
 ソースとなる階層構造と連動させるにはコレクションがObservableである必要があるため変換します。
 ```c#
@@ -82,6 +84,7 @@ internal class SampleD {
 	}
 }
 ```
+![screenshot 29](https://github.com/Houzkin/TreeStructures/assets/12586097/5ac165d4-7b7e-4764-91d8-95b9aa5c43bc)
 
 
 ラッピングする子孫ノードは遅延評価されます。
@@ -97,6 +100,8 @@ internal class SampleD {
 		Console.WriteLine(root.ToTreeDiagram(x => x.Name));
 	}
 ```
+![screenshot 30](https://github.com/Houzkin/TreeStructures/assets/12586097/b7a06ee7-f239-445e-b727-45a013592fb5)
+
 # ITreeNodeを実装しているオブジェクトのラッピング
 
 ITreeNodeを実装しているノードをラップする場合はTreeNodeWrapperを使用できます。  
