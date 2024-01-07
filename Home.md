@@ -17,12 +17,13 @@ ver 1.4.x
       * Determination
       * Conversion
       * Assembly
-* Inheritance
-  + Inheriting from TreeNodeBase
-  + Inheriting from CompositeWrapper
+* Internal Design and Inheritance
+  + TreeNodeBase
+  + HierarchyWrapper
 * Peripheral Objects
   + [ResultWithValue](https://github.com/Houzkin/TreeStructures/wiki/ResultWithValue)
-  + UniqueOperationExcuter
+  + [UniqueOperationExcuter](https://github.com/Houzkin/TreeStructures/wiki/UniqueOperationExecutor)
+  + ImitableCollection
 * Predefined Trees
   + DateTimeTree
   + ObservedPropertyTree

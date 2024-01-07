@@ -1,0 +1,39 @@
+# UniqueOperationExcutor
+
+A class to prevent recursive calls or duplicates for specified operations.
+```c#
+public class UniqueOperationExecutor{
+
+    public void Register(string key, Action action){ }
+
+    public IDisposable ExecuteUnique(string key){ }
+
+    public IDisposable LateEvalute<TProp>(string key, Func<TProp> getPropertyValue){ }
+
+    public IDisposable ExecuteUnique(Action operation){ }
+}
+```
+
+Use Register to set a key and the corresponding operation.   
+By disposing the IDisposable returned by the method, the operation is executed when the last IDisposable is disposed.
+
+LateEvaluate is executed only when the method is first called and when the last IDisposable is disposed, and the value of getPropertyValue is different.
+
+In addition, the ExecuteUnique(Action operation) method is provided as a method that does not require prior registration.   
+There is no need to set a key; instead, it is identified by the value of `operation.Method.MetadataToken`.
+
+# StructureChangedEventExecutor
+An object responsible for notifying changes in the tree structure.
+```c#
+public sealed class StructureChangedEventExecutor<TNode> : UniqueOperationExecutor
+where TNode : class, IObservableTreeNode<TNode>{
+
+    public StructureChangedEventExecutor(TNode node){ }
+
+    public IDisposable LateEvaluateTree(){ }
+
+}
+```
+LateEvaluateTree, like LateEvaluate, issues change notifications when the tree structure changes, but only when it is first called and when the last IDisposable is disposed.
+# Where used
+[ObservableGeneralTreeNode](https://github.com/Houzkin/TreeStructures/blob/master/src/TreeStructure/TreeNode/ObservableGeneralTreeNode.cs)
