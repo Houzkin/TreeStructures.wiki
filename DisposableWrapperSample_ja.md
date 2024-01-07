@@ -1,11 +1,11 @@
-# DisposableWrapper Sample
+# DisposableWrapperサンプル
 
-DisposableWrapper disposes all descendant nodes when it is disposed.  
-It also overrides the `HandleRemovedChild` method, calling the Dispose method for removed child nodes as well.  
-This allows handling resource release in derived classes by overriding `protected void Dispose(bool disposing)`.
+DisposableWrapperはDisposeされることで子孫ノードも含めてDisposeされます。  
+また、`HandleRemovedChild`メソッドをoverrideしており、削除された子ノードに対してもDisposeメソッドを呼び出しています。  
+これにより、派生先でリソースの開放が必要な場合でも、`protected void Dispose(bool disposing)`をoverrideすることで対処可能です。
 
-Disposed Wrapper nodes are all in a disassembled state.  
-Below is a comparison of Wrappers.
+DisposeされたWrapperノードは全て分解された状態になります。 
+以下、Wrapperの比較。
 ```c#
 public interface IMemberNode {
 	string MemberName { get; }
@@ -28,7 +28,7 @@ public class ObservableMemberNode : ObservableGeneralTreeNode<ObservableMemberNo
 }
 ```
 
-Define the above classes, and then compare the behavior of the Wrapper class and the DisposableWrapper class.
+上記クラスを定義したうえで、WrapperクラスとDisposableWrapperクラスの挙動を比較してみます。
 ```c#
 public class MemberWrapper<TSrc> : TreeNodeWrapper<TSrc,MemberWrapper<TSrc>> where TSrc:class,ITreeNode<TSrc>,IMemberNode{
 
@@ -98,4 +98,4 @@ internal class SampleE {
 	}
 }
 ```
-Disposed Wrapper nodes also cease to be synchronized with the source.
+破棄されたWrapperノードはソースとの連動も停止します。
