@@ -1,32 +1,26 @@
 このライブラリで定義されているクラスの使用例と仕様について説明します。
-ver-1.3.0
+ver-1.4.x
 # 目次
-## overview
-  + ツリー構造の構築
-  + ツリーノードの操作
-  + 非ツリー構造をラップする
-
-## 仕様・詳細
-* TreeStructures;
-  + TreeNodeBase
-  + GeneralTreeNode
-  + ObservableGeneralTreeNode
-  + NArayTreeNode
-  + ReadOnlyValuedTreeNode
-  + Composite and TreeNode Wrapper
-  + Composite and TreeNode Imitator
-* TreeStructures.Linq;
-  + 列挙
-  + 移動
-  + 編集
-  + パラメータの取得
-  + 判定
-  + 変換
-  + 組立
-* TreeStructures.Utility;
-* TreeStructures.Collections;
-* TreeStructures.EventManagement;
-* TreeStructures.Xml.Serialization;
-* TreeStructures.Tree;
+* Useage
+  + [ツリー構造の構築](AssembleTreeSample_ja)
+  + [ObservableTreeNodeのイベント通知](NotificationStructureChanged_ja)
+  + [NaryTreeの構築](AssembleNaryTreeSample_ja)
+  + [Wrapper](WrapperSample_ja)
+  + [DisposableWrapper](DisposableWrapperSample_ja)
+  + 拡張メソッド
+      * 列挙
+      * 移動
+      * 編集
+      * パラメータの取得
+      * 判定
+      * 変換
+      * 組立
+* 継承
+  + TreeNodeBaseの継承
+  + CompositeWrapperの継承
+* 周辺オブジェクト
+  + ResultWithValue
+  + UniqueOperationExcuter
+* 定義済みTree
   + DateTimeTree
   + ObservedPropertyTree
