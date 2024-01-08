@@ -18,7 +18,7 @@ ver-1.4.x
       * 変換
       * 組立
 * 内部設計と継承
-  + TreeNodeBase
+  + [TreeNodeBase](https://github.com/Houzkin/TreeStructures/wiki/TreeNodeBase_ja)
   + HierarchyWrapper
 * 周辺オブジェクト
   + [ResultWithValue](https://github.com/Houzkin/TreeStructures/wiki/ResultWithValue_ja)

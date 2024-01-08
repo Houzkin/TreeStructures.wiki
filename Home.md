@@ -18,7 +18,7 @@ ver 1.4.x
       * Conversion
       * Assembly
 * Internal Design and Inheritance
-  + TreeNodeBase
+  + [TreeNodeBase](https://github.com/Houzkin/TreeStructures/wiki/TreeNodeBase)
   + HierarchyWrapper
 * Peripheral Objects
   + [ResultWithValue](https://github.com/Houzkin/TreeStructures/wiki/ResultWithValue)
