@@ -61,18 +61,19 @@ public static class SampleB {
 ```
 ## Explanation of Event Arguments
 
-In addition to the information common to all nodes, if there are changes in ancestor nodes, <font color="DeepPink">IsAncestorChanged = true</font> and AncestorInfo are stored. If there are changes in descendant nodes, <font color="DodgerBlue">IsDescendantChanged = true</font> and DescendantInfo are stored.
+In addition to the information common to all nodes, if there are changes in ancestor nodes, <font color="DeepPink">IsAncestorChanged = true</font> and AncestorInfo are stored.   
+If there are changes in descendant nodes, <font color="DodgerBlue">IsDescendantChanged = true</font> and DescendantInfo are stored.
 
 ## Notification on Deletion
 ![screenshot 19](https://github.com/Houzkin/TreeStructures/assets/12586097/0f1b8dbb-b48d-4400-a863-373a157c2c39)
 ![screenshot 21](https://github.com/Houzkin/TreeStructures/assets/12586097/06be3df0-389f-42c4-a7aa-a3b01e9dad5c)
 ![screenshot 20](https://github.com/Houzkin/TreeStructures/assets/12586097/df7794dd-756f-45c5-a4ac-c625c6955e85)  
 
-Nodes A and B, nodes C, E, F, G, nodes D, H, I have the same notification content.
+Nodes A and B, nodes C, E, F, G, nodes D, H, I have the same notification content.  
 
-**Nodes A, B:** <font color="DodgerBlue">IsDescendantChanged is true</font>, and DescendantInfo is displayed.
-**Nodes C, E, F, G:** Since they are not ancestors or descendants of the changed node D, both IsAncestorChanged and IsDescendantChanged are False.
-Detached **Nodes D, H, I:** <font color="DeepPink">IsAncestorChanged is true</font>, and AncestorInfo is displayed.
+**Nodes A, B:** <font color="DodgerBlue">IsDescendantChanged is true</font>, and DescendantInfo is displayed.  
+**Nodes C, E, F, G:** Since they are not ancestors or descendants of the changed node D, both IsAncestorChanged and IsDescendantChanged are False.  
+Detached **Nodes D, H, I:** <font color="DeepPink">IsAncestorChanged is true</font>, and AncestorInfo is displayed.  
 
 ## Notification on Addition
 Next, add the previously deleted node D as a child node of node E.  

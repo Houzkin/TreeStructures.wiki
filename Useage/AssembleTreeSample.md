@@ -130,7 +130,7 @@ Example of using `NodeIndex` and `AssembleAsNAryTree`method.
 ```
 ![screenshot 17](https://github.com/Houzkin/TreeStructures/assets/12586097/77e20cb8-e0a1-425f-8414-eff4c0ca435f)
 ![screenshot 18](https://github.com/Houzkin/TreeStructures/assets/12586097/0ce9c71f-aea5-4f1b-a848-73ab83585e88)
-# AddChild,RemoveChil Return Values
+# AddChild,RemoveChild Return Values
 
 The return value of the node's `AddChild` method is Self, and the return value of the `RemoveChild` method is the removed child node.
 
