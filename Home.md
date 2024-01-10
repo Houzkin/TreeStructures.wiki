@@ -19,7 +19,7 @@ ver 1.4.x
       * Assembly
 * Internal Design and Inheritance
   + [TreeNodeBase](https://github.com/Houzkin/TreeStructures/wiki/TreeNodeBase)
-  + HierarchyWrapper
+  + [HierarchyWrapper](https://github.com/Houzkin/TreeStructures/wiki/HierarchyWrapper)
 * Peripheral Objects
   + [ResultWithValue](https://github.com/Houzkin/TreeStructures/wiki/ResultWithValue)
   + [UniqueOperationExcuter](https://github.com/Houzkin/TreeStructures/wiki/UniqueOperationExecutor)
