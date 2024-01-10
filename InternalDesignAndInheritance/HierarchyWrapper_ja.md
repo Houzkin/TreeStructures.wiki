@@ -3,7 +3,7 @@
 ITreeNodeで定義されたプロパティに加え、以下のメンバーを定義しています。  
 ```c#
 public abstract class HierarchyWrapper<TSrc,TWrpr>
-    : ITreeNode<TWrpr>, INotifyPropertyChanged, IEquatable<HierarchyWrapper<TSrc,TWrpr>>
+    : ITreeNode<TWrpr>, IEquatable<HierarchyWrapper<TSrc,TWrpr>>
     where TSrc : class
     where TWrpr : HierarchyWrapper<TSrc,TWrpr>{
     
@@ -118,6 +118,7 @@ Console.WriteLine($"Leafs : {string.Join(',',wrprC.Leafs().Select(x=>x.Value))}\
 Console.WriteLine("Enumeration is not performed, but access is allowed.");
 Console.WriteLine($"wrprC.Children.First().Children.ElementAt(1).Value : {wrprC.Children.First().Children.ElementAt(1).Value}");
 ```
+![screenshot 34](https://github.com/Houzkin/TreeStructures/assets/12586097/0ce4eb03-739e-4aef-a641-143f454dffd3)
 
 
 無限ループは発生しませんが、Posorder,Inorder,Leafsの列挙は間違っています。  
@@ -139,3 +140,4 @@ Console.WriteLine($"Postorder : {string.Join(',', conC.Postorder().Select(x => x
 Console.WriteLine($"Inorder : {string.Join(',', conC.Inorder().Select(x => x.Name))}");
 Console.WriteLine($"Leafs : {string.Join(',', conC.Leafs().Select(x => x.Name))}\n");
 ```
+![screenshot 35](https://github.com/Houzkin/TreeStructures/assets/12586097/ac9e2125-5a8c-4631-8825-1f37996e8fa0)
