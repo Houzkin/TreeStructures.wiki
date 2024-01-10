@@ -61,8 +61,8 @@ public static class SampleB {
 ```
 ## Explanation of Event Arguments
 
-In addition to the information common to all nodes, if there are changes in ancestor nodes, <font color="DeepPink">IsAncestorChanged = true</font> and AncestorInfo are stored.   
-If there are changes in descendant nodes, <font color="DodgerBlue">IsDescendantChanged = true</font> and DescendantInfo are stored.
+In addition to the information common to all nodes, if there are changes in ancestor nodes, <font color="DeepPink">`IsAncestorChanged` = true</font> and `AncestorInfo` are stored.   
+If there are changes in descendant nodes, <font color="DodgerBlue">`IsDescendantChanged` = true</font> and `DescendantInfo` are stored.
 
 ## Notification on Deletion
 ![screenshot 19](https://github.com/Houzkin/TreeStructures/assets/12586097/0f1b8dbb-b48d-4400-a863-373a157c2c39)
@@ -71,9 +71,9 @@ If there are changes in descendant nodes, <font color="DodgerBlue">IsDescendantC
 
 Nodes A and B, nodes C, E, F, G, nodes D, H, I have the same notification content.  
 
-**Nodes A, B:** <font color="DodgerBlue">IsDescendantChanged is true</font>, and DescendantInfo is displayed.  
-**Nodes C, E, F, G:** Since they are not ancestors or descendants of the changed node D, both IsAncestorChanged and IsDescendantChanged are False.  
-Detached **Nodes D, H, I:** <font color="DeepPink">IsAncestorChanged is true</font>, and AncestorInfo is displayed.  
+**Nodes A, B:** <font color="DodgerBlue">`IsDescendantChanged` is true</font>, and `DescendantInfo` is displayed.  
+**Nodes C, E, F, G:** Since they are not ancestors or descendants of the changed node D, both `IsAncestorChanged` and `IsDescendantChanged` are False.  
+Detached **Nodes D, H, I:** <font color="DeepPink">`IsAncestorChanged` is true</font>, and `AncestorInfo` is displayed.  
 
 ## Notification on Addition
 Next, add the previously deleted node D as a child node of node E.  
@@ -81,9 +81,9 @@ Next, add the previously deleted node D as a child node of node E.
 
 ![screenshot 22](https://github.com/Houzkin/TreeStructures/assets/12586097/8ca82d3b-ed48-48eb-99d5-8f86df7434ab)  
 
-**Nodes A, B, E:** Since there are changes in descendants, <font color="DodgerBlue">IsDescendantChanged is true</font>,  
+**Nodes A, B, E:** Since there are changes in descendants, <font color="DodgerBlue">`IsDescendantChanged` is true</font>,  
 **Nodes C, F, G:** Both are false,  
-**Nodes D, H, I:** Since there are changes in ancestors, <font color="DeepPink">IsAncestorChanged is true</font>.
+**Nodes D, H, I:** Since there are changes in ancestors, <font color="DeepPink">`IsAncestorChanged` is true</font>.
 
 ## Notification on Movement
 Move node E to be a child node of node C.  
@@ -91,10 +91,10 @@ Move node E to be a child node of node C.
 
 ![screenshot 24](https://github.com/Houzkin/TreeStructures/assets/12586097/27665b29-92a1-47c3-97ae-23383738de3c)
 
-Viewing the entire tree (node A), node E moved within the tree, so TreeAction is <font color="MediumSeaGreen">Move</font>.  
-Viewing from node B, it moved away from the SubTree, so SubTreeAction is <font color="MediumPurple">Deviate</font>.  
-Viewing from node C, it joined from outside the SubTree, so SubTreeAction is <font color="OrangeRed">Join</font>.
+Viewing the entire tree (node A), node E moved within the tree, so `TreeAction` is <font color="MediumSeaGreen">Move</font>.  
+Viewing from node B, it moved away from the SubTree, so `SubTreeAction` is <font color="MediumPurple">Deviate</font>.  
+Viewing from node C, it joined from outside the SubTree, so `SubTreeAction` is <font color="OrangeRed">Join</font>.
 
-Since it is a movement within the tree, for nodes E, D, H, I, <font color="Red">RootWasChanged is False</font>.
+Since it is a movement within the tree, for nodes E, D, H, I, <font color="Red">`IsRootChanged` is False</font>.
 
 
