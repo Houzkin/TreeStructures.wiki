@@ -8,10 +8,10 @@ ver 1.4.x
   + [Event Notification with ObservableTreeNode](https://github.com/Houzkin/TreeStructure/wiki/NotificationStructureChanged)
   + [Constructing an N-ary Tree](https://github.com/Houzkin/TreeStructure/wiki/AssembleNaryTreeSample)
   + [Wrapper](https://github.com/Houzkin/TreeStructure/wiki/WrapperSample)
-  + [DisposableWrapper](https://github.com/Houzkin/TreeStructure/wiki/DisposableWrapperSample)
+  + [BindableWrapper](https://github.com/Houzkin/TreeStructure/wiki/BindableWrapperSample)
   + Extension Methods
       * Enumeration
-      * Movement
+      * Navigatiion
       * Editing
       * Getting Parameters
       * Determination

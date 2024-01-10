@@ -8,7 +8,7 @@ ver-1.4.x
   + [ObservableTreeNodeのイベント通知](https://github.com/Houzkin/TreeStructures/wiki/NotificationStructureChanged_ja)
   + [NaryTreeの構築](https://github.com/Houzkin/TreeStructures/wiki/AssembleNaryTreeSample_ja)
   + [Wrapper](https://github.com/Houzkin/TreeStructures/wiki/rapperSample_ja)
-  + [DisposableWrapper](https://github.com/Houzkin/TreeStructures/wiki/DisposableWrapperSample_ja)
+  + [BindableWrapper](https://github.com/Houzkin/TreeStructures/wiki/BindableWrapperSample_ja)
   + Extension Methods
       * 列挙
       * 移動

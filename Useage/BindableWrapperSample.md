@@ -1,6 +1,6 @@
-# DisposableWrapper Sample
+# BindableWrapper Sample
 
-DisposableWrapper disposes all descendant nodes when it is disposed.  
+BindableWrapper disposes all descendant nodes when it is disposed.  
 It also overrides the `HandleRemovedChild` method, calling the Dispose method for removed child nodes as well.  
 This allows handling resource release in derived classes by overriding `protected void Dispose(bool disposing)`.
 
@@ -28,7 +28,7 @@ public class ObservableMemberNode : ObservableGeneralTreeNode<ObservableMemberNo
 }
 ```
 
-Define the above classes, and then compare the behavior of the Wrapper class and the DisposableWrapper class.
+Define the above classes, and then compare the behavior of the Wrapper class and the BindableWrapper class.
 ```c#
 public class MemberWrapper<TSrc> : TreeNodeWrapper<TSrc,MemberWrapper<TSrc>> where TSrc:class,ITreeNode<TSrc>,IMemberNode{
 
@@ -44,13 +44,13 @@ public class MemberWrapper<TSrc> : TreeNodeWrapper<TSrc,MemberWrapper<TSrc>> whe
 
 	public int WrappingFollowers => this.Preorder().Count() - 1;
 }
-public class DisposableMemberWrapper<TSrc>:DisposableTreeNodeWrapper<TSrc,DisposableMemberWrapper<TSrc>>
+public class BindableMemberWrapper<TSrc>:BindableTreeNodeWrapper<TSrc,BindableMemberWrapper<TSrc>>
 where TSrc:class, ITreeNode<TSrc>,IMemberNode{ 
 
-	public DisposableMemberWrapper(TSrc member):base(member){ }
+	public BindableMemberWrapper(TSrc member):base(member){ }
 
-	protected override DisposableMemberWrapper<TSrc> GenerateChild(TSrc sourceChildNode) {
-		return new DisposableMemberWrapper<TSrc>(sourceChildNode);
+	protected override BindableMemberWrapper<TSrc> GenerateChild(TSrc sourceChildNode) {
+		return new BindableMemberWrapper<TSrc>(sourceChildNode);
 	}
 
 	public string MemberName => Source.MemberName;
@@ -68,12 +68,12 @@ internal class SampleE {
 
 		var wrpMemberRt = new MemberWrapper<ObservableMemberNode>(memberRoot);
 
-		var dispoWrpMemberRt = new DisposableMemberWrapper<ObservableMemberNode>(memberRoot);
+		var dispoWrpMemberRt = new BindableMemberWrapper<ObservableMemberNode>(memberRoot);
 
 		Console.WriteLine("initial state of Wrapper");
 		Console.WriteLine(wrpMemberRt.ToTreeDiagram(x => $"name:{x.MemberName}, Followers:{x.Followers}"));
 
-		Console.WriteLine("initial state of DisposableWrapper.");
+		Console.WriteLine("initial state of BindableWrapper.");
 		Console.WriteLine(dispoWrpMemberRt.ToTreeDiagram(x => $"name:{x.MemberName}, Followers:{x.Followers}, IsDisposed:{x.IsDisposed}"));
 
 		var wrpB = wrpMemberRt.Preorder().First(x => x.MemberName == "B");
