@@ -70,7 +70,7 @@ public class InfiniteLoopEmptyNode : BinaryWrpr{
 	public InfiniteLoopEmptyNode() { }
 	protected override IEnumerable<BinaryWrpr> SetupPublicChildCollection(ImitableCollection<BinaryWrpr> children) {
 		var dumy = new ObservableCollection<BinaryWrpr>();
-		dumy.Add(new InfiniteLoopEmptyNode());
+		dumy.Add(new InfiniteLoopEmptyNode());//cycle
 		return dumy;
 	}
 	public override string Name => "Empty";
