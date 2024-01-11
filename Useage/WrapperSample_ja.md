@@ -1,4 +1,4 @@
-# Example of Wrapping an Object that Does Not Implement ITreeNode
+# ITreeNodeを実装していない、階層構造をなすオブジェクトのラッピングをする
 
 ソースとなる階層構造をなすオブジェクト
 ```c#
