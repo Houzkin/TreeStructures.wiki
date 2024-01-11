@@ -23,6 +23,7 @@ ver-1.4.x
 * 周辺オブジェクト
   + [ResultWithValue](https://github.com/Houzkin/TreeStructures/wiki/ResultWithValue_ja)
   + [UniqueOperationExcuter](https://github.com/Houzkin/TreeStructures/wiki/UniqueOperationExecutor_ja)
+  + [PropertyChangeProxy](https://github.com/Houzkin/TreeStructures/wiki/PropertyChangedProxy_ja)
   + ImitableCollection
 * 定義済みTree
   + DateTimeTree
