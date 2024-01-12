@@ -84,7 +84,7 @@ var tree = new DateTimeTree<Anniversary>(Anniversarys,
 var DispTree = new AnnivWrapper(tree.Root);
 Console.WriteLine(DispTree.ToTreeDiagram(x => x.HeaderString));
 ```
-The sibling nodes are sorted based on the int value specified in the constructor of DateTimeTree.
+The sibling nodes are sorted based on the int value specified in the constructor of DateTimeTree.  
 They are classified into a tree structure for each year, month, and day.
 ![screenshot 36](https://github.com/Houzkin/TreeStructures/assets/12586097/695dc579-9870-4c03-b864-a82a9011ac43)
 
