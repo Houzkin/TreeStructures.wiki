@@ -79,7 +79,7 @@ foreach (var item in anys) Anniversarys.Add(item);
 var tree = new DateTimeTree<Anniversary>(Anniversarys,
 	x => x.Date, 
     d => d.Month < 4 ? d.Year - 1 : d.Year,
-	d => d.Month < 4 ? d.Month + 12 : d.Month,
+    d => d.Month < 4 ? d.Month + 12 : d.Month,
     d => d.Day);
 
 var DispTree = new AnnivWrapper(tree.Root);
