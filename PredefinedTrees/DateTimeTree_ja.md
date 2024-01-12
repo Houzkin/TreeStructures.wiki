@@ -82,3 +82,4 @@ var tree = new DateTimeTree<Anniversary>(Anniversarys,
 var DispTree = new AnnivWrapper(tree.Root);
 Console.WriteLine(DispTree.ToTreeDiagram(x => x.HeaderString));
 ```
+![screenshot 36](https://github.com/Houzkin/TreeStructures/assets/12586097/695dc579-9870-4c03-b864-a82a9011ac43)
