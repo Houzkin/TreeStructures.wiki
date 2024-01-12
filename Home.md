@@ -26,5 +26,5 @@ ver 1.4.x
   + [PropertyChangeProxy](https://github.com/Houzkin/TreeStructures/wiki/PropertyChangedProxy)
   + ImitableCollection
 * Predefined Trees
-  + DateTimeTree
+  + [DateTimeTree](https://github.com/Houzkin/TreeStructures/wiki/DateTimeTree)
   + ObservedPropertyTree

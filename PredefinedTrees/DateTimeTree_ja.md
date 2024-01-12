@@ -75,12 +75,23 @@ var Anniversarys = new ObservableCollection<Anniversary>();
 var anys = "ABCDEFGHIJKLMNOPQRSTU".ToCharArray().Select(x => new Anniversary() { Name = x.ToString(), Date = rmd.Next() });
 
 foreach (var item in anys) Anniversarys.Add(item);
+
 var tree = new DateTimeTree<Anniversary>(Anniversarys,
-	x => x.Date, d => d.Month < 4 ? d.Year - 1 : d.Year,
-	d => d.Month < 4 ? d.Month + 12 : d.Month, d => d.Day);
+	x => x.Date, 
+    d => d.Month < 4 ? d.Year - 1 : d.Year,
+	d => d.Month < 4 ? d.Month + 12 : d.Month,
+    d => d.Day);
 
 var DispTree = new AnnivWrapper(tree.Root);
 Console.WriteLine(DispTree.ToTreeDiagram(x => x.HeaderString));
 ```
+DateTimeTreeのコンストラクタで指定したint型の値によって、兄弟ノードはソートされます。  
 各、年度ごと、月ごと、日にちごとにツリー状に分類されます。  
 ![screenshot 36](https://github.com/Houzkin/TreeStructures/assets/12586097/695dc579-9870-4c03-b864-a82a9011ac43)
+
+この例のように、Observableなコレクションであれば、コレクションの変更によってツリーも更新されます。
+```c#
+Anniversarys.RemoveAt(0);
+Anniversarys.Add(new Anniversary() { Name = "X",Date = rmd.Next() });
+Console.WriteLine(DispTree.ToTreeDiagram(x=> x.HeaderString));
+```
