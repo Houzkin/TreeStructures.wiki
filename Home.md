@@ -17,6 +17,7 @@ ver 1.4.x
       * Determination
       * Conversion
       * Assembly
+  + [Serialize/Deserialize](https://github.com/Houzkin/TreeStructures/wiki/SerializeDeserialize)
 * Internal Design and Inheritance
   + [TreeNodeBase](https://github.com/Houzkin/TreeStructures/wiki/TreeNodeBase)
   + [HierarchyWrapper](https://github.com/Houzkin/TreeStructures/wiki/HierarchyWrapper)

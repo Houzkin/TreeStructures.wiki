@@ -17,6 +17,7 @@ ver-1.4.x
       * 判定
       * 変換
       * 組立
+  + [シリアライズ/デシリアライズ](https://github.com/Houzkin/TreeStructures/wiki/SerializeDeserialize_ja)
 * 内部設計と継承
   + [TreeNodeBase](https://github.com/Houzkin/TreeStructures/wiki/TreeNodeBase_ja)
   + [HierarchyWrapper](https://github.com/Houzkin/TreeStructures/wiki/HierarchyWrapper_ja)
