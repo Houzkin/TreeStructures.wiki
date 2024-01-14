@@ -27,4 +27,4 @@ ver-1.4.x
   + ImitableCollection
 * 定義済みTree
   + [DateTimeTree](https://github.com/Houzkin/TreeStructures/wiki/DateTimeTree_ja)
-  + ObservedPropertyTree
+  + [ObservedPropertyTree](https://github.com/Houzkin/TreeStructures/wiki/ObservedPropertyTree_ja)

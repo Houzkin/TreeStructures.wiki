@@ -27,4 +27,4 @@ ver 1.4.x
   + ImitableCollection
 * Predefined Trees
   + [DateTimeTree](https://github.com/Houzkin/TreeStructures/wiki/DateTimeTree)
-  + ObservedPropertyTree
+  + [ObservedPropertyTree](https://github.com/Houzkin/TreeStructures/wiki/ObservedPropertyTree)
