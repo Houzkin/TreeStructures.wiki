@@ -58,6 +58,7 @@ nodeList['C'].AddChild(nodeList['H']);
 Console.WriteLine("\nremove node H");
 nodeList['C'].RemoveChild(nodeList['H']);
 ```
+![screenshot 38](https://github.com/Houzkin/TreeStructures/assets/12586097/7c256f62-d80f-47d5-b79b-99c7877d49b2)
 
 
 Titleプロパティが変更された時だけでなく、経由するプロパティ値が変化した場合も通知を受け取ることができます。  
@@ -77,6 +78,7 @@ nodeList['B'].AddChild(nodeList['H']);
 Console.WriteLine($"ReactivePropertyValue:{rp.Value}");
 
 ```
+![screenshot 39](https://github.com/Houzkin/TreeStructures/assets/12586097/1667ac52-6eaf-4ba8-adc7-ade1e86d8a8b)
 
 
 ObservedPropertyTreeもツリー構造をなしているので、以下のように観測しているプロパティ名を表示することができます。
@@ -86,6 +88,9 @@ Console.WriteLine(tree.ToTreeDiagram(x => x.Name));
 Console.WriteLine("nodeH : observed property tree");
 Console.WriteLine(observingTree.Root.ToTreeDiagram(x => x.NamedProperty));
 ```
+![screenshot 40](https://github.com/Houzkin/TreeStructures/assets/12586097/49f18eaf-3d33-4e26-bee6-e4dffbf63b98)
+
+
 使用後、ObservedPropertyTreeは破棄してください。  
 ```c#
 overvingTree.Dispose();
