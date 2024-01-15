@@ -26,6 +26,7 @@ ver-1.4.x
   + [UniqueOperationExcuter](https://github.com/Houzkin/TreeStructures/wiki/UniqueOperationExecutor_ja)
   + [PropertyChangeProxy](https://github.com/Houzkin/TreeStructures/wiki/PropertyChangedProxy_ja)
   + ImitableCollection
+  + CombinableObservableCollection
 * 定義済みTree
   + [DateTimeTree](https://github.com/Houzkin/TreeStructures/wiki/DateTimeTree_ja)
   + [ObservedPropertyTree](https://github.com/Houzkin/TreeStructures/wiki/ObservedPropertyTree_ja)
