@@ -1,5 +1,5 @@
-このライブラリで定義されているクラスの使用例と仕様について説明します。
-ver-1.4.x
+このライブラリで定義されているクラスの使用例と仕様について説明します。  
+ver-1.5.x
 
 
 # 目次
@@ -21,6 +21,7 @@ ver-1.4.x
 * 内部設計と継承
   + [TreeNodeBase](https://github.com/Houzkin/TreeStructures/wiki/TreeNodeBase_ja)
   + [HierarchyWrapper](https://github.com/Houzkin/TreeStructures/wiki/HierarchyWrapper_ja)
+  + SetupChildCollection
   + Disposeの仕様
 * 周辺オブジェクト
   + [ResultWithValue](https://github.com/Houzkin/TreeStructures/wiki/ResultWithValue_ja)

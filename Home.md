@@ -1,5 +1,5 @@
 I will provide an example and specifications for the classes defined in this library.  
-ver 1.4.x  
+ver 1.5.x  
 
 [日本語](https://github.com/Houzkin/TreeStructure/wiki/Home_ja)
 # Table of Contents
@@ -21,6 +21,7 @@ ver 1.4.x
 * Internal Design and Inheritance
   + [TreeNodeBase](https://github.com/Houzkin/TreeStructures/wiki/TreeNodeBase)
   + [HierarchyWrapper](https://github.com/Houzkin/TreeStructures/wiki/HierarchyWrapper)
+  + SetupChildCollection
   + The specification of Dispose
 * Peripheral Objects
   + [ResultWithValue](https://github.com/Houzkin/TreeStructures/wiki/ResultWithValue)

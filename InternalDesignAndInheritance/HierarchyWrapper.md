@@ -9,7 +9,7 @@ public abstract class HierarchyWrapper<TSrc,TWrpr>
     
     protected TSrc Source{get;}
     protected abstract IEnumerable<TSrc>? SourceChildren {get;}
-    protected virtual IEnumerable<TWrpr> SetupPublicChildCollection(ImitableCollection<TWrpr> innerChildNodes);
+    protected virtual IEnumerable<TWrpr> SetupPublicChildCollection(CombinableChildWrapperCollection<TWrpr> innerChildNodes);
     protected abstract TWrpr GenerateChild(TSrc sourceChildNode);
     protected virtual void HandleRemovedChild(TWrpr removedNode);
 
@@ -69,9 +69,10 @@ public class BinaryWrpr : TreeNodeWrapper<NamedBinaryNode, BinaryWrpr> {
 public class InfiniteLoopEmptyNode : BinaryWrpr{
 	public InfiniteLoopEmptyNode() { }
 	protected override IEnumerable<BinaryWrpr> SetupPublicChildCollection(ImitableCollection<BinaryWrpr> children) {
-		var dumy = new ObservableCollection<BinaryWrpr>();
-		dumy.Add(new InfiniteLoopEmptyNode());//cycle
-		return dumy;
+		var appendlist = new ObservableCollection<BinaryWrpr>();
+		appendlist.Add(new InfiniteLoopEmptyBinaryWrpr());//cycle
+		children.AppendCollection(appendlist);
+		return children.AsReadOnlyObservableCollection();
 	}
 	public override string Name => "Empty";
 }
