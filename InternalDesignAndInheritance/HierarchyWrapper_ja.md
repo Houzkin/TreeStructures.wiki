@@ -22,6 +22,22 @@ SetupPublicChildCollectionではSourceChildrenの各要素をWrapperに変換し
 GenerateChildメソッドはソース子ノードの要素からWrapperを生成します。  
 ソース子ノードの変更により削除されたWrapperは、HandleRemovedChildメソッドで処理を記述できます。  
 
+## CombinableChildWrapperCollection
+ラッパーノードの親ノードと子ノードの相互参照はCombinableChildWrapperCollectionで設定されます。  
+CombinableChildWrapperCollectionは、CombinableObservableCollectionを継承しています。  
+この仕様にした意図としては、TreeViewやMenuItemとしてバインドした時、常に最後尾に表示される項目を設定するなど、
+ラップしている子ノードとは別に、ノードの追加または削除を可能にすることが目的です。
+```c#
+private ObservableCollection<TWrpr> headList = new ();
+private ObservableCollection<TWrpr> tailList = new ();
+
+protected override IEnumerable<TWrpr> SetupPublicChildCollection(CombinableChildWrapperCollection<TWrpr> innerChidlNodes){
+	innerChildNodes.InsertCollection(0, headList);
+	innerChildNodes.AppendCollection(tailList);
+	return innerChildNodes.AsReadOnlyObservableCollection();
+}
+```
+
 ## IEquatable
 このクラスは`IEquatable<TWrpr>`を実装しており、ラップしているSourceで同一性を比較しています。  
 注意点としては、HierarchyWrapperがnullをラップしていた場合です。  

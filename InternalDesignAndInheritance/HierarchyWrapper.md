@@ -17,10 +17,27 @@ public abstract class HierarchyWrapper<TSrc,TWrpr>
     public bool Equals(HierarchyWrapper<TSrc, TWrpr>? other);
 }
 ```
-Override the `SourceChildren` property to specify the collection that represents the source's child nodes. 
-With `SetupPublicChildCollection`, you can customize the externally exposed collection by providing a synchronized collection of converted wrappers for each element in `SourceChildren`. 
-The `GenerateChild` method creates a wrapper from the elements of the source's child nodes. 
+Override the `SourceChildren` property to specify the collection that represents the source's child nodes.  
+With `SetupPublicChildCollection`, you can customize the externally exposed collection by providing a synchronized collection of converted wrappers for each element in `SourceChildren`.  
+The `GenerateChild` method creates a wrapper from the elements of the source's child nodes.   
 You can handle removed wrappers due to changes in the source's child nodes with the `HandleRemovedChild` method.
+
+## CombinableChildWrapperCollection
+The mutual references between the wrapper nodes' parent and child nodes are established by the CombinableChildWrapperCollection.  
+
+This collection inherits from CombinableObservableCollection.  
+The intention behind this design is to enable adding or removing nodes separately from the wrapped child nodes.  
+This allows for scenarios such as consistently setting the last item to be displayed when bound as a TreeView or MenuItem, providing flexibility for node additions or removals.
+```c#
+private ObservableCollection<TWrpr> headList = new ();
+private ObservableCollection<TWrpr> tailList = new ();
+
+protected override IEnumerable<TWrpr> SetupPublicChildCollection(CombinableChildWrapperCollection<TWrpr> innerChidlNodes){
+	innerChildNodes.InsertCollection(0, headList);
+	innerChildNodes.AppendCollection(tailList);
+	return innerChildNodes.AsReadOnlyObservableCollection();
+}
+```
 
 ## IEquatable
 This class implements `IEquatable<TWrpr>` and compares identity based on the wrapped `Source`.   
