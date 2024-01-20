@@ -21,14 +21,13 @@ ver-1.5.x
 * 内部設計と継承
   + [TreeNodeBase](https://github.com/Houzkin/TreeStructures/wiki/TreeNodeBase_ja)
   + [HierarchyWrapper](https://github.com/Houzkin/TreeStructures/wiki/HierarchyWrapper_ja)
-  + SetupChildCollection
   + Disposeの仕様
 * 周辺オブジェクト
   + [ResultWithValue](https://github.com/Houzkin/TreeStructures/wiki/ResultWithValue_ja)
   + [UniqueOperationExcuter](https://github.com/Houzkin/TreeStructures/wiki/UniqueOperationExecutor_ja)
   + [PropertyChangeProxy](https://github.com/Houzkin/TreeStructures/wiki/PropertyChangedProxy_ja)
-  + ImitableCollection
-  + CombinableObservableCollection
+  + [ImitableCollection](https://github.com/Houzkin/TreeStructures/wiki/ImitableCollection_ja)
+  + [CombinableObservableCollection](https://github.com/Houzkin/TreeStructures/wiki/CombinableObservableCollection_ja)
 * 定義済みTree
   + [DateTimeTree](https://github.com/Houzkin/TreeStructures/wiki/DateTimeTree_ja)
   + [ObservedPropertyTree](https://github.com/Houzkin/TreeStructures/wiki/ObservedPropertyTree_ja)

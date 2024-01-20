@@ -21,14 +21,13 @@ ver 1.5.x
 * Internal Design and Inheritance
   + [TreeNodeBase](https://github.com/Houzkin/TreeStructures/wiki/TreeNodeBase)
   + [HierarchyWrapper](https://github.com/Houzkin/TreeStructures/wiki/HierarchyWrapper)
-  + SetupChildCollection
   + The specification of Dispose
 * Peripheral Objects
   + [ResultWithValue](https://github.com/Houzkin/TreeStructures/wiki/ResultWithValue)
   + [UniqueOperationExcuter](https://github.com/Houzkin/TreeStructures/wiki/UniqueOperationExecutor)
   + [PropertyChangeProxy](https://github.com/Houzkin/TreeStructures/wiki/PropertyChangedProxy)
-  + ImitableCollection
-  + CombinableObservableCollection
+  + [ImitableCollection](https://github.com/Houzkin/TreeStructures/wiki/ImitableCollection)
+  + [CombinableObservableCollection](https://github.com/Houzkin/TreeStructures/wiki/CombinableObservableCollection)
 * Predefined Trees
   + [DateTimeTree](https://github.com/Houzkin/TreeStructures/wiki/DateTimeTree)
   + [ObservedPropertyTree](https://github.com/Houzkin/TreeStructures/wiki/ObservedPropertyTree)
