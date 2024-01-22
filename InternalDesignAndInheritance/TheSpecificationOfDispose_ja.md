@@ -133,6 +133,8 @@ Console.WriteLine("Remove node B");
 sources["B"].TryRemoveOwn();
 Console.WriteLine(WrprRoot.ToTreeDiagram(x => $"{x.Name}, IsDisposed : {x.IsDisposed}"));
 ```
+![screenshot 43](https://github.com/Houzkin/TreeStructures/assets/12586097/4f29f308-6124-4c01-87f2-485c169dc81b)
+
 
 nodeDのラッパーをDisposeした場合、その子孫ノードも含めてDisposeされますが、nodeDのラッパー自体は親ノードからは削除されません。  
 また、既に破棄されているラッパーは`HandleRemovedChild`メソッドでハンドルされません。
