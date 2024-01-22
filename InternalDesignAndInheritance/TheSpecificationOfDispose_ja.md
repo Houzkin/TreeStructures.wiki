@@ -1,0 +1,67 @@
+# TreeNodeBase.DisposeProcess()
+GeneralTreeとその派生型では、TreeNodeBase.DisposeProcessメソッドを使用してDisposeします。  
+以下のコードを使ってDispose処理を追っていきます。
+```c#
+public class DisposingObservableNamedNode : ObservableNamedNode{
+	protected override void Dispose(bool disposing) {
+        Console.WriteLine($"sender : {this} Disposing");
+		base.Dispose(disposing);
+	}
+}
+```
+```c#
+Console.WriteLine("Building a collection as an N-ary tree.");
+
+var nodesDic = "ABCDEFGHI".ToCharArray().Select(x => x.ToString()).ToDictionary(x => x, x => new DisposingObservableNamedNode() { Name = x } as ObservableNamedNode);
+var root = nodesDic.Values.AssembleAsNAryTree(2);
+//before
+Console.WriteLine(root.ToTreeDiagram(x => x.Name));
+
+EventHandler<StructureChangedEventArgs<ObservableNamedNode>> structreChangedHdlr = (s, e) => {
+    Console.WriteLine($"sender:{s} \nTarget:{e.Target} TreeAction:{e.TreeAction} PreviousParentOfTarget:{e.PreviousParentOfTarget} OldIndex:{e.OldIndex} IsAncestorChanged:{e.IsAncestorChanged} IsDescendantChanged:{e.IsDescendantChanged}");
+    if (e.IsAncestorChanged) {
+        var info = e.AncestorInfo!;
+        Console.WriteLine($"MovedTarget:{info.MovedTarget} OldIndex:{info.OldIndex} PreviousParentOfTarget:{info.PreviousParentOfTarget} IsRootChanged:{info.IsRootChanged}");
+    } 
+    if (e.IsDescendantChanged) {
+        var info = e.DescendantInfo!;
+        Console.WriteLine($"Target:{info.Target} SubtreeAction:{info.SubTreeAction} OldIndex:{info.OldIndex} PreviousParentOfTarget:{info.PreviousParentOfTarget}");
+    }
+    Console.Write("\n");
+};
+PropertyChangedEventHandler propertyChangedHdlr = (s, e) => { Console.WriteLine($"sender:{s} Parent Changed.\n"); };
+
+EventHandler disposedHdlr = (s, e) => { Console.WriteLine($"sender:{s} Disposed.\n"); };
+
+foreach (var node in new ObservableNamedNode[]{nodesDic["A"],nodesDic["B"],nodesDic["D"],nodesDic["H"],nodesDic["I"],nodesDic["E"] }){
+    node.StructureChanged += structreChangedHdlr;
+    node.PropertyChanged += propertyChangedHdlr;
+    node.Disposed += disposedHdlr;
+}
+nodesDic["B"].Dispose();
+//after
+Console.WriteLine(root.ToTreeDiagram(x => x.Name));
+```
+
+
+Dispose時、各ノードは末裔から順に、親ノードから切り離され子孫ノードを全て破棄してDisposeが完了します。  
+nodeB も含め、Disposeされたノードは全て切り離された状態になります。  
+1. nodeB Disposing
+2. nodeB Removed -> Notify ParentProperty and Structure Changed
+    1. nodeI Disposing
+    2. nodeI Removed -> Notify ParentProperty and Structure Changed
+    3. nodeI Disposed
+    ---
+    1. nodeH Disposing
+    2. nodeH Removed -> Notify ParentProperty and Structure Changed
+    3. nodeH Disposed
+    ---
+    1. nodeE Disposing
+    2. nodeE Removed -> Notify ParentProperty and Structure Changed
+    3. nodeE Disposed
+    ---
+    1. nodeD Disposing
+    2. nodeD Removed -> Notify ParentProperty and Structure Changed
+    3. nodeD Disposed
+3. Disposed nodeB
+
