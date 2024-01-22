@@ -43,6 +43,9 @@ nodesDic["B"].Dispose();
 Console.WriteLine(root.ToTreeDiagram(x => x.Name));
 ```
 
+![screenshot 41](https://github.com/Houzkin/TreeStructures/assets/12586097/57aa200a-da69-42cf-883e-00deb13faca9)
+![screenshot 42](https://github.com/Houzkin/TreeStructures/assets/12586097/e8acb8bb-f23b-48c6-8c1a-e120d4a3814d)
+
 
 Dispose時、各ノードは末裔から順に、親ノードから切り離され子孫ノードを全て破棄してDisposeが完了します。  
 nodeB も含め、Disposeされたノードは全て切り離された状態になります。  
