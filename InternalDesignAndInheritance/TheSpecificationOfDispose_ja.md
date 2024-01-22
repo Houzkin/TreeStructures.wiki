@@ -68,3 +68,71 @@ nodeB も含め、Disposeされたノードは全て切り離された状態に�
     3. nodeD Disposed
 3. Disposed nodeB
 
+このDispose処理は、`ITreeNode.Children`プロパティに対して実行されます。  
+そのため、以下のようにフィルターをかけるなどして隠蔽した子ノードに対しては実行されません。  
+```c#
+using Reactive.Bindings.Helpers; // used ReactiveProperty
+
+public class DisposingObservableNamedNode : ObservableNamedNode{
+	protected override IEnumerable<ObservableNamedNode> SetupPublicChildCollection(IEnumerable<ObservableNamedNode> innerCollection) {
+        return (innerCollection as ObservableCollection<ObservableNamedNode>).
+            ToFilteredReadOnlyObservableCollection(x => x.Name != "H");
+		//return base.SetupPublicChildCollection(innerCollection);
+	}
+	protected override void Dispose(bool disposing) {
+        Console.WriteLine($"sender : {this} Disposing");
+		base.Dispose(disposing);
+	}
+}
+```
+# WrapperにおけるRemovedChildNodeHandlerとDispose
+BindableTreeNodeWrapperのDispose過程を追っていきます。  
+以下のようにWrapperを定義して実行してみます。
+```c#
+public class NamedNodeWrapper : BindableTreeNodeWrapper<ObservableNamedNode,NamedNodeWrapper>{
+    public NamedNodeWrapper(ObservableNamedNode node) : base(node) { }
+
+	protected override NamedNodeWrapper GenerateChild(ObservableNamedNode sourceChildNode) {
+        return new NamedNodeWrapper(sourceChildNode);
+	}
+    public virtual string Name => Source.Name;
+
+	protected override void HandleRemovedChild(NamedNodeWrapper removedNode) {
+        Console.WriteLine($"{removedNode.Name} : Removed");
+		base.HandleRemovedChild(removedNode);
+	}
+	protected override void Dispose(bool disposing) {
+        Console.WriteLine($"{this.Name} : Disposing");
+		base.Dispose(disposing);
+	}
+}
+```
+```c#
+var sources = "ABCDEFGHIJKLMN".ToCharArray().Select(x => x.ToString()).ToDictionary(x => x, x => new ObservableNamedNode() { Name = x });
+//assemble source tree.
+var SrcRoot = sources.Values.AssembleAsNAryTree(2);
+sources["H"].AddChild(sources["F"]);
+
+//wrapping source tree.
+var WrprRoot = new NamedNodeWrapper(SrcRoot);
+Console.WriteLine(WrprRoot.ToTreeDiagram(x => $"{x.Name}, IsDisposed : {x.IsDisposed}"));
+
+
+//dispose node D wrapper.
+Console.WriteLine("Dispose node D Wrapper.");
+WrprRoot.Preorder().First(x => x.Name == "D").Dispose();
+Console.WriteLine(WrprRoot.ToTreeDiagram(x => $"{x.Name}, IsDisposed : {x.IsDisposed}"));
+
+//remove node D.
+Console.WriteLine("Remove node D.");
+sources["D"].TryRemoveOwn();
+Console.WriteLine(WrprRoot.ToTreeDiagram(x => $"{x.Name}, IsDisposed : {x.IsDisposed}"));
+
+//remove node B.
+Console.WriteLine("Remove node B");
+sources["B"].TryRemoveOwn();
+Console.WriteLine(WrprRoot.ToTreeDiagram(x => $"{x.Name}, IsDisposed : {x.IsDisposed}"));
+```
+
+nodeDのラッパーをDisposeした場合、その子孫ノードも含めてDisposeされますが、nodeDのラッパー自体は親ノードからは削除されません。  
+また、既に破棄されているラッパーは`HandleRemovedChild`メソッドでハンドルされません。
