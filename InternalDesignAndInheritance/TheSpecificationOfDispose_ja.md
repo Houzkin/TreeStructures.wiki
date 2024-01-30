@@ -76,7 +76,7 @@ public class DisposingObservableNamedNode : ObservableNamedNode{
         var flitered = (innerCollection as ObservableCollection<ObservableNamedNode>).ToSortFilterObservable();
         flitered.FilterBy(x => x.Name != "H", x => x.Name);
         return flitered;
-		//return base.SetupPublicChildCollection(innerCollection);
+        //return base.SetupPublicChildCollection(innerCollection);
 	}
 	protected override void Dispose(bool disposing) {
         Console.WriteLine($"sender : {this} Disposing");
@@ -92,19 +92,19 @@ public class NamedNodeWrapper : BindableTreeNodeWrapper<ObservableNamedNode,Name
     //constructor
     public NamedNodeWrapper(ObservableNamedNode node) : base(node) { }
 
-	protected override NamedNodeWrapper GenerateChild(ObservableNamedNode sourceChildNode) 
+    protected override NamedNodeWrapper GenerateChild(ObservableNamedNode sourceChildNode) 
         => new NamedNodeWrapper(sourceChildNode);
 	
     public virtual string Name => Source.Name;
 
-	protected override void HandleRemovedChild(NamedNodeWrapper removedNode) {
+    protected override void HandleRemovedChild(NamedNodeWrapper removedNode) {
         Console.WriteLine($"{removedNode.Name} : Removed");
-		base.HandleRemovedChild(removedNode);
-	}
-	protected override void Dispose(bool disposing) {
+        base.HandleRemovedChild(removedNode);
+    }
+    protected override void Dispose(bool disposing) {
         Console.WriteLine($"{this.Name} : Disposing");
-		base.Dispose(disposing);
-	}
+        base.Dispose(disposing);
+    }
 }
 ```
 ```c#
