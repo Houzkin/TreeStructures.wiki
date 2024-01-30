@@ -188,5 +188,6 @@ Console.WriteLine(WrprRoot.ToTreeDiagram(x => $"{x.Name}, IsDisposed : {x.IsDisp
 
 WrprRoot.Dispose();
 ```
+![screenshot 45](https://github.com/Houzkin/TreeStructures/assets/12586097/ef5dcaed-5b8f-4c2c-9068-76dab90b4271)
 
 隠蔽したnodeBとダミーのDisposeメソッドも呼び出されています。
