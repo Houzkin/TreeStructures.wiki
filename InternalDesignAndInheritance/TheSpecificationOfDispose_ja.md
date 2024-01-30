@@ -3,10 +3,10 @@ GeneralTreeとその派生型では、TreeNodeBase.DisposeProcessメソッドを
 以下のコードを使ってDispose処理を追っていきます。
 ```c#
 public class DisposingObservableNamedNode : ObservableNamedNode{
-	protected override void Dispose(bool disposing) {
+    protected override void Dispose(bool disposing) {
         Console.WriteLine($"sender : {this} Disposing");
-		base.Dispose(disposing);
-	}
+        base.Dispose(disposing);
+    }
 }
 ```
 ```c#
