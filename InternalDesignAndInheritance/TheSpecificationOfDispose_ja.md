@@ -67,16 +67,15 @@ nodeB も含め、Disposeされたノードは全て切り離された状態に�
     2. nodeD Removed -> Notify ParentProperty and Structure Changed
     3. nodeD Disposed
 3. Disposed nodeB
-
+## Disposeの対象
 このDispose処理は、`ITreeNode.Children`プロパティに対して実行されます。  
 そのため、以下のようにフィルターをかけるなどして隠蔽した子ノードに対しては実行されません。  
 ```c#
-using Reactive.Bindings.Helpers; // used ReactiveProperty
-
 public class DisposingObservableNamedNode : ObservableNamedNode{
 	protected override IEnumerable<ObservableNamedNode> SetupPublicChildCollection(IEnumerable<ObservableNamedNode> innerCollection) {
-        return (innerCollection as ObservableCollection<ObservableNamedNode>).
-            ToFilteredReadOnlyObservableCollection(x => x.Name != "H");
+        var flitered = (innerCollection as ObservableCollection<ObservableNamedNode>).ToSortFilterObservable();
+        flitered.FilterBy(x => x.Name != "H", x => x.Name);
+        return flitered;
 		//return base.SetupPublicChildCollection(innerCollection);
 	}
 	protected override void Dispose(bool disposing) {
@@ -90,11 +89,12 @@ BindableTreeNodeWrapperのDispose過程を追っていきます。
 以下のようにWrapperを定義して実行してみます。
 ```c#
 public class NamedNodeWrapper : BindableTreeNodeWrapper<ObservableNamedNode,NamedNodeWrapper>{
+    //constructor
     public NamedNodeWrapper(ObservableNamedNode node) : base(node) { }
 
-	protected override NamedNodeWrapper GenerateChild(ObservableNamedNode sourceChildNode) {
-        return new NamedNodeWrapper(sourceChildNode);
-	}
+	protected override NamedNodeWrapper GenerateChild(ObservableNamedNode sourceChildNode) 
+        => new NamedNodeWrapper(sourceChildNode);
+	
     public virtual string Name => Source.Name;
 
 	protected override void HandleRemovedChild(NamedNodeWrapper removedNode) {
@@ -138,3 +138,55 @@ Console.WriteLine(WrprRoot.ToTreeDiagram(x => $"{x.Name}, IsDisposed : {x.IsDisp
 
 nodeDのラッパーをDisposeした場合、その子孫ノードも含めてDisposeされますが、nodeDのラッパー自体は親ノードからは削除されません。  
 また、既に破棄されているラッパーは`HandleRemovedChild`メソッドでハンドルされません。
+
+## Disposeの対象
+BindableWrapperのDispose対象となるノードは、CombinableChildWrapperCollectionに結合されたラッパーとなります。  
+故に、フィルターをかけて隠蔽したノードもDisposeの対象となります。  
+先ほど定義した`NamedNodeWrapper`を以下のように追記して実行してみます。  
+```c#
+public class NamedNodeWrapper : BindableTreeNodeWrapper<ObservableNamedNode,NamedNodeWrapper>{
+    //...
+
+    ObservableCollection<NamedNodeWrapper> artificals = new();
+    ReadOnlySortFilterObservableCollection<NamedNodeWrapper> filterable;
+
+    protected override IEnumerable<NamedNodeWrapper> SetupPublicChildCollection(CombinableChildWrapperCollection<NamedNodeWrapper> children) {
+        children.AppendCollection(artificals);
+        filterable = children.ToSortFilterObservable();
+        return filterable;
+    }
+    public void Hide(string name){
+        filterable.FilterBy(x => x.Name != name, x => x.Name);
+    }
+    public void AddArtificalChild(string name){
+        this.artificals.Add(new AnnonymousNamedWrapper(name));
+    }
+}
+
+public class AnnonymousNamedWrapper : NamedNodeWrapper{
+    public AnnonymousNamedWrapper(string name) : base(null) { 
+        this.Name = name;
+    }
+    public override string Name { get; }
+}
+```
+
+実行するコード
+```c#
+var sources = "ABCDEFGHIJKL".ToCharArray().Select(x => x.ToString()).ToDictionary(x => x, x => new ObservableNamedNode() { Name = x });
+//assemble source tree.
+var SrcRoot = sources.Values.AssembleAsNAryTree(2);
+
+//wrapping source tree.
+var WrprRoot = new NamedNodeWrapper(SrcRoot);
+Console.WriteLine(WrprRoot.ToTreeDiagram(x => $"{x.Name}, IsDisposed : {x.IsDisposed}"));
+
+//hide nodeB and add dummy wrapper child.
+WrprRoot.Hide("B");
+WrprRoot.AddArtificalChild("Dmy");
+Console.WriteLine(WrprRoot.ToTreeDiagram(x => $"{x.Name}, IsDisposed : {x.IsDisposed}"));
+
+WrprRoot.Dispose();
+```
+
+隠蔽したnodeBとダミーのDisposeメソッドも呼び出されています。
