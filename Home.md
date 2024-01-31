@@ -9,12 +9,12 @@ ver 1.5.x
   + [Constructing an N-ary Tree](https://github.com/Houzkin/TreeStructure/wiki/AssembleNaryTreeSample)
   + [Wrapper](https://github.com/Houzkin/TreeStructure/wiki/WrapperSample)
   + [BindableWrapper](https://github.com/Houzkin/TreeStructure/wiki/BindableWrapperSample)
-  + Extension Methods [[Reference：src/TreeStructures/Linq]](https://github.com/Houzkin/TreeStructures/tree/master/src/TreeStructuresStd/Linq)
+  + [Extension Methods](https://github.com/Houzkin/TreeStructures/wiki/ExtensionMethodsSample)
       * Enumeration
       * Navigatiion
       * Editing
       * Getting Parameters
-      * Determination
+      * Predicate
       * Conversion
       * Assembly
   + [Serialize/Deserialize](https://github.com/Houzkin/TreeStructures/wiki/SerializeDeserialize)
