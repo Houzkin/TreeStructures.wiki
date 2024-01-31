@@ -9,7 +9,7 @@ ver-1.5.x
   + [NaryTreeの構築](https://github.com/Houzkin/TreeStructures/wiki/AssembleNaryTreeSample_ja)
   + [Wrapper](https://github.com/Houzkin/TreeStructures/wiki/WrapperSample_ja)
   + [BindableWrapper](https://github.com/Houzkin/TreeStructures/wiki/BindableWrapperSample_ja)
-  + Extension Methods [[参照：src/TreeStructures/Linq]](https://github.com/Houzkin/TreeStructures/tree/master/src/TreeStructuresStd/Linq)
+  + [Extension Methods](https://github.com/Houzkin/TreeStructures/wiki/ExtensionMethodsSample_ja)
       * 列挙
       * 移動
       * 編集

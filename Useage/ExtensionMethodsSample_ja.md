@@ -56,6 +56,15 @@ readonlySortFilterObservable.SortBy(x => x.Comment.Length, Comparer<int>.Default
 
 # ITreeNode
 ### DescendArrivals
+```c#
+public static IEnumerable<T> DescendArrivals<T, Trc>(this ITreeNode<T> self, Func<T, Trc> selector, IEnumerable<Trc> trace, IEqualityComparer<Trc>? comparer = null) 
+    where T : ITreeNode<T> ;
+
+public static IEnumerable<T> DescendArrivals<T>(this ITreeNode<T> self,Func<T,bool> predicate)
+    where T:ITreeNode<T>;
+
+```
+使用例：
 ```
 A  
 ├ B  
@@ -79,6 +88,14 @@ Console.WriteLine(string.Join(",", nodes.Select(x => x.Name)));
 // D,d
 ```
 ### DescendTraces
+```c#
+public static IReadOnlyList<IEnumerable<T>> DescendTraces<T,Trc>(this ITreeNode<T> self,Func<T,Trc> selector,IEnumerable<Trc> trace,IEqualityComparer<Trc>? comparer = null) 
+    where T : ITreeNode<T> ;
+
+public static IReadOnlyList<IEnumerable<T>> DescendTraces<T>(this ITreeNode<T> self, Func<T, bool> predicate)
+    where T:ITreeNode<T>;
+```
+使用例：
 ```c#
 var nodetraces = root.DescendTraces(
     x => x.Name, 
