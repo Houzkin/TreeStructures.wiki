@@ -1,5 +1,7 @@
 # ReadOnlySortFilterObservableCollection
-A collection that synchronizes with a specified ObservableCollection or ReadOnlyObservableCollection, allowing sorting and filtering to be configured.
+A collection that synchronizes with a specified ObservableCollection or ReadOnlyObservableCollection, allowing sorting and filtering to be configured.  
+This is a class defined for use within the SetupPublicChildCollection method of the HierarchyWrapper class.  
+It is useful for scenarios where you want to apply filters or sorts without modifying the original collection.
 ```c#
 var rmd = new RandomDateTime(new DateTime(2023, 1, 1), new DateTime(2024, 12, 31));
 var dtlist = new ObservableCollection<DateTime>() { rmd.Next(), rmd.Next(), rmd.Next(), };

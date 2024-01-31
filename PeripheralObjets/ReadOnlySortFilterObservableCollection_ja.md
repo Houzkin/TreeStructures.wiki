@@ -1,5 +1,7 @@
 # ReadOnlySortFilterObservableCollection
 指定したObservableCollectionまたはReadOnlyObservableCollectionと同期する、ソートとフィルターを設定可能なコレクションです。  
+HierarchyWrapperクラスのSetupPublicChildCollectionメソッド内で使用するために定義したクラスですが、
+元のコレクションに変更を加えずにフィルターやソートをかけたい、といった場面で有用です。
 ```c#
 var rmd = new RandomDateTime(new DateTime(2023, 1, 1), new DateTime(2024, 12, 31));
 var dtlist = new ObservableCollection<DateTime>() { rmd.Next(), rmd.Next(), rmd.Next(), };
