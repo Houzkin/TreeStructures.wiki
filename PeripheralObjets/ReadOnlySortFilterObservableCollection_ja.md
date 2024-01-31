@@ -19,6 +19,9 @@ dtlist.Add(rmd.Next());
 dtlist.Add(rmd.Next());
 Console.WriteLine(string.Join(", ", sfo.Select(x => x.ToString("yyyy/MM/dd"))));
 ```
+![screenshot 46](https://github.com/Houzkin/TreeStructures/assets/12586097/23bceceb-c8f2-41ef-84bd-da98f5fd01cb)
+
+
 各要素のプロパティ変更により、ソート・フィルター結果の更新にも対応しています。  
 INotifyPropertyChangedを実装したHeadOfStateクラスを使用して実行してみます。  
 ```c#
@@ -91,7 +94,9 @@ foreach(var item in heads.Where(x=>x.State=="UK")){
 }
 Console.WriteLine(string.Join("\n", sfoheads.Select(x => $"State:{x.State}, Name:{x.Name}, Birthday:{x.Birthday.ToString("yyyy/MM/dd")}, IsRepublic:{x.IsRepublic}, IsEmpress:{x.IsEmpress}")));
 ```
+![screenshot 47](https://github.com/Houzkin/TreeStructures/assets/12586097/0aeb895d-5fab-411a-84ca-227d8ff9f936)
+
 フィルターまたはソートの関数は上書きされます。  
 フィルターまたはソートの関数がプロパティをそのまま指定する場合は、指定したプロパティが変更された場合でもコレクションは更新されます。  
-`x=>x.State.Length`のように、指定するプロパティがINotifyPropertyChangedを実装していない場合や、`x=>x.IsRepublic && x.IsEmpress`のようにプロパティの指定ではない場合、可変長引数でコレクションの更新のトリガーとなるプロパティを指定できます。
+`x=>x.State.Length`のように、指定するプロパティがINotifyPropertyChangedを実装していない場合や、`x=>x.IsRepublic && x.IsEmpress`のようにプロパティの指定ではない場合、可変長引数でコレクションの更新のトリガーとなるプロパティを指定できます。  
 ex: `sfoheads.FilterBy(x=>x.IsRepublic && x.IsEmpress,x=>x.IsRepublic,x=>x.IsEmpress);`
