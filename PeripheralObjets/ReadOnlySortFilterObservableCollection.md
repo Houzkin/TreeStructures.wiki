@@ -10,7 +10,7 @@ Console.WriteLine("initial state");
 Console.WriteLine(string.Join(", ", sfo.Select(x => x.ToString("yyyy/MM/dd"))));
 
 Console.WriteLine("sort");
-sfo.CompareBy(x => x);
+sfo.SortBy(x => x);
 Console.WriteLine(string.Join(", ", sfo.Select(x => x.ToString("yyyy/MM/dd"))));
 
 Console.WriteLine("add elements");
