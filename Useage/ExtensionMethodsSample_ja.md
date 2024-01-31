@@ -49,6 +49,37 @@ Comparerの結果を反転させる。
 ```c#
 public static InvertibleComparer<T> Invert<T>(this IComparer<T> self);
 ```
+使用例：
 ```c#
 readonlySortFilterObservable.SortBy(x => x.Comment.Length, Comparer<int>.Default.Invert(), x => x.Comment);
+```
+
+# ITreeNode
+### DescendArrivals
+```
+A  
+├ B  
+│ ├ D  
+│ │ ├ H  
+│ │ └ I  
+│ └ E  
+│   ├ J  
+│   └ K  
+└ b  
+  ├ F  
+  └ d  
+```
+```c#
+var nodes = root.DescendArrivals(x => x.Name, new string[] { "A", "B", "D" },Equality<string>.ComparerBy(x=>x.ToUpper()));
+Console.WriteLine(string.Join(",", nodes.Select(x => x.Name)));
+// D,d
+```
+### DescendTraces
+```c#
+var nodetraces = root.DescendTraces(x => x.Name, new string[] { "A", "B", "D" }, Equality<string>.ComparerBy(x => x.ToUpper()));
+foreach(var trace in nodetraces){
+	Console.WriteLine(string.Join(",", trace.Select(x => x.Name)));
+}
+// A,B,D
+// A,b,d
 ```
