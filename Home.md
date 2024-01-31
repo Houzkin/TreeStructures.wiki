@@ -29,7 +29,7 @@ ver 1.5.x
   + [PropertyChangeProxy](https://github.com/Houzkin/TreeStructures/wiki/PropertyChangedProxy)
   + [ImitableCollection](https://github.com/Houzkin/TreeStructures/wiki/ImitableCollection)
   + [CombinableObservableCollection](https://github.com/Houzkin/TreeStructures/wiki/CombinableObservableCollection)
-  + ReadOnlySortFilterObservableCollection
+  + [ReadOnlySortFilterObservableCollection](https://github.com/Houzkin/TreeStructures/wiki/ReadOnlySortFilterObservableCollection)
 * Predefined Trees
   + [DateTimeTree](https://github.com/Houzkin/TreeStructures/wiki/DateTimeTree)
   + [ObservedPropertyTree](https://github.com/Houzkin/TreeStructures/wiki/ObservedPropertyTree)

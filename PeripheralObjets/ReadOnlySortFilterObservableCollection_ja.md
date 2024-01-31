@@ -77,11 +77,11 @@ Console.WriteLine(string.Join("\n", sfoheads.Select(x => $"State:{x.State}, Name
 
 
 Console.WriteLine("\nsort birthday");
-sfoheads.CompareOf(x => x.Birthday);
+sfoheads.SortProperty(x => x.Birthday);
 Console.WriteLine(string.Join("\n", sfoheads.Select(x => $"State:{x.State}, Name:{x.Name}, Birthday:{x.Birthday.ToString("yyyy/MM/dd")}, IsRepublic:{x.IsRepublic}, IsEmpress:{x.IsEmpress}")));
 
 Console.WriteLine("\nsort state");
-sfoheads.CompareBy(x => x.State.Length, x => x.State);
+sfoheads.SortBy(x => x.State.Length, x => x.State);
 Console.WriteLine(string.Join("\n", sfoheads.Select(x => $"State:{x.State}, Name:{x.Name}, Birthday:{x.Birthday.ToString("yyyy/MM/dd")}, IsRepublic:{x.IsRepublic}, IsEmpress:{x.IsEmpress}")));
 
 Console.WriteLine("\nClear filter");
