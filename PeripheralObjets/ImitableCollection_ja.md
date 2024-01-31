@@ -3,7 +3,12 @@ HierarchyWrapperで使用されます。
 Sourceの子ノードと同期するコレクションとして使用し、CombinableObservableCollectionを継承したCombinableChildWrapperCollectionによって結合可能な状態で提供されます。  
 
 ```c#
-public class ImitableCollection : INotifyCollectionChanged, INotifyPropertyChanged, IDisposable{ }
+public class ImitableCollection : INotifyCollectionChanged, INotifyPropertyChanged, IDisposable{
+
+    public static ImitableCollection<TSrc,TConv> Create<TSrc,TConv>(IEnumerable<TSrc> collection,Func<TSrc,TConv> converter,Action<TConv>? removedAction = null, bool isImitate = true) 
+    where TConv : class ;
+
+ }
 
 public class ImitableCollection<TConv> : ImitableCollection, IReadOnlyList<TConv> 
     where TConv : class {

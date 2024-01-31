@@ -9,7 +9,7 @@ ver 1.5.x
   + [Constructing an N-ary Tree](https://github.com/Houzkin/TreeStructure/wiki/AssembleNaryTreeSample)
   + [Wrapper](https://github.com/Houzkin/TreeStructure/wiki/WrapperSample)
   + [BindableWrapper](https://github.com/Houzkin/TreeStructure/wiki/BindableWrapperSample)
-  + Extension Methods [[Reference：src/TreeStructures/Linq]](https://github.com/Houzkin/TreeStructures/tree/master/src/TreeStructure/Linq)
+  + Extension Methods [[Reference：src/TreeStructures/Linq]](https://github.com/Houzkin/TreeStructures/tree/master/src/TreeStructuresStd/Linq)
       * Enumeration
       * Navigatiion
       * Editing

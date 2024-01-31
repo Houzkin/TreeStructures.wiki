@@ -35,4 +35,4 @@ where TNode : class, IObservableTreeNode<TNode>{
 ```
 LateEvaluateTreeは、LateEvaluateと同様、最初に呼び出された時と最後のIDisposableが破棄された時でツリーの構造が変化していた場合に変更通知を発行します。  
 # 使用箇所
-[ObservableGeneralTreeNode](https://github.com/Houzkin/TreeStructures/blob/master/src/TreeStructure/TreeNode/ObservableGeneralTreeNode.cs)
+[ObservableGeneralTreeNode](https://github.com/Houzkin/TreeStructures/blob/master/src/TreeStructuresStd/TreeNode/ObservableGeneralTreeNode.cs)

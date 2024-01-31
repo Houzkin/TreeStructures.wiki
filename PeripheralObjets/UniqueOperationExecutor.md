@@ -36,4 +36,4 @@ where TNode : class, IObservableTreeNode<TNode>{
 ```
 LateEvaluateTree, like LateEvaluate, issues change notifications when the tree structure changes, but only when it is first called and when the last IDisposable is disposed.
 # Where used
-[ObservableGeneralTreeNode](https://github.com/Houzkin/TreeStructures/blob/master/src/TreeStructure/TreeNode/ObservableGeneralTreeNode.cs)
+[ObservableGeneralTreeNode](https://github.com/Houzkin/TreeStructures/blob/master/src/TreeStructuresStd/TreeNode/ObservableGeneralTreeNode.cs)
