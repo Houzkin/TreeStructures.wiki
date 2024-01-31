@@ -70,16 +70,23 @@ A
   └ d  
 ```
 ```c#
-var nodes = root.DescendArrivals(x => x.Name, new string[] { "A", "B", "D" },Equality<string>.ComparerBy(x=>x.ToUpper()));
+var nodes = root.DescendArrivals(
+    x => x.Name, 
+    new string[] { "A", "B", "D" },
+    Equality<string>.ComparerBy(x=>x.ToUpper()));
+
 Console.WriteLine(string.Join(",", nodes.Select(x => x.Name)));
 // D,d
 ```
 ### DescendTraces
 ```c#
-var nodetraces = root.DescendTraces(x => x.Name, new string[] { "A", "B", "D" }, Equality<string>.ComparerBy(x => x.ToUpper()));
-foreach(var trace in nodetraces){
+var nodetraces = root.DescendTraces(
+    x => x.Name, 
+    new string[] { "A", "B", "D" }, 
+    Equality<string>.ComparerBy(x => x.ToUpper()));
+
+foreach(var trace in nodetraces)
 	Console.WriteLine(string.Join(",", trace.Select(x => x.Name)));
-}
 // A,B,D
 // A,b,d
 ```
