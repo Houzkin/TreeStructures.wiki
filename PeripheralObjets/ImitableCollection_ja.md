@@ -29,3 +29,6 @@ public class ImitableCollection<TSrc,TConv> : ImitableCollection<TConv>
     bool isImitate = true);
 }
 ```
+# Where used 
++ HierarchyWrapper
++ ReadOnlySortFilterObservableCollection

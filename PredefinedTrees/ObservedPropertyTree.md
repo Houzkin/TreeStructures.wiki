@@ -93,3 +93,6 @@ Please dispose of the ObservedPropertyTree after use.
 ```c#
 overvingTree.Dispose();
 ```
+
+# Where used
++ ReadOnlySortFilterObservableCollection

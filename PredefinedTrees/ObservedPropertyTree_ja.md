@@ -95,3 +95,6 @@ Console.WriteLine(observingTree.Root.ToTreeDiagram(x => x.NamedProperty));
 ```c#
 overvingTree.Dispose();
 ```
+
+# Where used
++ ReadOnlySortFilterObservableCollection
