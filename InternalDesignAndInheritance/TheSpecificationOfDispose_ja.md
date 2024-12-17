@@ -68,8 +68,10 @@ nodeB も含め、Disposeされたノードは全て切り離された状態に�
     3. nodeD Disposed
 3. Disposed nodeB
 ## Disposeの対象
-このDispose処理は、`ITreeNode.Children`プロパティに対して実行されます。  
-そのため、以下のようにフィルターをかけるなどして隠蔽した子ノードに対しては実行されません。  
+~~このDispose処理は、`ITreeNode.Children`プロパティに対して実行されます。  
+そのため、以下のようにフィルターをかけるなどして隠蔽した子ノードに対しては実行されません。~~  
+ver1.8.0以降は隠蔽された子ノードに対してもDispose処理が実行されます。  
+上記のDisposingObservableNamedNodeを以下のように変更して実行すると、nodeHからの変更通知はありませんが、Dispose処理が実行されたことがわかります。
 ```c#
 public class DisposingObservableNamedNode : ObservableNamedNode{
 	protected override IEnumerable<ObservableNamedNode> SetupPublicChildCollection(IEnumerable<ObservableNamedNode> innerCollection) {
@@ -84,6 +86,7 @@ public class DisposingObservableNamedNode : ObservableNamedNode{
 	}
 }
 ```
+
 # WrapperにおけるRemovedChildNodeHandlerとDispose
 BindableTreeNodeWrapperのDispose過程を追っていきます。  
 以下のようにWrapperを定義して実行してみます。

@@ -70,8 +70,10 @@ Disposed nodes, including nodeB, are all left in a detached state.
 3. Disposed nodeB
 
 ## Target of Disposal
-This disposal process is executed on the `ITreeNode.Children` property.  
-Therefore, it is not executed on hidden child nodes, filtered out using methods such as the following:
+~~This disposal process is executed on the `ITreeNode.Children` property.  
+Therefore, it is not executed on hidden child nodes, filtered out using methods such as the following:~~  
+From version 1.8.0 onward, the Dispose process is also executed for hidden child nodes.
+If you modify the `DisposingObservableNamedNode` as shown below and execute it, there will be no change notifications from nodeH, but you can confirm that the Dispose process has been executed.
 ```c#
 public class DisposingObservableNamedNode : ObservableNamedNode{
 	protected override IEnumerable<ObservableNamedNode> SetupPublicChildCollection(IEnumerable<ObservableNamedNode> innerCollection) {
