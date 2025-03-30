@@ -43,7 +43,7 @@ public static　partial class SampleA {
         Console.WriteLine(A.ToTreeDiagram(x => $"Name:{x.Name},Height:{x.Height()},Depth:{x.Depth()},TreeIndex:{x.TreeIndex()}"));
 
 ```
-![screenshot 14](https://github.com/Houzkin/TreeStructures/assets/12586097/7fa63230-1aea-49ba-8b3a-ce2c80954776)
+![screenshot 14](https://github.com/user-attachments/assets/3778b0c5-4050-41eb-80cb-834c36c15576)   
 
 For moving nodes, you can use the `AddChild`method to add a node as a child node of another node.  
 However, it is not possible to add nodes if there is a cyclic relationship or if there are duplicate sibling nodes.
