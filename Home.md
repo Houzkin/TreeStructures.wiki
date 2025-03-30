@@ -1,5 +1,4 @@
 I will provide an example and specifications for the classes defined in this library.  
-ver 1.5.x  
 
 [日本語](https://github.com/Houzkin/TreeStructure/wiki/Home_ja)
 # Table of Contents

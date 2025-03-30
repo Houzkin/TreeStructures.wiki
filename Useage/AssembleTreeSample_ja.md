@@ -7,7 +7,7 @@ public class NamedNode : GeneralTreeNode<NamedNode> {
     public string Name { get; set; }
 }
 ```
-AddChildメソッドを使用して組み立てる。
+## AddChildメソッドを使用して組み立てる。
 ```c#
 public static　partial class SampleA {
     public static void Method() {
@@ -68,7 +68,7 @@ public static　partial class SampleA {
 ![screenshot 16](https://github.com/Houzkin/TreeStructures/assets/12586097/a8281e22-f29b-4cd1-9fca-933c99cbc311)
 
 
-ツリーインデックスを使用する例とAssembleAsNAryTreeメソッドを使用する例
+## ツリーインデックスを使用する例とAssembleAsNAryTreeメソッドを使用する例
 ```c#
         Console.WriteLine("Assembling from a Dictionary with specified indices.");
         var dic = new Dictionary<int[], NamedNode>() {
@@ -131,7 +131,96 @@ public static　partial class SampleA {
 }
 ```
 ![screenshot 17](https://github.com/Houzkin/TreeStructures/assets/12586097/77e20cb8-e0a1-425f-8414-eff4c0ca435f)
-![screenshot 18](https://github.com/Houzkin/TreeStructures/assets/12586097/0ce9c71f-aea5-4f1b-a848-73ab83585e88)
+![screenshot 18](https://github.com/Houzkin/TreeStructures/assets/12586097/0ce9c71f-aea5-4f1b-a848-73ab83585e88)  
+
+## ノードパスを使用する
+``` c#
+var pathlist = new List<NodePath<string>>() {
+    new("A","BB"),
+    new("A"),
+    new("A","C"),
+    new("A","C","D"),
+    new("A","B"),
+    new("A","C","E"),
+    new("A","F"),
+    new("A","G","O","R"),
+    new("A","B","D"),
+    new("A","B","D","O"),
+};
+var pt = pathlist.AssembleTreeByPath(x => new NamedNode() { Name = x.Last() });
+Console.WriteLine(pt.ToTreeDiagram(x => x.Name));
+/*
+A
+├ BB
+├ C
+│ ├ D
+│ └ E
+├ B
+│ └ D
+│   └ O
+├ F
+└ G
+  └ O
+    └ R
+*/
+
+pt.RemoveAllDescendant(a => a.Name == "D");
+Console.WriteLine(pt.ToTreeDiagram(x => x.Name));
+/*
+A
+├ BB
+├ C
+│ └ E
+├ B
+├ F
+└ G
+  └ O
+    └ R
+*/
+```
+ツリー構築に必要なすべてのノードに対するパスが含まれている場合、Dictionaryから構築することもできます。  
+上記、`pathlist`にはノードパス("A","G")が存在しないので、Dictionaryから構築した場合、それより末端のノードは追加されません。
+``` c#
+var pathDic = pathlist.ToDictionary(x => x, x => new NamedNode() { Name = x.Last() });
+var ptt = pathDic.AssembleTreeByPath();
+Console.WriteLine(ptt.ToTreeDiagram(x => x.Name));
+/*
+A
+├ BB
+├ C
+│ ├ D
+│ └ E
+├ B
+│ └ D
+│   └ O
+└ F
+*/
+```
+複数のルートが存在する場合は `AssembleForestByPath` を使用します。
+``` c#
+pathlist.AddRange( new List<NodePath<string>>() { new("FF"),new("FF", "G"),});
+
+foreach(var p in pathlist.AssembleForestByPath(x=> new NamedNode(){ Name = x.Last() })){
+    Console.WriteLine(p.ToTreeDiagram(x => x.Name));
+}
+/*
+A
+├ BB
+├ C
+│ ├ D
+│ └ E
+├ B
+│ └ D
+│   └ O
+├ F
+└ G
+  └ O
+    └ R
+
+FF
+└ G
+*/
+```
 
 # AddChild,RemoveChildの戻り値
 ノードの追加メソッドの戻り値はSelf、削除メソッドの戻り値は削除された子ノードが返ってきます。  

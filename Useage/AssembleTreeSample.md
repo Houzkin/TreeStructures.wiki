@@ -7,7 +7,7 @@ public class NamedNode : GeneralTreeNode<NamedNode> {
     public string Name { get; set; }
 }
 ```
-Assemble the tree using the `AddChild`method.
+## Assemble the tree using the `AddChild`method.
 ```c#
 public static　partial class SampleA {
     public static void Method() {
@@ -66,7 +66,7 @@ However, it is not possible to add nodes if there is a cyclic relationship or if
 ![screenshot 15](https://github.com/Houzkin/TreeStructures/assets/12586097/d25c0635-f69d-4938-98ca-9f43861746d4)
 ![screenshot 16](https://github.com/Houzkin/TreeStructures/assets/12586097/a8281e22-f29b-4cd1-9fca-933c99cbc311)
 
-Example of using `TreeIndex` and `AssembleAsNAryTree`method.
+## Example of using `TreeIndex` and `AssembleAsNAryTree`method.
 ```c#
         Console.WriteLine("Assembling from a Dictionary with specified indices.");
         var dic = new Dictionary<int[], NamedNode>() {
@@ -130,6 +130,96 @@ Example of using `TreeIndex` and `AssembleAsNAryTree`method.
 ```
 ![screenshot 17](https://github.com/Houzkin/TreeStructures/assets/12586097/77e20cb8-e0a1-425f-8414-eff4c0ca435f)
 ![screenshot 18](https://github.com/Houzkin/TreeStructures/assets/12586097/0ce9c71f-aea5-4f1b-a848-73ab83585e88)
+
+## Example of using `AssempbleTreeByPath` method.
+``` c#
+var pathlist = new List<NodePath<string>>() {
+    new("A","BB"),
+    new("A"),
+    new("A","C"),
+    new("A","C","D"),
+    new("A","B"),
+    new("A","C","E"),
+    new("A","F"),
+    new("A","G","O","R"),
+    new("A","B","D"),
+    new("A","B","D","O"),
+};
+var pt = pathlist.AssembleTreeByPath(x => new NamedNode() { Name = x.Last() });
+Console.WriteLine(pt.ToTreeDiagram(x => x.Name));
+/*
+A
+├ BB
+├ C
+│ ├ D
+│ └ E
+├ B
+│ └ D
+│   └ O
+├ F
+└ G
+  └ O
+    └ R
+*/
+
+pt.RemoveAllDescendant(a => a.Name == "D");
+Console.WriteLine(pt.ToTreeDiagram(x => x.Name));
+/*
+A
+├ BB
+├ C
+│ └ E
+├ B
+├ F
+└ G
+  └ O
+    └ R
+*/
+```
+If the dictionary contains paths for all the nodes required to construct the tree, you can also build it from a dictionary.
+In the example above, pathlist does not include the node path ("A", "G"), so when constructing from the dictionary, any descendant nodes beyond that point will not be added.
+``` c#
+var pathDic = pathlist.ToDictionary(x => x, x => new NamedNode() { Name = x.Last() });
+var ptt = pathDic.AssembleTreeByPath();
+Console.WriteLine(ptt.ToTreeDiagram(x => x.Name));
+/*
+A
+├ BB
+├ C
+│ ├ D
+│ └ E
+├ B
+│ └ D
+│   └ O
+└ F
+*/
+```
+If multiple roots exist, use AssembleForestByPath.
+``` c#
+pathlist.AddRange( new List<NodePath<string>>() { new("FF"),new("FF", "G"),});
+
+foreach(var p in pathlist.AssembleForestByPath(x=> new NamedNode(){ Name = x.Last() })){
+    Console.WriteLine(p.ToTreeDiagram(x => x.Name));
+}
+/*
+A
+├ BB
+├ C
+│ ├ D
+│ └ E
+├ B
+│ └ D
+│   └ O
+├ F
+└ G
+  └ O
+    └ R
+
+FF
+└ G
+*/
+```
+
 # AddChild,RemoveChild Return Values
 
 The return value of the node's `AddChild` method is Self, and the return value of the `RemoveChild` method is the removed child node.
