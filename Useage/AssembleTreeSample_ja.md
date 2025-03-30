@@ -43,7 +43,9 @@ public static　partial class SampleA {
         Console.WriteLine(A.ToTreeDiagram(x => $"Name:{x.Name},Height:{x.Height()},Depth:{x.Depth()},TreeIndex:{x.TreeIndex()}"));
 
 ```
-![screenshot 14](https://github.com/user-attachments/assets/72e9ab8c-bd2c-45f0-bb75-226376a8a721)
+![screenshot 14](https://github.com/user-attachments/assets/d67d59f1-90c5-4f1c-aa70-59ed5ff2368d)  
+
+
 ノードを移動させるには、AddChildによって指定したノードの子ノードとして追加できます。  
 ただし、ノードが循環する、または兄弟ノードと重複する場合は追加できません。
 ```c#
