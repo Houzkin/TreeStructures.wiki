@@ -40,7 +40,7 @@ public static　partial class SampleA {
 
         Console.WriteLine(A.ToTreeDiagram(x => x.Name));
         Console.WriteLine("Displaying height, level, and node index as additional information.");
-        Console.WriteLine(A.ToTreeDiagram(x => $"Name:{x.Name},Height:{x.Height()},Depth:{x.Depth()},NodeIndex:{x.NodeIndex()}"));
+        Console.WriteLine(A.ToTreeDiagram(x => $"Name:{x.Name},Height:{x.Height()},Depth:{x.Depth()},TreeIndex:{x.TreeIndex()}"));
 
 ```
 ![screenshot 14](https://github.com/Houzkin/TreeStructures/assets/12586097/7fa63230-1aea-49ba-8b3a-ce2c80954776)
@@ -66,7 +66,7 @@ However, it is not possible to add nodes if there is a cyclic relationship or if
 ![screenshot 15](https://github.com/Houzkin/TreeStructures/assets/12586097/d25c0635-f69d-4938-98ca-9f43861746d4)
 ![screenshot 16](https://github.com/Houzkin/TreeStructures/assets/12586097/a8281e22-f29b-4cd1-9fca-933c99cbc311)
 
-Example of using `NodeIndex` and `AssembleAsNAryTree`method.
+Example of using `TreeIndex` and `AssembleAsNAryTree`method.
 ```c#
         Console.WriteLine("Assembling from a Dictionary with specified indices.");
         var dic = new Dictionary<int[], NamedNode>() {

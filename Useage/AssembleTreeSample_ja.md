@@ -40,11 +40,10 @@ public static　partial class SampleA {
 
         Console.WriteLine(A.ToTreeDiagram(x => x.Name));
         Console.WriteLine("Displaying height, level, and node index as additional information.");
-        Console.WriteLine(A.ToTreeDiagram(x => $"Name:{x.Name},Height:{x.Height()},Depth:{x.Depth()},NodeIndex:{x.NodeIndex()}"));
+        Console.WriteLine(A.ToTreeDiagram(x => $"Name:{x.Name},Height:{x.Height()},Depth:{x.Depth()},TreeIndex:{x.TreeIndex()}"));
 
 ```
-![screenshot 14](https://github.com/Houzkin/TreeStructures/assets/12586097/7fa63230-1aea-49ba-8b3a-ce2c80954776)
-
+![screenshot 14](https://github.com/user-attachments/assets/72e9ab8c-bd2c-45f0-bb75-226376a8a721)
 ノードを移動させるには、AddChildによって指定したノードの子ノードとして追加できます。  
 ただし、ノードが循環する、または兄弟ノードと重複する場合は追加できません。
 ```c#
@@ -67,7 +66,7 @@ public static　partial class SampleA {
 ![screenshot 16](https://github.com/Houzkin/TreeStructures/assets/12586097/a8281e22-f29b-4cd1-9fca-933c99cbc311)
 
 
-ノードインデックスを使用する例とAssembleAsNAryTreeメソッドを使用する例
+ツリーインデックスを使用する例とAssembleAsNAryTreeメソッドを使用する例
 ```c#
         Console.WriteLine("Assembling from a Dictionary with specified indices.");
         var dic = new Dictionary<int[], NamedNode>() {
