@@ -14,7 +14,7 @@ public class ImitableCollection<TConv> : ImitableCollection, IReadOnlyList<TConv
 
     public bool IsImitating {get;}
     public void Imitate();
-    public void PauseImitateAndClear();
+    public void ClearAndPause();
     public ReadOnlyObservableCollection<TConv> AsReadOnlyObservableCollection();
  }
 
