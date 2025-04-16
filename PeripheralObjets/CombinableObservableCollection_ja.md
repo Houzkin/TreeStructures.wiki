@@ -1,11 +1,12 @@
-# CombinableObservableCollection
+# ObservableCombinableCollection
 `INotifyCollectionChanged`を実装したコレクションを結合するためのクラスです。  
 `INotifyCollectionChanged`を実装していなくても結合できますが、その場合コレクションの変更は反映されません。
+## Members
 ```c#
-public class CombinableObservableCollection<T> : ReadOnlyObservableProxyCollection<T>{
+public class ObservableCombinableCollection<T> : ReadOnlyObservableProxyCollection<T>{
 
-    //constractor
-    public CombinableObservableCollection(Action<T>? addAction = null, Action<T>? removedAction = null, IEqualityComparer<T>? comparer = null);
+    //constructor
+    public ObservableCombinableCollection(Action<T>? addAction = null, Action<T>? removedAction = null, IEqualityComparer<T>? comparer = null);
 
     public void AppendCollection(IEnumerable<T> collection);
 
@@ -20,14 +21,14 @@ public class CombinableObservableCollection<T> : ReadOnlyObservableProxyCollecti
     protected override void Dispose(bool disposing);
 }
 ```
-sample
+## Sample
 ```c#
 var obs1 = new ObservableCollection<string>();
 var obs2 = new ObservableCollection<string>("abc".Select(x=>x.ToString()));
 var lst3 = new List<string>("123".Select(x=>x.ToString()));
 var obs4 = new ObservableCollection<string>("qwerty".Select(x => x.ToString()));
 
-var cmb = new ObservableCombinableProxyCollection<string>();
+var cmb = new ObservableCombinableCollection<string>();
 (cmb as INotifyCollectionChanged).CollectionChanged += (s, e) => {
     Console.WriteLine($"action:{e.Action}, StartIndex:{e.NewStartingIndex}, NewItems:{string.Join(" ",e.NewItems?.OfType<string>() ?? Array.Empty<string>())}, OldIndex:{e.OldStartingIndex}, OldItems:{string.Join(" ",e.OldItems?.OfType<string>() ?? Array.Empty<string>())}");
 };

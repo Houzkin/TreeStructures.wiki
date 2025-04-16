@@ -2,6 +2,30 @@
 指定したObservableCollectionまたはReadOnlyObservableCollectionと同期する、ソートとフィルターを設定可能なコレクションです。  
 HierarchyWrapperクラスのSetupPublicChildCollectionメソッド内で使用するために定義したクラスですが、
 元のコレクションに変更を加えずにフィルターやソートをかけたい、といった場面で有用です。
+
+# Members
+```c#
+public class ReadOnlyObservableFilterSortCollection<T> : ReadOnlyObservableProxyCollection<T>{
+	//constructor
+	public ReadOnlyObservableFilterSortCollection(IEnumerable<T> source, IEqualityComparer<T>? equality = null)
+	: base(source, null, null, equality){ }
+
+	protected override void ApplyCollectionChange(NotifyCollectionChangedEventArgs e);
+	protected override void Dispose(bool disposing);
+
+	public void FilterProperty(Expression<Func<T,bool>> filterProperty);
+	public void FilterBy(Func<T, bool> filterFunc, Expression<Func<T, object>> triggerProperty, params Expression<Func<T, object>>[] triggerProperties);
+	public void ClearFilter();
+
+	public void SortProperty<TKey>(Expression<Func<T, TKey>> keyProperty, IComparer<TKey>? keyComparer = null);
+	public void SortBy<TKey>(Func<T, TKey> getComparerKey, Expression<Func<T, object>> triggerProperty, params Expression<Func<T, object>>[] triggerProperties) 
+		where TKey : IComparable<TKey>;
+	public void SortBy<TKey>(Func<T, TKey> getComparerKey, IComparer<TKey>? keyComparer = null, params Expression<Func<T, object>>[] triggerProperties);
+	public void ClearSort();
+}
+
+```
+# Example
 ```c#
 var rmd = new RandomDateTime(new DateTime(2023, 1, 1), new DateTime(2024, 12, 31));
 var dtlist = new ObservableCollection<DateTime>() { rmd.Next(), rmd.Next(), rmd.Next(), };

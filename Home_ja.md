@@ -1,5 +1,5 @@
 このライブラリで定義されているクラスの使用例と仕様について説明します。  
-ver-1.5.x
+ver2.2.1
 
 
 # Useage
@@ -31,12 +31,15 @@ TreeStructures.Utilities;
   + [UniqueOperationExcuter](https://github.com/Houzkin/TreeStructures/wiki/UniqueOperationExecutor_ja)  
 
 TreeStructures.Events;
+  + [EventListener](https://github.com/Houzkin/TreeStructures/wiki/EventListener_ja)  
   + [PropertyChangeProxy](https://github.com/Houzkin/TreeStructures/wiki/PropertyChangedProxy_ja)  
 
-TreeStructures.Collections;
+TreeStructures.Collections;  
+  + [ReadOnlyObservableProxyCollection](https://github.com/Houzkin/TreeStructures/wiki/ReadOnlyObservableProxyCollection_ja)
+  + [ReadOnlyObservableFilterSortCollection](https://github.com/Houzkin/TreeStructures/wiki/ReadOnlySortFilterObservableCollection_ja)  
+  + [ObservableCombinableCollection](https://github.com/Houzkin/TreeStructures/wiki/CombinableObservableCollection_ja)
+  + [ReadOnlyObservableTrackingCollection](https://github.com/Houzkin/TreeStructures/wiki/ReadOnlyObservableTrackingCollection_ja)
   + [ImitableCollection](https://github.com/Houzkin/TreeStructures/wiki/ImitableCollection_ja)
-  + [CombinableObservableCollection](https://github.com/Houzkin/TreeStructures/wiki/CombinableObservableCollection_ja)
-  + [ReadOnlySortFilterObservableCollection](https://github.com/Houzkin/TreeStructures/wiki/ReadOnlySortFilterObservableCollection_ja)  
 
 TreeStructures.Linq;  
 TreeStructures.Internals;  

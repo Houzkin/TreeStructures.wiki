@@ -27,7 +27,7 @@
 			h => (s, e) => h(s, new PropertyChangedEventArgs(e.Target.Name)),
 			propchanged);
 
-		var listeners = new LumpedDisopsables(new IDisposable[] { listener1, listener2, listener3, listener4 });
+		var listeners = new LumpedDisopsables(listener1, listener2, listener3, listener4);
         
 		// Unsbscribe
 		listeners.Dispose();
