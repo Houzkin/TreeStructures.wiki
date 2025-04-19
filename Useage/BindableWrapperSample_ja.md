@@ -111,8 +111,8 @@ internal class SampleE {
 破棄されたWrapperノードはソースとの連動も停止します。
 
 # BindableWrapper.Children.CollectionChanged
-HierarchyWrapper.Childrenの変更は、プロパティ取得時に変更されます。  
-BindableHiererchyWrapper.Childrenプロパティは`INotifyCollectionChanged`を実装しており、通知を受け取ることができます。
+HierarchyWrapper.Childrenの変更は、プロパティ取得時に更新されます。  
+BindableHiererchyWrapper.Childrenプロパティは変更を即時反映します。  
 ```c#
 var tree = "ABCDEFG".ToCharArray().Select(x => x.ToString()).AssembleAsNAryTree(2,
 	x => new ObservableOtherHierarchy(x) as OtherHierarchy,
@@ -122,26 +122,13 @@ var tree = "ABCDEFG".ToCharArray().Select(x => x.ToString()).AssembleAsNAryTree(
 var Wrpr = new OtherHierarchyWrapper(tree);
 var BWrpr = new BindableOtherHierarchyWrapper(tree);
 
-//
-//((INotifyCollectionChanged)Wrpr.Children).CollectionChanged += (s, e) => Console.WriteLine("Wrpr.Children collection changed"); 
-//Default property value is not impliments INotifyCollectionChanged.
+((INotifyCollectionChanged)Wrpr.Children).CollectionChanged += (s, e) => Console.WriteLine("Wrpr.Children collection changed"); 
 
 ((INotifyCollectionChanged)BWrpr.Children).CollectionChanged += (s, e) =>  Console.WriteLine("BWrpr.Children collection changed");
 
 tree.Nests.Add(new OtherHierarchy("H"));
 //BWrpr.Children collection changed
 
-Console.WriteLine(Wrpr.ToTreeDiagram(x => x.SourceName));
-/*
-A
-├ B
-│ ├ D
-│ └ E
-├ C
-│ ├ F
-│ └ G
-└ H 
-	* */
 Console.WriteLine(BWrpr.ToTreeDiagram(x => x.SourceName));
 /*
 A
@@ -152,5 +139,17 @@ A
 │ ├ F
 │ └ G
 └ H
+	* */
+Console.WriteLine(Wrpr.ToTreeDiagram(x => x.SourceName));
+/*
+//Wrpr.Children collection changed
+A
+├ B
+│ ├ D
+│ └ E
+├ C
+│ ├ F
+│ └ G
+└ H 
 	* */
 ```
