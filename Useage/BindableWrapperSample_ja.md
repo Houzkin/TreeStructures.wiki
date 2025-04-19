@@ -1,4 +1,10 @@
-# BindableWrapperサンプル
+HierarchyWrapperとBindableHierarchyWrapperの違いは以下です。  
+|Wrapper \ 動作|Dispose|子ノードコレクションの変更通知|
+|--:|:--:|:--:|
+|HierarchyWrapper|定義なし|Childrenプロパティ呼び出し時|
+|BindableHierarchyWrapper|対象と子孫|随時|
+
+# BindableWrapper.Dispose() 
 
 BindableWrapperはDisposeされることで子孫ノードも含めてDisposeされます。  
 また、`HandleRemovedChild`メソッドをoverrideしており、削除された子ノードに対してもDisposeメソッドを呼び出しています。  
@@ -103,3 +109,48 @@ internal class SampleE {
 
 
 破棄されたWrapperノードはソースとの連動も停止します。
+
+# BindableWrapper.Children.CollectionChanged
+HierarchyWrapper.Childrenの変更は、プロパティ取得時に変更されます。  
+BindableHiererchyWrapper.Childrenプロパティは`INotifyCollectionChanged`を実装しており、通知を受け取ることができます。
+```c#
+var tree = "ABCDEFG".ToCharArray().Select(x => x.ToString()).AssembleAsNAryTree(2,
+	x => new ObservableOtherHierarchy(x) as OtherHierarchy,
+	x => x.Nests,
+	(p, c) => p.Nests.Add(c));
+
+var Wrpr = new OtherHierarchyWrapper(tree);
+var BWrpr = new BindableOtherHierarchyWrapper(tree);
+
+//
+//((INotifyCollectionChanged)Wrpr.Children).CollectionChanged += (s, e) => Console.WriteLine("Wrpr.Children collection changed"); 
+//Default property value is not impliments INotifyCollectionChanged.
+
+((INotifyCollectionChanged)BWrpr.Children).CollectionChanged += (s, e) =>  Console.WriteLine("BWrpr.Children collection changed");
+
+tree.Nests.Add(new OtherHierarchy("H"));
+//BWrpr.Children collection changed
+
+Console.WriteLine(Wrpr.ToTreeDiagram(x => x.SourceName));
+/*
+A
+├ B
+│ ├ D
+│ └ E
+├ C
+│ ├ F
+│ └ G
+└ H 
+	* */
+Console.WriteLine(BWrpr.ToTreeDiagram(x => x.SourceName));
+/*
+A
+├ B
+│ ├ D
+│ └ E
+├ C
+│ ├ F
+│ └ G
+└ H
+	* */
+```
