@@ -50,10 +50,10 @@ TreeStructures.Tree;
   
 
 # UML図
-![TreeStructures-UML-TreeNode継承図 drawio](https://github.com/user-attachments/assets/9b91917b-1770-4f74-9985-2f1c3345f9c5)
-![TreeStructures-UML-ObservableTreeNode drawio](https://github.com/user-attachments/assets/22b67800-e59b-43a2-ac64-ebc5eaee51d8)
-![TreeStructures-UML-HierarchyWrapper構成図 drawio](https://github.com/user-attachments/assets/408d4c32-2282-430f-a414-f5fab4c38eb3)
-![TreeStructures-UML-Collections drawio](https://github.com/user-attachments/assets/3bbce606-41ce-497d-804f-e68cc5377244)
-![Index drawio](https://github.com/user-attachments/assets/30dc7cb4-8ee5-4ce6-8dbe-ce8318f1cd3b)
-![TreeStructures-UML-ObservedPropertyTree drawio](https://github.com/user-attachments/assets/345479e8-d166-4bf7-820f-1cc88329da8a)
-![TreeStructures-UML-PartitionedTree drawio](https://github.com/user-attachments/assets/7f8237ab-b53a-454c-a0cd-525ef4f1306e)
+![TreeStructures-UML-TreeNode継承図](https://github.com/user-attachments/assets/9b91917b-1770-4f74-9985-2f1c3345f9c5)
+![TreeStructures-UML-ObservableTreeNode](https://github.com/user-attachments/assets/22b67800-e59b-43a2-ac64-ebc5eaee51d8)
+![TreeStructures-UML-HierarchyWrapper構成図](https://github.com/user-attachments/assets/408d4c32-2282-430f-a414-f5fab4c38eb3)
+![TreeStructures-UML-Collections](https://github.com/user-attachments/assets/3bbce606-41ce-497d-804f-e68cc5377244)
+![IndexPath](https://github.com/user-attachments/assets/30dc7cb4-8ee5-4ce6-8dbe-ce8318f1cd3b)
+![TreeStructures-UML-ObservedPropertyTree](https://github.com/user-attachments/assets/345479e8-d166-4bf7-820f-1cc88329da8a)
+![TreeStructures-UML-PartitionedTree](https://github.com/user-attachments/assets/7f8237ab-b53a-454c-a0cd-525ef4f1306e)
