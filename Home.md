@@ -33,7 +33,7 @@ I will provide an example and specifications for the classes defined in this lib
   + [DateTimeTree](https://github.com/Houzkin/TreeStructures/wiki/DateTimeTree)
   + [ObservedPropertyTree](https://github.com/Houzkin/TreeStructures/wiki/ObservedPropertyTree)
 
-# UML図
+# UML
 ![TreeStructures-UML-TreeNode継承図](https://github.com/user-attachments/assets/9b91917b-1770-4f74-9985-2f1c3345f9c5)
 ![TreeStructures-UML-ObservableTreeNode](https://github.com/user-attachments/assets/22b67800-e59b-43a2-ac64-ebc5eaee51d8)
 ![TreeStructures-UML-HierarchyWrapper構成図](https://github.com/user-attachments/assets/408d4c32-2282-430f-a414-f5fab4c38eb3)
