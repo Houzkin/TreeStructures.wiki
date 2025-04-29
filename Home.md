@@ -23,14 +23,29 @@ I will provide an example and specifications for the classes defined in this lib
   + [The specification of Dispose](https://github.com/Houzkin/TreeStructures/wiki/TheSpecificationOfDispose)
 
 * Peripheral Objects
-  + [ResultWithValue](https://github.com/Houzkin/TreeStructures/wiki/ResultWithValue)
-  + [UniqueOperationExcuter](https://github.com/Houzkin/TreeStructures/wiki/UniqueOperationExecutor)
-  + [PropertyChangeProxy](https://github.com/Houzkin/TreeStructures/wiki/PropertyChangedProxy)
+
+TreeStructures.Result;
+  + [ResultWithValue](https://github.com/Houzkin/TreeStructures/wiki/ResultWithValue)  
+
+TreeStructures.Utilities;
+  + [UniqueOperationExcuter](https://github.com/Houzkin/TreeStructures/wiki/UniqueOperationExecutor)  
+
+TreeStructures.Events;
+  + [EventListener](https://github.com/Houzkin/TreeStructures/wiki/EventListener)  
+  + [PropertyChangeProxy](https://github.com/Houzkin/TreeStructures/wiki/PropertyChangedProxy)  
+
+TreeStructures.Collections;  
+  + [ReadOnlyObservableProxyCollection](https://github.com/Houzkin/TreeStructures/wiki/ReadOnlyObservableProxyCollection)
+  + [ReadOnlyObservableFilterSortCollection](https://github.com/Houzkin/TreeStructures/wiki/ReadOnlySortFilterObservableCollection)  
+  + [ObservableCombinableCollection](https://github.com/Houzkin/TreeStructures/wiki/CombinableObservableCollection)
+  + [ReadOnlyObservableTrackingCollection](https://github.com/Houzkin/TreeStructures/wiki/ReadOnlyObservableTrackingCollection)
   + [ImitableCollection](https://github.com/Houzkin/TreeStructures/wiki/ImitableCollection)
-  + [CombinableObservableCollection](https://github.com/Houzkin/TreeStructures/wiki/CombinableObservableCollection)
-  + [ReadOnlySortFilterObservableCollection](https://github.com/Houzkin/TreeStructures/wiki/ReadOnlySortFilterObservableCollection)
+
+TreeStructures.Linq;  
+TreeStructures.Internals;  
+
 * Predefined Trees
-  + [DateTimeTree](https://github.com/Houzkin/TreeStructures/wiki/DateTimeTree)
+  + [CategoryTree](https://github.com/Houzkin/TreeStructures/wiki/CategoryTree_ja)
   + [ObservedPropertyTree](https://github.com/Houzkin/TreeStructures/wiki/ObservedPropertyTree)
 
 # UML

@@ -45,7 +45,7 @@ TreeStructures.Linq;
 TreeStructures.Internals;  
 ## 定義済みTree
 TreeStructures.Tree;  
-  + [DateTimeTree](https://github.com/Houzkin/TreeStructures/wiki/DateTimeTree_ja)
+  + [CategoryTree](https://github.com/Houzkin/TreeStructures/wiki/CategoryTree_ja)
   + [ObservedPropertyTree](https://github.com/Houzkin/TreeStructures/wiki/ObservedPropertyTree_ja)　　
   
 
