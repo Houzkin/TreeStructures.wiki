@@ -45,7 +45,7 @@ TreeStructures.Linq;
 TreeStructures.Internals;  
 
 * Predefined Trees
-  + [CategoryTree](https://github.com/Houzkin/TreeStructures/wiki/CategoryTree_ja)
+  + [CategoryTree](https://github.com/Houzkin/TreeStructures/wiki/CategoryTree)
   + [ObservedPropertyTree](https://github.com/Houzkin/TreeStructures/wiki/ObservedPropertyTree)
 
 # UML
