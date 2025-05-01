@@ -48,10 +48,10 @@ TreeStructures.Internals;
   + [ObservedPropertyTree](https://github.com/Houzkin/TreeStructures/wiki/ObservedPropertyTree)
 
 # UML
-![TreeStructures-UML-TreeNode継承図](https://github.com/user-attachments/assets/9b91917b-1770-4f74-9985-2f1c3345f9c5)
-![TreeStructures-UML-ObservableTreeNode](https://github.com/user-attachments/assets/22b67800-e59b-43a2-ac64-ebc5eaee51d8)
-![TreeStructures-UML-HierarchyWrapper構成図](https://github.com/user-attachments/assets/408d4c32-2282-430f-a414-f5fab4c38eb3)
-![TreeStructures-UML-Collections](https://github.com/user-attachments/assets/30a9abd8-4722-4809-a57d-617dcf073944)
-![IndexPath](https://github.com/user-attachments/assets/30dc7cb4-8ee5-4ce6-8dbe-ce8318f1cd3b)
-![TreeStructures-UML-ObservedPropertyTree](https://github.com/user-attachments/assets/345479e8-d166-4bf7-820f-1cc88329da8a)
-![TreeStructures-UML-CategoryTree](https://github.com/user-attachments/assets/3e4fa60e-9f5d-47fa-a326-feb2cefdd4a2)
+![TreeStructures-UML-TreeNode継承図](https://github.com/user-attachments/assets/1d085a87-5e4a-44ed-bbc6-513e433f3a24)
+![TreeStructures-UML-ObservableTreeNode](https://github.com/user-attachments/assets/d189891e-6ca0-45f0-89ad-9299e6501f84)
+![TreeStructures-UML-HierarchyWrapper構成図](https://github.com/user-attachments/assets/5bfea799-d1b9-4c5c-b183-03de82c8d8a8)
+![TreeStructures-UML-Collections](https://github.com/user-attachments/assets/3d76a6b5-fa97-4b35-84d0-f82c5f2eeaee)
+![TreeStructures-UML-ObservedPropertyTree](https://github.com/user-attachments/assets/94599298-4388-4389-b555-e393077c5b26)
+![TreeStructures-UML-CategoryTree](https://github.com/user-attachments/assets/5d17e949-cd80-4e6d-9159-18cced867368)
+![Index](https://github.com/user-attachments/assets/c2f81d8c-d91c-485b-8363-1884cfc70718)
