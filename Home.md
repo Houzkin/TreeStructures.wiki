@@ -1,8 +1,8 @@
 I will provide an example and specifications for the classes defined in this library.  
 
 [日本語](https://github.com/Houzkin/TreeStructure/wiki/Home_ja)
-# Table of Contents
-* Usage
+# Useage
+## Tutorial
   + [Building a Tree Structure](https://github.com/Houzkin/TreeStructure/wiki/AssembleTreeSample)
   + [Event Notification with ObservableTreeNode](https://github.com/Houzkin/TreeStructure/wiki/NotificationStructureChanged)
   + [Constructing an N-ary Tree](https://github.com/Houzkin/TreeStructure/wiki/AssembleNaryTreeSample)
@@ -17,13 +17,12 @@ I will provide an example and specifications for the classes defined in this lib
       * Conversion
       * Assembly
   + [Serialize/Deserialize](https://github.com/Houzkin/TreeStructures/wiki/SerializeDeserialize)
-* Internal Design and Inheritance
+## Internal Design and Inheritance
   + [TreeNodeBase](https://github.com/Houzkin/TreeStructures/wiki/TreeNodeBase)
   + [HierarchyWrapper](https://github.com/Houzkin/TreeStructures/wiki/HierarchyWrapper)
   + [The specification of Dispose](https://github.com/Houzkin/TreeStructures/wiki/TheSpecificationOfDispose)
 
-* Peripheral Objects
-
+## Peripheral Objects
 TreeStructures.Result;
   + [ResultWithValue](https://github.com/Houzkin/TreeStructures/wiki/ResultWithValue)  
 
@@ -44,7 +43,7 @@ TreeStructures.Collections;
 TreeStructures.Linq;  
 TreeStructures.Internals;  
 
-* Predefined Trees
+## Predefined Trees
   + [CategoryTree](https://github.com/Houzkin/TreeStructures/wiki/CategoryTree)
   + [ObservedPropertyTree](https://github.com/Houzkin/TreeStructures/wiki/ObservedPropertyTree)
 
