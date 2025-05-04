@@ -22,6 +22,48 @@ LateEvaluate is executed only when the method is first called and when the last 
 In addition, the ExecuteUnique(Action operation) method is provided as a method that does not require prior registration.   
 There is no need to set a key; instead, it is identified by the value of `operation.Method.MetadataToken`.
 
+## Example
+```c#
+public static void MethodG() {
+    var uniExecutor = new UniqueOperationExecutor();
+
+    var sw = new Stopwatch();
+    Action displayElapsedTime = () => {
+        Console.WriteLine($"Time  {sw.Elapsed.Seconds}.{sw.Elapsed.Milliseconds}(sec)");
+    };
+    Action resetTime = () => sw.Restart();
+    uniExecutor.Register("keyA", displayElapsedTime);
+
+    sw.Start();
+    var t1 = Task.Run(() => {
+        var exe = uniExecutor.ExecuteUnique("keyA");
+        Thread.Sleep(1000);
+        exe.Dispose();
+    });
+    var t2 = Task.Run(() => {
+        Thread.Sleep(800);
+        var exe = uniExecutor.ExecuteUnique("keyA");
+        Thread.Sleep(800);
+        exe.Dispose();
+    });
+    var t3 = Task.Run(() => {
+        var exe = uniExecutor.ExecuteUnique("keyA");
+        Thread.Sleep(500);
+        exe .Dispose();
+    });
+    var t4 = Task.Run(() => {
+        Thread.Sleep(2000);
+        var exe = uniExecutor.ExecuteUnique("keyA");
+        Thread .Sleep(500);
+        exe .Dispose();
+    });
+
+    Task.WaitAll(t1, t2, t3, t4);
+    //Time  1.621(sec)
+    //Time  2.537(sec)
+}
+```
+[source code](https://github.com/Houzkin/TreeStructures/blob/master/src/TreeStructuresStd/Utilities/UniqueOperationExcutor.cs)
 # StructureChangedEventExecutor
 An object responsible for notifying changes in the tree structure.
 ```c#
