@@ -31,7 +31,6 @@ public static void MethodG() {
     Action displayElapsedTime = () => {
         Console.WriteLine($"Time  {sw.Elapsed.Seconds}.{sw.Elapsed.Milliseconds}(sec)");
     };
-    Action resetTime = () => sw.Restart();
     uniExecutor.Register("keyA", displayElapsedTime);
 
     sw.Start();
