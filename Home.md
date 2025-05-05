@@ -39,6 +39,7 @@ TreeStructures.Collections;
   + [ObservableCombinableCollection](https://github.com/Houzkin/TreeStructures/wiki/CombinableObservableCollection)
   + [ReadOnlyObservableTrackingCollection](https://github.com/Houzkin/TreeStructures/wiki/ReadOnlyObservableTrackingCollection)
   + [ImitableCollection](https://github.com/Houzkin/TreeStructures/wiki/ImitableCollection)
+  + [ListAligner](https://github.com/Houzkin/TreeStructures/wiki/ListAligner_ja)
 
 TreeStructures.Linq;  
 TreeStructures.Internals;  

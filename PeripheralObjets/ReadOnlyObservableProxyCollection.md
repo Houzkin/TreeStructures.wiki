@@ -9,12 +9,14 @@ public class ReadOnlyObservalbeProxyCollection<T, U> : ReadOnlyObservableCollect
       Func<T,U> convert, 
       Func<T,U,bool> equality,
       Action<U>? removedHandler = null)
-		: base(new ObservableCollection<U>()) { }
+    : base(new ObservableCollection<U>()) { }
 
     protected new ObservableCollection<U> Items { get; }
     protected virtual IEnumerable<T> SourceItems { get; }
     protected virtual void ApplyCollectionChange(NotifyCollectionChangedEventArgs e);
     protected virtual void Dispose(bool disposing);
+
+    public void Dispose();
 }
 public class ReadOnlyObservableProxyCollection<T> : ReadOnlyObservableProxyCollection<T, T>{
     //constructor
@@ -30,5 +32,24 @@ public class ReadOnlyObservableProxyCollection<T> : ReadOnlyObservableProxyColle
 }
 ```
 //
-
+//
+//
 ## Example
+```c#
+public static void MethodLL() {
+    var srcList = new ObservableCollection<char>("ABCDEFG".ToCharArray());
+    var obsPxy = new ReadOnlyObservableProxyCollection<char, string>(
+        srcList,
+        x =>x.ToString().ToUpper(),
+        (chr, str) => chr.ToString().ToUpper() == str);
+
+    Console.WriteLine(string.Join(",", obsPxy));
+    //A,B,C,D,E,F,G
+
+    srcList.Add('X');
+    srcList.Remove('B');
+
+    Console.WriteLine(string.Join(",", obsPxy));
+    //A, C, D, E, F, G, X
+}
+```
