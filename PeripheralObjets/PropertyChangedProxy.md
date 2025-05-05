@@ -38,7 +38,16 @@ public class PropertyChangeProxy {
     /// </summary>
     /// <param name="propertyName">The name of the property (automatically determined).</param>
     /// <returns>The current instance of <see cref="PropertyChangeProxy"/>.</returns>
-    public PropertyChangeProxy Notify([CallerMemberName] string? propertyName = null) { }
+	public PropertyChangeProxy Notify([CallerMemberName] string? propertyName = null) { }
+
+	/// <summary>
+	/// Retrieves a cached <see cref="PropertyChangedEventArgs"/> instance for the specified property name.
+	/// If no cached instance exists, a new one is created and stored.
+	/// </summary>
+	/// <param name="name">The name of the property for which to retrieve an event args instance.</param>
+	/// <returns>A cached <see cref="PropertyChangedEventArgs"/> instance associated with the given property name.</returns>
+	public static PropertyChangedEventArgs GetOrAddCachedEventArgs(string name)
+		=> _eventArgsCash.GetOrAdd(name, n => new PropertyChangedEventArgs(n));
 }
 ```
 This class defines two constructors.  
