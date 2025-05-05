@@ -66,7 +66,7 @@ public static void MethodG() {
 Use `LateEvaluate` method.
 ```c#
 public class NoticeLevelChangedNode : ObservableGeneralTreeNode<NoticeLevelChangedNode> {
-        public NoticeLevelChangedNode() {
+    public NoticeLevelChangedNode() {
         evaluateLevelPropValue = whetherLevelChanged;
         this.StructureChanged += (s, e) => {
             if (e.IsAncestorChanged) {
