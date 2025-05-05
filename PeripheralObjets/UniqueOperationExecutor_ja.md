@@ -65,7 +65,7 @@ public static void MethodG() {
 `LateEvaluate`メソッドを使用
 ```c#
 public class NoticeLevelChangedNode : ObservableGeneralTreeNode<NoticeLevelChangedNode> {
-        public NoticeLevelChangedNode() {
+    public NoticeLevelChangedNode() {
         evaluateLevelPropValue = whetherLevelChanged;
         this.StructureChanged += (s, e) => {
             if (e.IsAncestorChanged) {
@@ -79,13 +79,37 @@ public class NoticeLevelChangedNode : ObservableGeneralTreeNode<NoticeLevelChang
         get {
             if (_uniExecutor == null) {
                 _uniExecutor = new UniqueOperationExecutor();
-                _uniExecutor.Register(nameof(Level), () => this.OnPropertyChanged(nameof(this.Level)));
+                _uniExecutor.Register(nameof(Level), () => OnPropertyChanged(nameof(Level)));
             }
             return _uniExecutor;
         }
     }
     IDisposable evaluateLevelPropValue;
     IDisposable whetherLevelChanged => uniExecutor.LateEvaluate(nameof(Level), () => Level);
+    public int Level => this.Depth();
+}
+```
+or
+```c#
+public class NoticeDepthChangedNode : ObservableGeneralTreeNode<NoticeDepthChangedNode> {
+    public NoticeDepthChangedNode() {
+        //initialize instance
+        var uniExectr = new UniqueOperationExecutor();
+        //register action with key.
+        uniExectr.Register(nameof(Level), () => OnPropertyChanged(nameof(this.Level)));
+
+        //set initial status
+        evaluateLevel = uniExectr.LateEvaluate(nameof(Level), () => Level);
+        this.StructureChanged += (s, e) => {
+            if (e.IsAncestorChanged) { 
+                //evaluate whether level changed
+                evaluateLevel.Dispose();
+                //reset status
+                evaluateLevel = uniExectr.LateEvaluate(nameof(Level), () => Level);
+            }
+        };
+    }
+    IDisposable evaluateLevel;
     public int Level => this.Depth();
 }
 ```

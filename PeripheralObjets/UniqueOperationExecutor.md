@@ -90,6 +90,30 @@ public class NoticeLevelChangedNode : ObservableGeneralTreeNode<NoticeLevelChang
     public int Level => this.Depth();
 }
 ```
+or
+```c#
+public class NoticeDepthChangedNode : ObservableGeneralTreeNode<NoticeDepthChangedNode> {
+    public NoticeDepthChangedNode() {
+        //initialize instance
+        var uniExectr = new UniqueOperationExecutor();
+        //register action with key.
+        uniExectr.Register(nameof(Level), () => OnPropertyChanged(nameof(this.Level)));
+
+        //set initial status
+        evaluateLevel = uniExectr.LateEvaluate(nameof(Level), () => Level);
+        this.StructureChanged += (s, e) => {
+            if (e.IsAncestorChanged) { 
+                //evaluate whether level changed
+                evaluateLevel.Dispose();
+                //reset status
+                evaluateLevel = uniExectr.LateEvaluate(nameof(Level), () => Level);
+            }
+        };
+    }
+    IDisposable evaluateLevel;
+    public int Level => this.Depth();
+}
+```
 [source code](https://github.com/Houzkin/TreeStructures/blob/master/src/TreeStructuresStd/Utilities/UniqueOperationExcutor.cs)
 # StructureChangedEventExecutor
 An object responsible for notifying changes in the tree structure.
