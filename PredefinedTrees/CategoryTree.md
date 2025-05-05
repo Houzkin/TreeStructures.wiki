@@ -3,64 +3,64 @@
 //
 ## Members
 ```c#
-	public class CategoryTree<TItm, TCtg> {
+public class CategoryTree<TItm, TCtg> {
 
-        //constructor
-		public CategoryTree(Func<TItm, TCtg> lv1Category, params Func<TItm, TCtg>[] nestsLvCategories)
-			: this(Array.Empty<TItm>(), lv1Category, nestsLvCategories) { }
+    //constructor
+    public CategoryTree(Func<TItm, TCtg> lv1Category, params Func<TItm, TCtg>[] nestsLvCategories)
+        : this(Array.Empty<TItm>(), lv1Category, nestsLvCategories) { }
 
-		public CategoryTree(IEqualityComparer<TCtg> equality, Func<TItm, TCtg> lv1Category, params Func<TItm, TCtg>[] nestsLvCategories)
-			: this(Array.Empty<TItm>(), equality, lv1Category, nestsLvCategories) { }
+    public CategoryTree(IEqualityComparer<TCtg> equality, Func<TItm, TCtg> lv1Category, params Func<TItm, TCtg>[] nestsLvCategories)
+        : this(Array.Empty<TItm>(), equality, lv1Category, nestsLvCategories) { }
 
-		public CategoryTree(IEnumerable<TItm> items, Func<TItm, TCtg> lv1Category, params Func<TItm, TCtg>[] nestsLvCategories)
-			: this(items, EqualityComparer<TCtg>.Default, lv1Category, nestsLvCategories) { }
+    public CategoryTree(IEnumerable<TItm> items, Func<TItm, TCtg> lv1Category, params Func<TItm, TCtg>[] nestsLvCategories)
+        : this(items, EqualityComparer<TCtg>.Default, lv1Category, nestsLvCategories) { }
 
-		/// <summary>Initializes a new instance.</summary>
-		/// <param name="items">The collection of items to be categorized.</param>
-		/// <param name="equality">The comparer to determine category equivalence.</param>
-		/// <param name="lv1Category">The function to determine the first-level category.</param>
-		/// <param name="nestsLvCategories">Functions to determine categories at subsequent levels.</param>
-		public CategoryTree(IEnumerable<TItm> items, IEqualityComparer<TCtg> equality, Func<TItm, TCtg> lv1Category, params Func<TItm, TCtg>[] nestsLvCategories) { }
+    /// <summary>Initializes a new instance.</summary>
+    /// <param name="items">The collection of items to be categorized.</param>
+    /// <param name="equality">The comparer to determine category equivalence.</param>
+    /// <param name="lv1Category">The function to determine the first-level category.</param>
+    /// <param name="nestsLvCategories">Functions to determine categories at subsequent levels.</param>
+    public CategoryTree(IEnumerable<TItm> items, IEqualityComparer<TCtg> equality, Func<TItm, TCtg> lv1Category, params Func<TItm, TCtg>[] nestsLvCategories) { }
 
-        //protected members
-		/// <summary>The equality comparer used to determine category equivalence.</summary>
-		protected IEqualityComparer<TCtg> CategoryEquality;
-		/// <summary>Functions that determine categories at each hierarchical level.</summary>
-		protected ListScroller<Func<TItm, TCtg>> CategorySelectors;
+    //protected members
+    /// <summary>The equality comparer used to determine category equivalence.</summary>
+    protected IEqualityComparer<TCtg> CategoryEquality;
+    /// <summary>Functions that determine categories at each hierarchical level.</summary>
+    protected ListScroller<Func<TItm, TCtg>> CategorySelectors;
 
-		protected virtual Node CreateRoot() => new Node();
-		protected virtual Node CreateNode(TCtg ctg) => new Node(ctg);
-		protected virtual Node CreateLeaf(TItm item, TCtg ctg) => new Node(item, ctg);
+    protected virtual Node CreateRoot() => new Node();
+    protected virtual Node CreateNode(TCtg ctg) => new Node(ctg);
+    protected virtual Node CreateLeaf(TItm item, TCtg ctg) => new Node(item, ctg);
 
-		protected virtual void AddItem(TItm item,Func<TItm,TCtg,Node>? create = null) { ...}
-		protected virtual void RemoveItem(TItm item) { ...}
+    protected virtual void AddItem(TItm item,Func<TItm,TCtg,Node>? create = null) { ...}
+    protected virtual void RemoveItem(TItm item) { ...}
 
-        //public members
-		/// <summary>Represents the root node of the category tree.</summary>
-		public Node Root { get; }
-        public void Add(TItm item){ }
-        public void Remove(TItm item){ }
+    //public members
+    /// <summary>Represents the root node of the category tree.</summary>
+    public Node Root { get; }
+    public void Add(TItm item){ }
+    public void Remove(TItm item){ }
 
-        //inner class
-        public class Node : TreeNodeBase<Node> {
-			/// <summary>Initializes a new instance as the root node.</summary>
-			public Node() { }
-			/// <summary>Initializes a new instance as a category node with the specified category.</summary>
-			/// <param name="category">The category assigned to this node.</param>
-			public Node(TCtg category) { }
-			/// <summary>Initializes a new instance as an item node with the specified item and category.</summary>
-			///<param name="item">The item represented by this node.</param>
-			///<param name="category">The category assigned to this node.</param>
-			public Node(TItm item, TCtg category) { }
+    //inner class
+    public class Node : TreeNodeBase<Node> {
+        /// <summary>Initializes a new instance as the root node.</summary>
+        public Node() { }
+        /// <summary>Initializes a new instance as a category node with the specified category.</summary>
+        /// <param name="category">The category assigned to this node.</param>
+        public Node(TCtg category) { }
+        /// <summary>Initializes a new instance as an item node with the specified item and category.</summary>
+        ///<param name="item">The item represented by this node.</param>
+        ///<param name="category">The category assigned to this node.</param>
+        public Node(TItm item, TCtg category) { }
 
-			/// <summary>Gets the category assigned at the corresponding level.</summary>
-			public TCtg Category { get; }
-			/// <summary>Indicates whether this node represents an item or a category.</summary>
-			public bool HasItem { get; }
-			/// <summary>Gets the item represented by this node, if <see cref="HasItem"/> is true. Otherwise, returns the default value.</summary>
-			public TItm Item { get; }
-        }
+        /// <summary>Gets the category assigned at the corresponding level.</summary>
+        public TCtg Category { get; }
+        /// <summary>Indicates whether this node represents an item or a category.</summary>
+        public bool HasItem { get; }
+        /// <summary>Gets the item represented by this node, if <see cref="HasItem"/> is true. Otherwise, returns the default value.</summary>
+        public TItm Item { get; }
     }
+}
 ```
 ## Example
 ```c#
@@ -132,42 +132,42 @@
 //
 ```c#
 public class DateCategoryWrapper : TreeNodeWrapper<CategoryTree<Anniversary, int>.Node, DateCategoryWrapper> {
-	public DateCategoryWrapper(CategoryTree<Anniversary, int>.Node sourceNode) : base(sourceNode) { }
+    public DateCategoryWrapper(CategoryTree<Anniversary, int>.Node sourceNode) : base(sourceNode) { }
 
-	protected override DateCategoryWrapper GenerateChild(CategoryTree<Anniversary, int>.Node sourceChildNode) {
-		return new DateCategoryWrapper(sourceChildNode);
-	}
-	public string HeaderString {
-		get {
-			if (this.Source.HasItem) return this.Source.Item.ToString();
-			var str = this.Source.Depth() switch {
-				0 => string.Empty,
-				1 => $"FY{Source.Category}",
-				2 => toMonth(Source.Category > 12 ? Source.Category - 12 : Source.Category),
-				3 => Source.Category.ToString() + "th",
-				_ => Source.ToString()
-			};
-			return str;
-		}
-	}
-	string toMonth(int month) {
-		string str = month switch {
-			1 => "Jan.",
-			2 => "Feb.",
-			3 => "Mar.",
-			4 => "Apr.",
-			5 => "May ",
-			6 => "Jun.",
-			7 => "Jul.",
-			8 => "Aug.",
-			9 => "Sep.",
-			10 => "Oct.",
-			11 => "Nov.",
-			12 => "Dec.",
-			_ => string.Empty,
-		};
-		return str;
-	}
+    protected override DateCategoryWrapper GenerateChild(CategoryTree<Anniversary, int>.Node sourceChildNode) {
+        return new DateCategoryWrapper(sourceChildNode);
+    }
+    public string HeaderString {
+        get {
+            if (this.Source.HasItem) return this.Source.Item.ToString();
+            var str = this.Source.Depth() switch {
+                0 => string.Empty,
+                1 => $"FY{Source.Category}",
+                2 => toMonth(Source.Category > 12 ? Source.Category - 12 : Source.Category),
+                3 => Source.Category.ToString() + "th",
+                _ => Source.ToString()
+            };
+            return str;
+        }
+    }
+    string toMonth(int month) {
+        string str = month switch {
+            1 => "Jan.",
+            2 => "Feb.",
+            3 => "Mar.",
+            4 => "Apr.",
+            5 => "May ",
+            6 => "Jun.",
+            7 => "Jul.",
+            8 => "Aug.",
+            9 => "Sep.",
+            10 => "Oct.",
+            11 => "Nov.",
+            12 => "Dec.",
+            _ => string.Empty,
+        };
+        return str;
+    }
 }
 ```
 ```c#
@@ -194,15 +194,15 @@ public class DateCategoryWrapper : TreeNodeWrapper<CategoryTree<Anniversary, int
 │   └ 12
 │     └ B : 2021/3/12(Fri)
 └ 2021
-  ├ 4
-  │ └ 20
-  │   └ A : 2021/4/20(Tue)
-  ├ 7
-  │ └ 11
-  │   └ D : 2021/7/11(Sun)
-  └ 12
+├ 4
+│ └ 20
+│   └ A : 2021/4/20(Tue)
+├ 7
+│ └ 11
+│   └ D : 2021/7/11(Sun)
+└ 12
     └ 4
-      └ E : 2021/12/4(Sat)
+    └ E : 2021/12/4(Sat)
 */
     var ctgWrpr = new DateCategoryWrapper(ctgTree.Root);
     Console.WriteLine(ctgWrpr.ToTreeDiagram(x => x.HeaderString));
@@ -221,15 +221,15 @@ public class DateCategoryWrapper : TreeNodeWrapper<CategoryTree<Anniversary, int
 │   └ 12th
 │     └ B : 2021/3/12(Fri)
 └ FY2021
-  ├ Apr.
-  │ └ 20th
-  │   └ A : 2021/4/20(Tue)
-  ├ Jul.
-  │ └ 11th
-  │   └ D : 2021/7/11(Sun)
-  └ Dec.
+├ Apr.
+│ └ 20th
+│   └ A : 2021/4/20(Tue)
+├ Jul.
+│ └ 11th
+│   └ D : 2021/7/11(Sun)
+└ Dec.
     └ 4th
-      └ E : 2021/12/4(Sat)
+    └ E : 2021/12/4(Sat)
 */
 ```
 //

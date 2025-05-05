@@ -22,6 +22,7 @@ LateEvaluateは最初に呼び出された時と、最後のIDisposableが破棄
 キーの設定は必要ありませんが、代わりに`operation.Method.MetadataToken`の値によって判別します。
 
 ## Example
+`ExecuteUnique`メソッドを使用
 ```c#
 public static void MethodG() {
     var uniExecutor = new UniqueOperationExecutor();
@@ -59,6 +60,33 @@ public static void MethodG() {
     Task.WaitAll(t1, t2, t3, t4);
     //Time  1.621(sec)
     //Time  2.537(sec)
+}
+```
+`LateEvaluate`メソッドを使用
+```c#
+public class NoticeLevelChangedNode : ObservableGeneralTreeNode<NoticeLevelChangedNode> {
+        public NoticeLevelChangedNode() {
+        evaluateLevelPropValue = whetherLevelChanged;
+        this.StructureChanged += (s, e) => {
+            if (e.IsAncestorChanged) {
+                evaluateLevelPropValue.Dispose();
+                evaluateLevelPropValue = whetherLevelChanged;
+            }
+        };
+    }
+    UniqueOperationExecutor? _uniExecutor;
+    UniqueOperationExecutor uniExecutor {
+        get {
+            if (_uniExecutor == null) {
+                _uniExecutor = new UniqueOperationExecutor();
+                _uniExecutor.Register(nameof(Level), () => this.OnPropertyChanged(nameof(this.Level)));
+            }
+            return _uniExecutor;
+        }
+    }
+    IDisposable evaluateLevelPropValue;
+    IDisposable whetherLevelChanged => uniExecutor.LateEvaluate(nameof(Level), () => Level);
+    public int Level => this.Depth();
 }
 ```
 [source code](https://github.com/Houzkin/TreeStructures/blob/master/src/TreeStructuresStd/Utilities/UniqueOperationExcutor.cs)

@@ -23,6 +23,7 @@ In addition, the ExecuteUnique(Action operation) method is provided as a method 
 There is no need to set a key; instead, it is identified by the value of `operation.Method.MetadataToken`.
 
 ## Example
+Use `ExecuteUnique` method.
 ```c#
 public static void MethodG() {
     var uniExecutor = new UniqueOperationExecutor();
@@ -60,6 +61,33 @@ public static void MethodG() {
     Task.WaitAll(t1, t2, t3, t4);
     //Time  1.621(sec)
     //Time  2.537(sec)
+}
+```
+Use `LateEvaluate` method.
+```c#
+public class NoticeLevelChangedNode : ObservableGeneralTreeNode<NoticeLevelChangedNode> {
+        public NoticeLevelChangedNode() {
+        evaluateLevelPropValue = whetherLevelChanged;
+        this.StructureChanged += (s, e) => {
+            if (e.IsAncestorChanged) {
+                evaluateLevelPropValue.Dispose();
+                evaluateLevelPropValue = whetherLevelChanged;
+            }
+        };
+    }
+    UniqueOperationExecutor? _uniExecutor;
+    UniqueOperationExecutor uniExecutor {
+        get {
+            if (_uniExecutor == null) {
+                _uniExecutor = new UniqueOperationExecutor();
+                _uniExecutor.Register(nameof(Level), () => OnPropertyChanged(nameof(Level)));
+            }
+            return _uniExecutor;
+        }
+    }
+    IDisposable evaluateLevelPropValue;
+    IDisposable whetherLevelChanged => uniExecutor.LateEvaluate(nameof(Level), () => this.Level);
+    public int Level => this.Depth();
 }
 ```
 [source code](https://github.com/Houzkin/TreeStructures/blob/master/src/TreeStructuresStd/Utilities/UniqueOperationExcutor.cs)
