@@ -33,7 +33,10 @@ Here are serveral methods that require further explanation.
 /// If the head element of this collection has not been used as an argument to <paramref name="getNodes"/>, it will be passed as the argument to <paramref name="getNodes"/>. <br/>
 /// </description></listheader>
 /// </list></param>
-public static IEnumerable<T> Traverse<T>(this ITreeNode<T> startNode, Func<T, IEnumerable<T?>> getNodes, Func<T, IEnumerable<T?>, IEnumerable<T?>, IEnumerable<T?>> updatePendingNodes) where T : ITreeNode<T> { }
+public static IEnumerable<T> Traverse<T>(this ITreeNode<T> startNode, 
+    Func<T, IEnumerable<T?>> getNodes, 
+    Func<T, IEnumerable<T?>, IEnumerable<T?>, IEnumerable<T?>> updatePendingNodes) 
+    where T : ITreeNode<T> { }
 ```
 `Traverse` method is a highly flexible utility that supports various enumeration patterns. 
 It is widely used throughout the library, but due to its complex parameters and behavior, some aditional explanation is warranted.

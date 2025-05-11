@@ -43,6 +43,7 @@ TreeStructures.Collections;
 
 TreeStructures.Linq;  
   + [EnumerableExtensions](https://github.com/Houzkin/TreeStructures/wiki/EnumerableExtensions)  
+
 TreeStructures.Internals;  
 
 ## Predefined Trees
