@@ -67,7 +67,7 @@ public static IEnumerable<T> PostOrder<T>(this ITreeNode<T> self) where T : ITre
 ```
 The `getNodes` logic is the same as in `PreOrder`.  
 In `updatePendingNodes`, however, the order of `a` and `b` is reversed compared to `PreOrder`.  
-The resulting traversal oder is: ** a.Children[0], a.Children[1], ..., a, C[0], C[1], ...**  
+The resulting traversal oder is: **a.Children[0], a.Children[1], ..., a, C[0], C[1], ...**  
 Here, the first element `a.Children[0]` has not yet been passed to `getNodes`.  
 Therefore, `a.Children[0]` is not enumerated immediately; instead, it is passed to `getNodes`, and the remaining elements (`a.Children[1]`, etc.) are passed as the third argument `c` to `updatePendingNodes`.
 
