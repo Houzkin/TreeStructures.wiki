@@ -47,8 +47,7 @@ public class PropertyChangeProxy {
 	/// </summary>
 	/// <param name="name">The name of the property for which to retrieve an event args instance.</param>
 	/// <returns>A cached <see cref="PropertyChangedEventArgs"/> instance associated with the given property name.</returns>
-	public static PropertyChangedEventArgs GetOrAddCachedEventArgs(string name)
-	=> _eventArgsCash.GetOrAdd(name, n => new PropertyChangedEventArgs(n));
+	public static PropertyChangedEventArgs GetOrAddCachedEventArgs(string name) { }
 }
 ```
 コンストラクタを二つ用意しています。  
@@ -59,9 +58,9 @@ overrideによってカスタマイズすることを考慮するのであれば
 ```C#
 public class NotifierBase : INotifyPropertyChanged {
 	public NotiferBase () {
-		NotifierProxy = new PropertyChangeProxy(this, () => PropertyChanged);
+		PropertyChangeNotifier = new PropertyChangeProxy(this, () => PropertyChanged);
 	}
-	protected readonly PropertyChangeProxy NotifierProxy;
+	protected readonly PropertyChangeProxy PropertyChangeNotifier;
 	public event PropertyChangedEventHandler? PropertyChanged;
 }
 public class NotifierPerson : NotifierBase {
@@ -69,11 +68,11 @@ public class NotifierPerson : NotifierBase {
 	string _lastName = "";
 	public string FirstName {
 		get => _fistName;
-		set => NotifierProxy.TrySetAndNotify(ref _firstName, value).When(o => o.Notify(nameof(FullName)));
+		set => PropertyChangeNotifier.TrySetAndNotify(ref _firstName, value).When(o => o.Notify(nameof(FullName)));
 	}
 	public string LastName {
 		get => _lastName;
-		set => NotifierProxy.TrySetAndNotify(ref _lastName, value).When(o => o.Notify(nameof(FullName)));
+		set => PropertyChangeNotifier.TrySetAndNotify(ref _lastName, value).When(o => o.Notify(nameof(FullName)));
 	}
 	public string FullName => FistName + " " + LastName;
 }
@@ -82,9 +81,9 @@ public class NotifierPerson : NotifierBase {
 ```c#
 public class NotifierBase : INotifyPropertyChanged {
 	public NotifierBase() {
-		notifierProxy = new PropertyChangeProxy(RaisePropertyChangedEvent);
+		propChangeNotifier = new PropertyChangeProxy(RaisePropertyChangedEvent);
 	}
-	private readonly PropertyChangeProxy notifierProxy;
+	private readonly PropertyChangeProxy propChangeNotifier;
 
 	protected virtual void RaisePropertyChangedEvent(PropertyChangedEventArgs e) {
 		PropertyChanged?.Invoke(this, e);
@@ -92,10 +91,10 @@ public class NotifierBase : INotifyPropertyChanged {
 	public virtual event PropertyChangedEventHandler? PropertyChanged;
 
 	protected bool SetProperty<T>(ref T storage, T value, [CallerMemberName]string? propName = null) 
-		=> notifierProxy.TrySetAndNotify(ref storage, value, propName);
+		=> propChangeNotifier.TrySetAndNotify(ref storage, value, propName);
 
 	protected void OnPropertyChanged([CallerMemberName]string? propName = null)
-		=> notifierProxy.Notify(propName);
+		=> propChangeNotifier.Notify(propName);
 
 }
 public class NotifierPerson : NotifierBase {

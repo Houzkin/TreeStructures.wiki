@@ -40,9 +40,12 @@ TreeStructures.Collections;
   + [ObservableCombinableCollection](https://github.com/Houzkin/TreeStructures/wiki/CombinableObservableCollection_ja)
   + [ReadOnlyObservableTrackingCollection](https://github.com/Houzkin/TreeStructures/wiki/ReadOnlyObservableTrackingCollection_ja)
   + [ImitableCollection](https://github.com/Houzkin/TreeStructures/wiki/ImitableCollection_ja)
-  + [ListAligner](https://github.com/Houzkin/TreeStructures/wiki/ListAligner_ja)
+  + [ListAligner](https://github.com/Houzkin/TreeStructures/wiki/ListAligner_ja)  
+  + [Comparer/EqualityComparer]()
 
 TreeStructures.Linq;  
+  + [EnumerableExtensions](https://github.com/Houzkin/TreeStructures/wiki/EnumerableExtensions_ja)  
+
 TreeStructures.Internals;  
 ## 定義済みTree
 TreeStructures.Tree;  

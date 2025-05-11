@@ -1,7 +1,7 @@
 I will provide an example and specifications for the classes defined in this library.  
 
 [日本語](https://github.com/Houzkin/TreeStructure/wiki/Home_ja)
-# Useage
+# Usage
 ## Tutorial
   + [Building a Tree Structure](https://github.com/Houzkin/TreeStructure/wiki/AssembleTreeSample)
   + [Event Notification with ObservableTreeNode](https://github.com/Houzkin/TreeStructure/wiki/NotificationStructureChanged)
@@ -42,6 +42,7 @@ TreeStructures.Collections;
   + [ListAligner](https://github.com/Houzkin/TreeStructures/wiki/ListAligner_ja)
 
 TreeStructures.Linq;  
+  + [EnumerableExtensions](https://github.com/Houzkin/TreeStructures/wiki/EnumerableExtensions)  
 TreeStructures.Internals;  
 
 ## Predefined Trees

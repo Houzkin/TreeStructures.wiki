@@ -1,61 +1,10 @@
 # 拡張メソッド
 詳細は[ソースコード](https://github.com/Houzkin/TreeStructures/tree/master/src/TreeStructuresStd/Linq)を参照
 
-
-ほとんどの拡張メソッドはライブラリとして提供するメソッドですが、ライブラリの実装に使用する目的で定義したものもあります。  
-それも含め、汎用的に使えそうなメソッド、または補足が必要と思うメソッドをいくつか取り上げて紹介します。
-
-# IEnumerable
-リストに対する拡張メソッドを紹介します。
-
-### AlignBy
-書き換え可能なリストに対する拡張メソッドで、各要素を先頭から順に比較し、指定されたコレクションの要素と同じように整列させるメソッドです。  
-`ObservableCollection<T>`は要素の移動時にMoveメソッドを使用します。
-```c#
-public static void AlignBy<T>(this IList<T> self, IEnumerable<T> org, IEqualityComparer<T>? equality = null);
-
-public static void AlignBy<T>(this ObservableCollection<T> self, IEnumerable<T> org, IEqualityComparer<T>? equality = null);
-```
-使用例：
-```c#
-var list = new List<int> { 10, 21, 32, 43, 5, 65, 70, 18, 29 };
-list.AlignBy(list.OrderBy(x => x).TakeWile(x => x < 50));
-
-Console.WriteLine(string.Join(", ", list));
-// 5, 10, 18, 21, 29, 32, 43
-```
-### CombineDisposables
-各要素のIDisposableをまとめます。
-```c#
-public static IDisposable CombineDisposables<T>(this IEnumerable<T> enumerable) where T:IDisposable;
-```
-### ToCombinable
-結合可能な状態にラップします。
-```c#
-public static CombinableObservableCollection<T> ToCombinable<T>(this IEnumerable<T> self, IEqualityComparer<T>? equality = null);
-```
-### ToSortFilterObservable
-ソート・フィルターを設定可能な状態にラップします。
-```c#
-public static ReadOnlySortFilterObservableCollection<T> ToSortFilterObservable<T>(this ObservableCollection<T> self,IEqualityComparer<T>? equality=null);
-
-public static ReadOnlySortFilterObservableCollection<T> ToSortFilterObservable<T>(this ReadOnlyObservableCollection<T> self,IEqualityComparer<T>? equality = null);
-```
-
-# Comparer
-Comparerに対する拡張メソッド
-### Invert
-Comparerの結果を反転させる。
-```c#
-public static InvertibleComparer<T> Invert<T>(this IComparer<T> self);
-```
-使用例：
-```c#
-readonlySortFilterObservable.SortBy(x => x.Comment.Length, Comparer<int>.Default.Invert(), x => x.Comment);
-```
-
 # ITreeNode
-数が多いので、主要または複雑なメソッドをピックアップします。
+数が多いので、複雑なメソッドをピックアップします。
+## 列挙
+[source code]()
 ### Traverse
 ```c#
 /// <summary>
@@ -82,6 +31,55 @@ public static IEnumerable<T> Traverse<T>(this ITreeNode<T> startNode,
     Func<T, IEnumerable<T?>,IEnumerable<T?>, IEnumerable<T?>> updatePendingNodes)
     where T : ITreeNode<T> { }
 ```
+`Traverse`メソッドは様々な列挙方法を実現できる、汎用性に富んだメソッドです。  
+ライブラリ内においても頻繁に使用されていますが、引数と列挙の挙動が難解なため補足をしておきます。  
+
+PreOrderを実現するために以下のように記述しています。
+```c#
+public static IEnumerable<T> PreOrder<T>(this ITreeNode<T> self) where T : ITreeNode<T>{
+    return self.Traverse(
+        a => a.Children,
+        (a, b, c) => b.Prepende(a).Concat(c));// a, b[...], c[...]
+}
+```
+`getNodes`で指定する`a => a.Children`によって列挙に加えるノードを取得します。  
+次の引数`updatePendingNodes`では、この戻り値が第2引数:`b`に割り当てられ、`(a,b,c)=>b.Prepend(a).Concat(c)`と、列挙の順序を指定しています。  
+実際の順序としては、**a, a.Children[0], a.Children[1]..., C[0], C[1]...** となります。  
+ここで先頭の要素`a`は既に`getNodes`の引数として使用されているので`a`が列挙されます。  
+そして、次の要素`a.Children[0]`に対して`getNodes`の関数が適用され、`a.Children[1]`以降の要素が`updatePendingNodes`の第3引数:`c`として使用されます。  
+
+同様にPostOrderの挙動を追ってみます。
+```c#
+public static IEnumerable<T> PostOrder<T>(this ITreeNode<T> self) where T : ITreeNode<T>{
+    return self.Traverse(
+        a => a.Children,
+        (a, b, c) => b.Append(a).Concat(c));// b[...], a, c[...]
+}
+```
+`getNodes`に関してはPreOrderと同じです。  
+`updatePendingNodes`では`a`と`b`の順序がPreOrderと逆になります。  
+順序としては、**a.Children[0], a.Children[1]..., a, C[0], C[1]...** です。  
+ここで先頭の`a.Children[0]`はまだ`getNodes`の引数として使用されていません。  
+よって、`a.Children[0]`は列挙されないまま`getNodes`が適用され、`a.Children[1]`以降の要素がそのまま`updatePendingNodes`の第3引数:`c`として使用されます。  
+
+このような振る舞いを応用して、祖先を遡る場合は
+```c#
+public static IEnumerable<T> Upstream<T>(this ITreeNode<T> self) where T : ITreeNode<T> {
+    return self.Traverse(
+        a => new T?[1] { a.Parent }, 
+        (a, b, c) => new T?[1] { a }.Concat(b).Concat(c));
+}
+```
+Leafのみを列挙する場合は
+```c#
+public static IEnumerable<T> Leafs<T>(this ITreeNode<T> self) where T : ITreeNode<T> {
+    return self.Traverse(
+        a => a.Children, 
+        (a, b, c) => (b.Any() ? b : new T?[1] { a }).Concat(c));
+}
+```
+となります。
+
 
 ### DescendArrivals
 ```c#
@@ -135,3 +133,12 @@ foreach(var trace in nodetraces)
 // A,B,D
 // A,b,d
 ```
+## 移動
+
+## 編集
+
+## パラメータ/判定
+
+## 変換
+
+## 組立
