@@ -55,6 +55,6 @@ TreeStructures.Internals;
 ![Index](https://github.com/user-attachments/assets/1e8c3510-e97c-4484-b8ef-05093b46113f)
 ![TreeStructures-UML-ObservableTreeNode](https://github.com/user-attachments/assets/340866b2-dc40-4c7c-9348-3f7d571d7a98)
 ![TreeStructures-UML-HierarchyWrapper構成図](https://github.com/user-attachments/assets/aca9b6b9-9214-4768-91f6-36df0e2055aa)
-![TreeStructures-UML-Collections](https://github.com/user-attachments/assets/643b1a20-57cc-434f-b4a1-6aa8f26ee421)
+![TreeStructures-UML-Collections](https://github.com/user-attachments/assets/78eb9a3e-9ae3-4fa3-af4d-5d8d944ab9ec)
 ![TreeStructures-UML-ObservedPropertyTree](https://github.com/user-attachments/assets/1f8d0622-fa25-4d8e-93ed-e5b259b03a53)
 ![TreeStructures-UML-CategoryTree](https://github.com/user-attachments/assets/9db1a0db-1b53-475e-bc55-7aa849f160b0)
