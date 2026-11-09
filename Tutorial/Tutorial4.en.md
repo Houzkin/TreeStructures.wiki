@@ -169,7 +169,7 @@ public sealed class ReadOnlyValuedTreeNode<TSrc,TVal>
     public TVal Value { get; private set; }
 }
 ```
-[See also: Tutorial1 - Converting Between Tree Structures and Other Hierarchical Structures](https://github.com/Houzkin/TreeStructures/wiki/Tutorial1#他階層構造との相互変換)  
+[See also: Tutorial1 - Converting Between Tree Structures and Other Hierarchical Structures](../wiki/Tutorial1.en#converting-between-tree-structures-and-other-hierarchical-structures)  
 
 ## `BindableHierarchyWrapper`/`BindableTreeNodeWrapper`
 
