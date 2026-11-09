@@ -2,7 +2,7 @@
 [[English|Home]]
 # 使い方
 ver.3.0.0
-## [ツリー構造の構築・変換](../wiki/Tutorial1.ja)
+## [ツリー構造の構築・変換](./Tutorial1.ja)
 + 追加メソッドを使って組立てる
 + N分木として組立てる
 + NodeIndexを使って組立てる

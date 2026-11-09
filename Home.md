@@ -3,7 +3,7 @@
 [[日本語|Home.ja]]
 # Tutorial
 ver.3.0.0
-## [Assembling and Converting Tree Structures](../wiki/Tutorial1.en)
+## [Assembling and Converting Tree Structures](./Tutorial1.en)
 + Assembling a Tree Using the Add Methods
 + Assembling an N-ary Tree
 + Assembling a Tree Using NodeIndex
