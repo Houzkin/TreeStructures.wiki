@@ -3,7 +3,7 @@
 # Usage
 ver.3.0.0
 ## [[Assembling and Converting Tree Structures|Tutorial1.en]]
-+ [[Assembling a Tree Using the Add Methods|Tutorial1.en#assembling-and-converting-tree-structures]]
++ [[Assembling a Tree Using the Add Methods|Tutorial1.en#assembling-a-tree-using-the-add-methods]]
 + Assembling an N-ary Tree
 + Assembling a Tree Using NodeIndex
 + Assembling a Tree Using NodePath
@@ -54,7 +54,7 @@ ver.3.0.0
 + ReactiveCategoryTree
 + ObservedPropertyTree
 
-# 内部設計
+# Internal Design
 + ITreeNode
     + Handling null Values and Duplicates During Enumeration
 + The TreeNodeBase Hierarchy
