@@ -1,5 +1,8 @@
-
 # Predefined Trees
+
++ [CategoryTree](#categorytree)
++ [ReactiveCategoryTree](#reactivecategorytree)
++ [ObservedPropertyTree](#observedpropertytree)
 
 ## CategoryTree
 Categorizes added items in a tree structure.  

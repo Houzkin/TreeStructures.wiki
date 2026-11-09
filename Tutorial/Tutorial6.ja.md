@@ -1,6 +1,14 @@
 # コレクション
 当ライブラリ制作にあたり必要となったコレクションを紹介します。
 
++ [ObservableMirrorCollection](#observablemirrorcollection)
++ [ObservableFilterSortMirrorCollection](#observablefiltersortmirrorcollection)
++ [ObservableCombinableCollection](#observablecombinablecollection)
++ [PropertyTrackingCollection](#propertytrackingcollection)
++ [ImitableCollection](#imitablecollection)
++ [ListAligner](#listaligner)
++ [ICollectionAddRemoveObserver](#icollectionaddremoveobserver)
+
 ## ObservableMirrorCollection
 ソースコレクション`<T>`の各要素に対応する`<U>`型へ変換し、コレクション`<U>`として振舞う代理コレクションです。  
 追加・削除などソースコレクションの変更が反映され、対応する要素が連動します。  

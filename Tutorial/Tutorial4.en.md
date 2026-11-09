@@ -3,6 +3,10 @@ These abstract classes wrap tree structures or other hierarchical structures (th
 The source passed to the constructor becomes the root of the wrapper, and its descendants are wrapped recursively.  
 They maintain bidirectional parent-child references between wrappers and reproduce or customize the source structure.
 
++ [HierarchyWrapper / TreeNodeWrapper](#hierarchywrappertreenodewrapper)
++ [BindableHierarchyWrapper / BindableTreeNodeWrapper](#bindablehierarchywrapperbindabletreenodewrapper)
++ [Dispose Behavior](#dispose-behavior)
+
 ## `HierarchyWrapper`/`TreeNodeWrapper`
 These are the basic wrapper classes.  
 `HierarchyWrapper` is an abstract class for wrapping hierarchical structures.  

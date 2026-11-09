@@ -1,5 +1,7 @@
 # `TreeNodeBase`系譜からの派生によるカスタマイズ
+
 ツリー構造の挙動や公開するメンバーをカスタマイズできるように、抽象クラスとして提供しています。  
+
 * [TreeNodeBase](#treenodebase)  
     * [子ノードコレクションのカスタマイズ](#子ノードコレクションのカスタマイズ)
     * [追加・削除処理](#追加削除処理)
@@ -9,7 +11,6 @@
 * [NAryTreeNode](#narytreenode)
     * [nullを列挙・表示する](#nullを列挙表示する)
 * [Disposeの挙動](#disposeの挙動)
-
 
 ## `TreeNodeBase`
 `ITreeNode`で定義されているプロパティのみが公開されており、ReadOnlyな状態のクラスです。  

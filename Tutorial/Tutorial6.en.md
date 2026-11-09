@@ -1,6 +1,14 @@
 # Collections
 This section introduces the collections developed as part of this library.
 
++ [ObservableMirrorCollection](#observablemirrorcollection)
++ [ObservableFilterSortMirrorCollection](#observablefiltersortmirrorcollection)
++ [ObservableCombinableCollection](#observablecombinablecollection)
++ [PropertyTrackingCollection](#propertytrackingcollection)
++ [ImitableCollection](#imitablecollection)
++ [ListAligner](#listaligner)
++ [ICollectionAddRemoveObserver](#icollectionaddremoveobserver)
+
 ## ObservableMirrorCollection
 A proxy collection that converts each element of a source collection of `<T>` into its corresponding `<U>` value and behaves as a collection of `<U>`.  
 Changes to the source collection, such as additions and removals, are reflected in this collection, keeping the corresponding elements synchronized.  

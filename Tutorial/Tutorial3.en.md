@@ -7,7 +7,7 @@ These abstract classes are provided to let you customize tree behavior and the m
 * [GeneralTreeNode](#generaltreenode)
 * [ObservableGeneralTreeNode](#observablegeneraltreenode)
 * [NAryTreeNode](#narytreenode)
-    * [Enumerating and Displaying `null` Values](#enumerating-and-displaying-null-values)
+    * [Enumerating and Displaying null Values](#enumerating-and-displaying-null-values)
 * [Dispose Behavior](#dispose-behavior)
 
 

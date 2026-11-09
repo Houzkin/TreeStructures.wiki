@@ -3,6 +3,10 @@
 コンストラクタに渡されたソースをラッパーのルートとし、子孫方向にラップします。  
 ラッパー同士の親子間で相互参照を担うことと、ソースとなる構造の再現・カスタマイズが目的となります。
 
++ [HierarchyWrapper / TreeNodeWrapper](#hierarchywrappertreenodewrapper)
++ [BindableHierarchyWrapper / BindableTreeNodeWrapper](#bindablehierarchywrapperbindabletreenodewrapper)
++ [Disposeの挙動](#disposeの挙動)
+
 ## `HierarchyWrapper`/`TreeNodeWrapper`
 基礎的なラッパーです。  
 `HierarchyWrapper`は階層構造をラップするための抽象クラスです。  

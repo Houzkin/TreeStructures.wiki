@@ -1,5 +1,14 @@
 # ユーティリティ
+
 当ライブラリ制作にあたり必要となったもの、当ライブラリを使用する上で便利なツールを紹介します。
+
++ [ResultWithValue](#resultwithvalue)
++ [UniqueOperatorExcuter](#uniqueoperatorexcuter)
++ [EventListener](#eventlistener)
++ [PropertyAccessor](#propertyaccessor)
++ [EqualityComparer](#equalitycomparer)
++ [Comparer](#comparer)
++ [ReusableCompositeDisposable](#reusablecompositedisposable)
 
 ## ResultWithValue
 Tryメソッドをより使いやすくするため、`ResultWithValue`を定義しています。  

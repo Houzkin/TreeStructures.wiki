@@ -1,4 +1,13 @@
 # Editing and Traversing Tree Structures
+
++ [Editing a Tree Structure](#editing-a-tree-structure)
++ [Traversing Nodes](#traversing-nodes)
++ [Node Parameters](#node-parameters)
++ [Retrieving Nodes](#retrieving-nodes)
++ [Searching Nodes](#searching-nodes)
+  + [Using an Array as an Argument](#using-an-array-as-an-argument)
+  + [Using a Predicate as an Argument](#using-a-predicate-as-an-argument)
+
 The `ITreeNode` and `IMutableTreeNode` interfaces define the structure of a tree.  
 [ITreeNode.cs](https://github.com/Houzkin/TreeStructures/blob/master/src/TreeStructuresStd/TreeNode/ITreeNode.cs)
 ```c#

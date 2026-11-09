@@ -1,6 +1,14 @@
 # Utilities
 This section introduces utilities developed during the creation of this library, as well as tools that are useful when using it.
 
++ [ResultWithValue](#resultwithvalue)
++ [UniqueOperatorExcuter](#uniqueoperatorexcuter)
++ [EventListener](#eventlistener)
++ [PropertyAccessor](#propertyaccessor)
++ [EqualityComparer](#equalitycomparer)
++ [Comparer](#comparer)
++ [ReusableCompositeDisposable](#reusablecompositedisposable)
+
 ## ResultWithValue
 `ResultWithValue` is provided to make Try methods easier to use.  
 [ResultWithValue.cs](https://github.com/Houzkin/TreeStructures/blob/master/src/TreeStructuresStd/Results/ResultWithValue.cs)

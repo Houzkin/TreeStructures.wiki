@@ -3,7 +3,7 @@
 [[日本語|Home.ja]]
 # Tutorial
 ver.3.0.0
-## [Assembling and Converting Tree Structures](./Tutorial1.en)
+## [Assembling and Converting Tree Structures](Tutorial1.en)
 + Assembling a Tree Using the Add Methods
 + Assembling an N-ary Tree
 + Assembling a Tree Using NodeIndex
@@ -13,7 +13,7 @@ ver.3.0.0
 + Converting Between Tree Structures and Other Hierarchical Structures
 + Serialization and Deserialization
 
-## [Editing and Traversing Tree Structures](../wiki/Tutorial2.en)
+## [Editing and Traversing Tree Structures](Tutorial2.en)
 + Editing a Tree Structure
 + Traversing Nodes
 + Node Parameters
@@ -27,12 +27,12 @@ ver.3.0.0
 + NAryTreeNode
 + Dispose Behavior
 
-## [Customization by Deriving from the Wrapper Hierarchy](../wiki/Tutorial4.en)
+## [Customization by Deriving from the Wrapper Hierarchy](Tutorial4.en)
 + HierarchyWrapper / TreeNodeWrapper
 + BindableHierarchyWrapper / BindableTreeNodeWrapper
 + Dispose Behavior
 
-## [Utilities](../wiki/Tutorial5.en)
+## [Utilities](Tutorial5.en)
 + ResultWithValue
 + UniqueOperatorExcuter
 + EventListener
@@ -41,7 +41,7 @@ ver.3.0.0
 + Comparer
 + ReusableCompositeDisposable
 
-## [Collections](../wiki/Tutorial6.en)
+## [Collections](Tutorial6.en)
 + ObservableMirrorCollection
 + ObservableFilterSortMirrorCollection
 + ObservableCombinableCollection
@@ -50,12 +50,12 @@ ver.3.0.0
 + ListAligner
 + ICollectionAddRemoveObserver
 
-## [Predefined Trees](../wiki/Tutorial7.en)
+## [Predefined Trees](Tutorial7.en)
 + CategoryTree
 + ReactiveCategoryTree
 + ObservedPropertyTree
 
-# [Internal Design](../wiki/InternalDesign1.en)
+# [Internal Design](InternalDesign1.en)
 + ITreeNode
     + Handling null Values and Duplicates During Enumeration
 + The TreeNodeBase Hierarchy
@@ -74,6 +74,6 @@ ver.3.0.0
 + ObservedPropertyTree, Which Monitors Specified Properties
 + NodeIndex and NodePath, Which Represent Positions Within a Tree
 
-# [Caveats](../wiki/Caveat1.en)
+# [Caveats](Caveat1.en)
 + Wrapping a Hierarchical Structure Containing a Cycle
 + Demonstrating a Cycle with TreeNode

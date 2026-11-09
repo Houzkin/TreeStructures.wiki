@@ -2,7 +2,7 @@
 [[English|Home]]
 # 使い方
 ver.3.0.0
-## [ツリー構造の構築・変換](./Tutorial1.ja)
+## [ツリー構造の構築・変換](Tutorial1.ja)
 + 追加メソッドを使って組立てる
 + N分木として組立てる
 + NodeIndexを使って組立てる
@@ -12,7 +12,7 @@ ver.3.0.0
 + 他階層構造との相互変換
 + シリアライズ・デシリアライズ
 
-## [編集・走査・探索](../wiki/Tutorial2.ja)
+## [編集・走査・探索](Tutorial2.ja)
 + ツリー構造の編集
 + ノードの走査
 + ノードのパラメータ
@@ -30,12 +30,12 @@ ver.3.0.0
     + nullを列挙・表示する
 + Disposeの挙動
 
-## [Wrapper系譜からの派生によるカスタマイズ](../wiki/Tutorial4.ja)
+## [Wrapper系譜からの派生によるカスタマイズ](Tutorial4.ja)
 + HierarchyWrapper / TreeNodeWrapper
 + BindableHierarchyWrapper / BindableTreeNodeWrapper
 + Disposeの挙動
 
-## [ユーティリティ](../wiki/Tutorial5.ja)
+## [ユーティリティ](Tutorial5.ja)
 + ResultWithValue
 + UniqueOperatorExcuter
 + EventListener
@@ -44,7 +44,7 @@ ver.3.0.0
 + Comparer
 + ReusableCompositeDisposable
 
-## [コレクション](../wiki/Tutorial6.ja)
+## [コレクション](Tutorial6.ja)
 + ObservableMirrorCollection
 + ObservableFilterSortMirrorCollection
 + ObservableCombinableCollection
@@ -53,11 +53,11 @@ ver.3.0.0
 + ListAligner
 + ICollectionAddRemoveObserver
 
-## [定義済みTree](../wiki/Tutorial7.ja)
+## [定義済みTree](Tutorial7.ja)
 + CategoryTree
 + ObservedPropertyTree
 
-# [内部設計](../wiki/InternalDesign1.ja)
+# [内部設計](InternalDesign1.ja)
 + ITreeNode
     + 列挙における`null`と重複への対応
 + TreeNodeBase系譜
@@ -76,7 +76,7 @@ ver.3.0.0
 + 指定したプロパティを監視するObservedPropertyTree
 + ツリー内の位置を表すNodeIndexとNodePath 
 
-# [留意点](../wiki/Caveat1.ja)
+# [留意点](Caveat1.ja)
 + 循環のある階層構造をラップする
 + TreeNodeで循環を実演
 
