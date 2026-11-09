@@ -57,6 +57,7 @@ ver.3.0.0
 
 # [Internal Design](InternalDesign1.en)
 + ITreeNode
+    + NodeIndex and NodePath, Which Represent Positions Within a Tree
     + Handling null Values and Duplicates During Enumeration
 + The TreeNodeBase Hierarchy
     + Retrun Values of IMutableTreeNode Members
@@ -72,7 +73,6 @@ ver.3.0.0
         + ObservableFilterSortMirrorCollection, Which Supports Filtering and Sorting
     + PropertyTrackingCollection, Which Monitors Element Properties
 + ObservedPropertyTree, Which Monitors Specified Properties
-+ NodeIndex and NodePath, Which Represent Positions Within a Tree
 
 # [Caveats](Caveat1.en)
 + Wrapping a Hierarchical Structure Containing a Cycle

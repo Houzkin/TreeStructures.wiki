@@ -6,6 +6,13 @@ The standard library did not provide sufficient support for tree-structure chang
 # `ITreeNode`
 ![UML1](Images/UML1-ITreeNode.png)  
 
+## `NodeIndex` and `NodePath`, Which Represent Positions Within a Tree
+
+`NodeIndex` and `NodePath` are provided to indicate the position of an arbitrary node within a tree structure.  
+They can be obtained by using the `GetNodeIndex()` and `GetNodePath()` extension methods.  
+
+![UML5](Images/UML5-PathIndex.png)
+
 ## Handling `null` Values and Duplicates During Enumeration
 Derived types of `TreeNodeBase` and `NAryTreeNode` allow `null` to be added to their child-node collections.
 Although `null` values are unnecessary during enumeration and can cause errors, prohibiting them would make it impossible to distinguish `Left` from `Right` in structures such as `BinaryTree`.  
@@ -610,14 +617,6 @@ The differences from the `ObserveProperty` method are as follows:
 + It can replace the source object.
 
 `NotifyObject` was created to make it easier to use alongside the [ReactiveProperty library](https://www.nuget.org/packages/ReactiveProperty). However, since nested properties can be specified with `ObserveProperty`, I now think it is unnecessary. I had overlooked that capability. I am considering removing it.  
-
-# `NodeIndex` and `NodePath`, Which Represent Positions Within a Tree
-
-`NodeIndex` and `NodePath` are provided to indicate the position of an arbitrary node within a tree structure.  
-They can be obtained by using the `GetNodeIndex()` and `GetNodePath()` extension methods.  
-
-![UML5](Images/UML5-PathIndex.png)
-
 
 
 

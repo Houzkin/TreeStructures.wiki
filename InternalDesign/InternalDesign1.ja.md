@@ -6,6 +6,14 @@
 # `ITreeNode`
 ![UML1](Images/UML1-ITreeNode.png)  
 
+
+## ツリー内の位置を表す`NodeIndex`と`NodePath`
+
+ツリー構造内において、任意のノードがどの位置に存在するのかを示すため、`NodeIndex`と`NodePath`を定義しています。  
+拡張メソッド`GetNodeIndex()`と`GetNodePath()`にて取得できます。  
+
+![UML5](Images/UML5-PathIndex.png)
+
 ## 列挙における、`null`と重複への対応
 `TreeNodeBase`や`NAryTreeNode`の派生型では子ノードコレクションに`null`を追加できます。
 列挙時において`null`は不要でエラーの原因にもなり得ますが、これを禁止してしまうと`BinaryTree`などで`Left`と`Right`の区別がつかなくなります。  
@@ -610,14 +618,6 @@ _trees = new ObservableMirrorCollection<T, ObservedPropertyTree<T>>(
 + ソースオブジェクトを差し替えることができる
 
 `NotifyObject`は[ライブラリ：ReactiveProperty](https://www.nuget.org/packages/ReactiveProperty)と併用するときに使いやすいようにと作ったのですが、`ObserveProperty`メソッドにネストしたプロパティを指定できるので不要かと思います。勉強不足でした。廃止を考えています。  
-
-# ツリー内の位置を表す`NodeIndex`と`NodePath`
-
-ツリー構造内において、任意のノードがどの位置に存在するのかを示すため、`NodeIndex`と`NodePath`を定義しています。  
-拡張メソッド`GetNodeIndex()`と`GetNodePath()`にて取得できます。  
-
-![UML5](Images/UML5-PathIndex.png)
-
 
 
 

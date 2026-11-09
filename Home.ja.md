@@ -59,6 +59,7 @@ ver.3.0.0
 
 # [内部設計](InternalDesign1.ja)
 + ITreeNode
+    + ツリー内の位置を表すNodeIndexとNodePath 
     + 列挙における`null`と重複への対応
 + TreeNodeBase系譜
     + IMutableTreeNodeのメンバーの戻り値
@@ -74,7 +75,6 @@ ver.3.0.0
         + フィルターとソート機能を持つObservableFilterSortMirrorCollection
     + 要素のプロパティを監視するPropertyTrackingCollection
 + 指定したプロパティを監視するObservedPropertyTree
-+ ツリー内の位置を表すNodeIndexとNodePath 
 
 # [留意点](Caveat1.ja)
 + 循環のある階層構造をラップする
