@@ -48,7 +48,7 @@ public class CategoryTree<TItm, TCtg> {
     }
 }
 ```
-![UML7](../Images/UML7-CategoryTree.png)  
+![UML7](Images/UML7-CategoryTree.png)  
 
 The following code categorizes the added `DateTime` values in a tree structure by year, month, and day.  
 ```c#
@@ -436,7 +436,7 @@ public class ChainedPropertyChangedEventArgs<T> : PropertyChangedEventArgs {
     public string ChainedName => string.Join(".", ChainedProperties);
 }
 ```
-![UML6](../Images/UML6-ObservedPropertyTree.png)  
+![UML6](Images/UML6-ObservedPropertyTree.png)  
 
 Define the `Onion` class, which has a nested structure.  
 ```c#

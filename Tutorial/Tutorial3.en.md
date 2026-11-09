@@ -50,6 +50,7 @@ public abstract class TreeNodeBase<TNode> : ITreeNode<TNode>
     protected virtual void Dispose(bool disposing) {...}
 }
 ```
+
 ### Customizing the Child Node Collection
 1. The collection specified by `SetupInnerChildCollection` is assigned to the `ChildNodes` property.  
 1. `ChildNodes` is the collection directly manipulated by internal operations.

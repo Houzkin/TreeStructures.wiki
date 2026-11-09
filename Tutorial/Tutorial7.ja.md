@@ -48,7 +48,7 @@ public class CategoryTree<TItm, TCtg> {
     }
 }
 ```
-![UML7](../Images/UML7-CategoryTree.png)  
+![UML7](Images/UML7-CategoryTree.png)  
 
 次のコードで、追加された`DateTime`を年/月/日ごとにツリー状に分類します。  
 ```c#
@@ -436,7 +436,7 @@ public class ChainedPropertyChangedEventArgs<T> : PropertyChangedEventArgs {
     public string ChainedName => string.Join(".", ChainedProperties);
 }
 ```
-![UML6](../Images/UML6-ObservedPropertyTree.png)  
+![UML6](Images/UML6-ObservedPropertyTree.png)  
 
 入れ子構造となる`Onion`クラスを定義します。  
 ```c#

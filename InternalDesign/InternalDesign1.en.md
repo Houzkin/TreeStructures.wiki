@@ -4,7 +4,7 @@ In the process, I also needed to define a number of supporting classes beyond th
 The standard library did not provide sufficient support for tree-structure change notifications and collection-related functionality, so this library provides its own implementations.  
 
 # `ITreeNode`
-![UML1](../Images/UML1-ITreeNode.png)  
+![UML1](Images/UML1-ITreeNode.png)  
 
 ## Handling `null` Values and Duplicates During Enumeration
 Derived types of `TreeNodeBase` and `NAryTreeNode` allow `null` to be added to their child-node collections.
@@ -91,7 +91,7 @@ The Try methods behave in the same way when the operation succeeds. If it fails,
 ||Could not be removed|`false`|`Self`|
 
 ## `ObservableGeneralTreeNode`, Which Observes Tree Structure Changes
-![UML2](../Images/UML2-ObservableTreeNode.png)  
+![UML2](Images/UML2-ObservableTreeNode.png)  
 
 `ObservableGeneralTreeNode`, which derives from `GeneralTreeNode`, allows subscribers to the `StructureChanged` event to receive notifications of additions, removals, and moves within the tree to which the node belongs, as viewed from that node. It also implements `INotifyPropertyChanged`, so changes to the parent node raise a notification for the `Parent` property.  
 
@@ -126,7 +126,7 @@ The `OnStructureChanged` method, a member of `IObservableTreeNode`, is hidden an
 # The `HierarchyWrapper` Hierarchy
 The `HierarchyWrapper` family consists of classes intended to wrap other hierarchical or tree structures.  
 
-![UML3](../Images/UML3-HierarchyWrapper.png)  
+![UML3](Images/UML3-HierarchyWrapper.png)  
 
 Since wrapping is their primary purpose, their implementation of `Equals` is distinctive.  
 Two wrappers are considered equal if their sources are the same. If both sources are `null`, however, the wrappers themselves are compared for identity.  

@@ -1,4 +1,18 @@
 # Assembling and Converting Tree Structures
+
++ [Assembling a Tree Using the Add Methods](#assembling-a-tree-using-the-add-methods)
++ [Assembling an N-ary Tree](#assembling-an-n-ary-tree)
++ [Assembling a Tree Using NodeIndex](#assembling-a-tree-using-nodeindex)
++ [Assembling a Tree Using NodePath](#assembling-a-tree-using-nodepath)
++ [Assembling Multiple Trees From an Adjacency List](#assembling-multiple-trees-from-an-adjacency-list)
++ [Assembling Other Hierarchical Structures (Types That Do Not Implement ITreeNode)](#assembling-other-hierarchical-structures-types-that-do-not-implement-itreenode)
++ [Converting Between Tree Structures and Other Hierarchical Structures](#converting-between-tree-structures-and-other-hierarchical-structures)
++ [Converting a Tree to a Dictionary](#converting-a-tree-to-a-dictionary)
++ [Serialization and Deserialization](#serialization-and-deserialization)
+  + [Serializing and Deserializing a Single Tree](#serializing-and-deserializing-a-single-tree)
+  + [Flattening, Serializing, and Deserializing a Single Tree](#flattening-serializing-and-deserializing-a-single-tree)
+  + [Flattening, Serializing, and Deserializing Multiple Trees](#flattening-serializing-and-deserializing-multiple-trees)
+
 The following examples use the classes defined below.
 ```c#
 public class NamedNode : GeneralTreeNode<NamedNode> {

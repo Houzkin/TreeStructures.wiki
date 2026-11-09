@@ -1,5 +1,5 @@
 [日本語](/Houzkin/TreeStructures/wiki/Home.ja)
-[日本語](../wiki/Home.ja)
+[日本語](./wiki/Home.ja)
 [[日本語|Home.ja]]
 # Tutorial
 ver.3.0.0
