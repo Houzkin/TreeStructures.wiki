@@ -20,7 +20,7 @@ ver.3.0.0
 + Retrieving Nodes
 + Searching Nodes
 
-## [Customization by Deriving from the TreeNodeBase Hierarchy](../wiki/Tutorial3.en)
+## [Customization by Deriving from the TreeNodeBase Hierarchy](Tutorial3.en)
 + TreeNodeBase
 + GeneralTreeNode
 + ObservableGeneralTreeNode

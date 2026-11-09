@@ -19,7 +19,7 @@ ver.3.0.0
 + ノードの取得
 + ノードの探索
 
-## [TreeNode系譜からの派生によるカスタマイズ](../wiki/Tutorial3.ja)
+## [TreeNode系譜からの派生によるカスタマイズ](Tutorial3.ja)
 + TreeNodeBase
     + 子ノードコレクションのカスタマイズ
     + 追加・削除処理
