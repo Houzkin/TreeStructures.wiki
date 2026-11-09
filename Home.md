@@ -1,4 +1,4 @@
-[日本語](/Houzkin/TreeStructures/wiki)
+[日本語](/Houzkin/TreeStructures/wiki/Home.ja)
 # Usage
 ver.3.0.0
 ## Assembling and Converting Tree Structures
