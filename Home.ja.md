@@ -1,4 +1,4 @@
-[English](/Home.md)
+[English](/Houzkin/TreeStructures/wiki)
 # 使い方
 ver.3.0.0
 ## ツリー構造の構築・変換
