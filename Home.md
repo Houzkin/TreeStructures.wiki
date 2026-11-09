@@ -1,60 +1,77 @@
-I will provide an example and specifications for the classes defined in this library.  
-
-[日本語](https://github.com/Houzkin/TreeStructure/wiki/Home_ja)
+[日本語](/Home.ja.md)
 # Usage
-## Tutorial
-  + [Building a Tree Structure](https://github.com/Houzkin/TreeStructure/wiki/AssembleTreeSample)
-  + [Event Notification with ObservableTreeNode](https://github.com/Houzkin/TreeStructure/wiki/NotificationStructureChanged)
-  + [Constructing an N-ary Tree](https://github.com/Houzkin/TreeStructure/wiki/AssembleNaryTreeSample)
-  + [Wrapper](https://github.com/Houzkin/TreeStructure/wiki/WrapperSample)
-  + [BindableWrapper](https://github.com/Houzkin/TreeStructure/wiki/BindableWrapperSample)
-  + [Extension Methods](https://github.com/Houzkin/TreeStructures/wiki/ExtensionMethodsSample)
-      * Enumeration
-      * Navigatiion
-      * Editing
-      * Getting Parameters
-      * Predicate
-      * Conversion
-      * Assembly
-  + [Serialize/Deserialize](https://github.com/Houzkin/TreeStructures/wiki/SerializeDeserialize)
-## Internal Design and Inheritance
-  + [TreeNodeBase](https://github.com/Houzkin/TreeStructures/wiki/TreeNodeBase)
-  + [HierarchyWrapper](https://github.com/Houzkin/TreeStructures/wiki/HierarchyWrapper)
-  + [The specification of Dispose](https://github.com/Houzkin/TreeStructures/wiki/TheSpecificationOfDispose)
+ver.3.0.0
+## Assembling and Converting Tree Structures
++ Assembling a Tree Using the Add Methods
++ Assembling an N-ary Tree
++ Assembling a Tree Using NodeIndex
++ Assembling a Tree Using NodePath
++ Assembling Multiple Trees from Adjacency List
++ Assembling Other Hierarchical Structures (Types That Do Not Implement `ITreeNode`)
++ Converting Between Tree Structures and Other Hierarchical Structures
++ Serialization and Deserialization
 
-## Peripheral Objects
-TreeStructures.Result;
-  + [ResultWithValue](https://github.com/Houzkin/TreeStructures/wiki/ResultWithValue)  
+## Editing and Traversing Tree Structures
++ Editing a Tree Structure
++ Traversing Nodes
++ Node Parameters
++ Retrieving Nodes
++ Searching Nodes
 
-TreeStructures.Utilities;
-  + [UniqueOperationExcuter](https://github.com/Houzkin/TreeStructures/wiki/UniqueOperationExecutor)  
+## Customization by Deriving from the `TreeNodeBase` Hierarchy
++ TreeNodeBase
++ GeneralTreeNode
++ ObservableGeneralTreeNode
++ NAryTreeNode
++ Dispose Behavior
 
-TreeStructures.Events;
-  + [EventListener](https://github.com/Houzkin/TreeStructures/wiki/EventListener)  
-  + [PropertyChangeProxy](https://github.com/Houzkin/TreeStructures/wiki/PropertyChangedProxy)  
+## Customization by Deriving from the Wrapper Hierarchy
++ HierarchyWrapper / TreeNodeWrapper
++ BindableHierarchyWrapper / BindableTreeNodeWrapper
++ Dispose Behavior
 
-TreeStructures.Collections;  
-  + [ReadOnlyObservableProxyCollection](https://github.com/Houzkin/TreeStructures/wiki/ReadOnlyObservableProxyCollection)
-  + [ReadOnlyObservableFilterSortCollection](https://github.com/Houzkin/TreeStructures/wiki/ReadOnlySortFilterObservableCollection)  
-  + [ObservableCombinableCollection](https://github.com/Houzkin/TreeStructures/wiki/CombinableObservableCollection)
-  + [ReadOnlyObservableTrackingCollection](https://github.com/Houzkin/TreeStructures/wiki/ReadOnlyObservableTrackingCollection)
-  + [ImitableCollection](https://github.com/Houzkin/TreeStructures/wiki/ImitableCollection)
-  + [ListAligner](https://github.com/Houzkin/TreeStructures/wiki/ListAligner_ja)
+## Utilities
++ ResultWithValue
++ UniqueOperatorExcuter
++ EventListener
++ PropertyAccessor
++ EqualityComparer
++ Comparer
++ ReusableCompositeDisposable
 
-TreeStructures.Linq;  
-  + [EnumerableExtensions](https://github.com/Houzkin/TreeStructures/wiki/EnumerableExtensions)  
-
-TreeStructures.Internals;  
+## Collections
++ ObservableMirrorCollection
++ ObservableFilterSortMirrorCollection
++ ObservableCombinableCollection
++ PropertyTrackingCollection
++ ImitableCollection
++ ListAligner
++ ICollectionAddRemoveObserver
 
 ## Predefined Trees
-  + [CategoryTree](https://github.com/Houzkin/TreeStructures/wiki/CategoryTree)
-  + [ObservedPropertyTree](https://github.com/Houzkin/TreeStructures/wiki/ObservedPropertyTree)
++ CategoryTree
++ ReactiveCategoryTree
++ ObservedPropertyTree
 
-# UML
-![TreeStructures-UML-TreeNode継承図](https://github.com/user-attachments/assets/86934f3f-07c6-46cf-951e-a71ad376cf2a)
-![Index](https://github.com/user-attachments/assets/1e8c3510-e97c-4484-b8ef-05093b46113f)
-![TreeStructures-UML-ObservableTreeNode](https://github.com/user-attachments/assets/340866b2-dc40-4c7c-9348-3f7d571d7a98)
-![TreeStructures-UML-HierarchyWrapper構成図](https://github.com/user-attachments/assets/aca9b6b9-9214-4768-91f6-36df0e2055aa)
-![TreeStructures-UML-Collections](https://github.com/user-attachments/assets/78eb9a3e-9ae3-4fa3-af4d-5d8d944ab9ec)
-![TreeStructures-UML-ObservedPropertyTree](https://github.com/user-attachments/assets/1f8d0622-fa25-4d8e-93ed-e5b259b03a53)
-![TreeStructures-UML-CategoryTree](https://github.com/user-attachments/assets/9db1a0db-1b53-475e-bc55-7aa849f160b0)
+# 内部設計
++ ITreeNode
+    + Handling null Values and Duplicates During Enumeration
++ The TreeNodeBase Hierarchy
+    + Retrun Values of IMutableTreeNode Members
+    + ObservableGeneralTreeNode, Which Observes Tree Structure Changes
+        + UniqueOperationExecutor, Which Controls Duplicate Operations
+        + StructureChangedEventExecutor, Which Raises Tree Structure Change Notifications
++ The HierarchyWrapper Hierarchy
++ Collections
+    + ImitableCollection, Which Allows Synchronization to Be Controlled
+    + ObservableMirrorCollection, Which Handles Synchronization
+        + ObservableCombinableCollection, Which Combines Collections
+        + CombinableMirroredChildrenCollection, Which Contains a Wrapper's Child-Node Collection
+        + ObservableFilterSortMirrorCollection, Which Supports Filtering and Sorting
+    + PropertyTrackingCollection, Which Monitors Element Properties
++ ObservedPropertyTree, Which Monitors Specified Properties
++ NodeIndex and NodePath, Which Represent Positions Within a Tree
+
+# Caveats
++ Wrapping a Hierarchical Structure Containing a Cycle
++ Demonstrating a Cycle with TreeNode
