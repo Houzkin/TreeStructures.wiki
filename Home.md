@@ -2,8 +2,8 @@
 [[日本語|Home.ja]]
 # Usage
 ver.3.0.0
-## Assembling and Converting Tree Structures
-+ Assembling a Tree Using the Add Methods
+## [[Assembling and Converting Tree Structures|Tutorial1.en]]
++ [[Assembling a Tree Using the Add Methods|Tutorial1.en#assembling-and-converting-tree-structures]]
 + Assembling an N-ary Tree
 + Assembling a Tree Using NodeIndex
 + Assembling a Tree Using NodePath
