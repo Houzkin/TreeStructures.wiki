@@ -1,4 +1,4 @@
-[English](./wiki)
+[English](../wiki)
 [[English|Home]]
 # 使い方
 ver.3.0.0
