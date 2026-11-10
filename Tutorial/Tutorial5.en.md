@@ -464,4 +464,4 @@ public static class EnumerableExtensions{
 ```
 When you need to dispose each item and unsubscribe from collection notifications at the same time, as when working with `ObservableMirrorCollection`, you can use `CombineDisposablesAndSelf()`.  
 
-[See also: Tutorial6 - ObservableMirrorCollection](https://github.com/Houzkin/TreeStructures/wiki/Tutorial6#ObservableMirrorCollection)
+[See also: Tutorial6 #ObservableMirrorCollection](Tutorial6.en#ObservableMirrorCollection)

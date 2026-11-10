@@ -466,4 +466,4 @@ public static class EnumerableExtensions{
 ```
 `ObservableMirrorCollection`を扱うときのように、各要素の破棄とコレクションの購読解除を同時に行う場合は`CombineDisposablesAndSelf()`を使用できます。  
 
-[参照：Tutorial6 - ObservableMirrorCollection](https://github.com/Houzkin/TreeStructures/wiki/Tutorial6#ObservableMirrorCollection)
+[参照：Tutorial6 #ObservableMirrorCollection](Tutorial6.ja#ObservableMirrorCollection)
