@@ -30,6 +30,7 @@ public interface IMutableTreeNode<TNode> : ITreeNode<TNode>
     IReadOnlyList<TNode> ClearChildren();
 }
 ```
+[参照： InternalDesign #IMutableTreeNodeのメンバーの戻り値](../InternalDesign1.ja#imutabletreenodeのメンバーの戻り値)  
 ## ツリー構造の編集
 次のコードで、`GeneralTreeNode`にて定義されている追加・削除メソッドを使用します。
 既に親ノードが設定されているノードを子ノードとして追加する場合、親子関係も変更されます。

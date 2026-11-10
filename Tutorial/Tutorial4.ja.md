@@ -173,7 +173,7 @@ public sealed class ReadOnlyValuedTreeNode<TSrc,TVal>
     public TVal Value { get; private set; }
 }
 ```
-[参照：Tutorial1 - 他階層構造との相互変換](../wiki/Tutorial1.ja#他階層構造との相互変換)  
+[参照：Tutorial1 #他階層構造との相互変換](Tutorial1.ja#他階層構造との相互変換)  
 
 ## `BindableHierarchyWrapper`/`BindableTreeNodeWrapper`
 

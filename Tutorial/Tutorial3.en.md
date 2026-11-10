@@ -16,7 +16,7 @@ Only the properties defined by `ITreeNode` are exposed, so this class provides a
 It defines protected members to manage the reciprocal references between parent and child nodes when nodes are added or removed.
 You can customize this behavior by overriding these members in a derived class.
 You can also expose methods for modifying the tree as needed.
-[ITreeNodeBase.cs](https://github.com/Houzkin/TreeStructures/blob/master/src/TreeStructuresStd/TreeNode/TreeNodeBase.cs)
+[TreeNodeBase.cs](https://github.com/Houzkin/TreeStructures/blob/master/src/TreeStructuresStd/TreeNode/TreeNodeBase.cs)
 ```c#
 public abstract class TreeNodeBase<TNode> : ITreeNode<TNode>
     where TNode:TreeNodeBase<TNode>,ITreeNode<TNode>{

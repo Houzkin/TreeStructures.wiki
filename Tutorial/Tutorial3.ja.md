@@ -17,7 +17,7 @@
 ノードの追加・削除による、親ノードとの相互参照の設定を担うため、protectedメンバーを定義しています。  
 派生先でこれらのメンバーをオーバーライドすることでカスタマイズできます。  
 また必要に応じて、操作するためのメソッドを公開できます。  
-[ITreeNodeBase.cs](https://github.com/Houzkin/TreeStructures/blob/master/src/TreeStructuresStd/TreeNode/TreeNodeBase.cs)
+[TreeNodeBase.cs](https://github.com/Houzkin/TreeStructures/blob/master/src/TreeStructuresStd/TreeNode/TreeNodeBase.cs)
 ```c#
 public abstract class TreeNodeBase<TNode> : ITreeNode<TNode>
     where TNode:TreeNodeBase<TNode>,ITreeNode<TNode>{
