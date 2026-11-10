@@ -30,6 +30,8 @@ public interface IMutableTreeNode<TNode> : ITreeNode<TNode>
     IReadOnlyList<TNode> ClearChildren();
 }
 ```
+[See also: Internal Design #Return Values of IMutableTreeNode Members](InternalDesign1.en#return-values-of-imutabletreenode-members)
+
 ## Editing a Tree Structure
 The following code uses the methods for adding and removing nodes defined in `GeneralTreeNode`.
 When a node that already has a parent is added as a child, its parent-child relationship is updated accordingly.
