@@ -124,7 +124,8 @@ Upstream: A
 */
 
 var newWrpr2C = wrpr2C
-  .ToNodeMap(x => x.Value.Name).AssembleTree(x => new NamedLayer() { Name = x }, (p, c) => p.ChildLayers.Add(c))
+  .ToNodeMap(x => x.Value.Name)
+  .AssembleTree(x => new NamedLayer() { Name = x }, (p, c) => p.ChildLayers.Add(c))
   .AsValuedTreeNode(x => x.ChildLayers, x => x);
 
 Console.WriteLine(newWrpr2C.ToTreeDiagram(x => x.Value.Name));
@@ -148,7 +149,6 @@ Leafs: B,D
 Upstream: C
 */
 ```
-
 The `Convert` and `ToNodeMap` methods use `LevelOrder` internally.
 
 ## Demonstrating a Cycle with TreeNode
