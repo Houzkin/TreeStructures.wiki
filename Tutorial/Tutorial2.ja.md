@@ -382,11 +382,17 @@ A
   └ d
 */
 
-var nodes = root.DescendArrivals(x => x.Name, new string[] { "A", "B", "D" },Equality<string>.ComparerBy(x=>x.ToUpper()));
+var nodes = root.DescendArrivals(
+  x => x.Name, new string[] { "A", "B", "D" },
+  Equality<string>.ComparerBy(x=>x.ToUpper()));
+
 Console.WriteLine(string.Join(",", nodes.Select(x => x.Name)));
 //D,d
 
-var nodeRoute1 = root.DescendTraces(x => x.Name, new string[] { "A", "B", "D" }, Equality<string>.ComparerBy(x => x.ToUpper()));
+var nodeRoute1 = root.DescendTraces(
+  x => x.Name, new string[] { "A", "B", "D" }, 
+  Equality<string>.ComparerBy(x => x.ToUpper()));
+  
 foreach(var route in nodeRoute1){
     Console.WriteLine(string.Join(",", route.Select(x => x.Name)));
 }

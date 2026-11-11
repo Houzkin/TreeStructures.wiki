@@ -284,7 +284,7 @@ This library contains two implementations of reordering logic.
 
 The first is the `ApplyCollectionChange` method in `ObservableMirrorCollection`. It performs the corresponding operations in response to the subscribed `CollectionChanged` event.  
 During this process, a conversion function is invoked before adding an item, and a removal callback is invoked after removal. Even when a collection `Reset` notification is raised by the `Clear` method, the removal callback is invoked for each element.  
-[ObservableMirrorCollection.ApplyCollectionChanged( ) #L83](https://github.com/Houzkin/TreeStructures/blob/master/src/TreeStructuresStd/Collections/RoObsProxyCollection.cs#L83)
+[ObservableMirrorCollection.ApplyCollectionChanged( ) #L82](/Houzkin/TreeStructures/blob/master/src/TreeStructuresStd/Collections/ObservableMirrorCollection.cs#L82)
 ```C#
 protected virtual void ApplyCollectionChange(NotifyCollectionChangedEventArgs e) {
 	switch (e.Action) {

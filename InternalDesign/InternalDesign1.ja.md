@@ -285,7 +285,7 @@ protected virtual void Dispose(bool disposing) {
 
 一つ目は`ObservableMirrorCollection`のメンバー、`ApplyCollectionChange`メソッドです。これは購読している`CollectionChanged`イベントに反応して同様の処理を行います。  
 その過程で追加前の変換関数と削除後の処理関数を差し込みます。`Clear`メソッドによるコレクションの`Reset`が飛んできても削除後の処理関数は各要素に対して処理されます。  
-[ObservableMirrorCollection.ApplyCollectionChanged( ) #L83](https://github.com/Houzkin/TreeStructures/blob/master/src/TreeStructuresStd/Collections/RoObsProxyCollection.cs#L83)
+[ObservableMirrorCollection.ApplyCollectionChanged( ) #L82](/Houzkin/TreeStructures/blob/master/src/TreeStructuresStd/Collections/ObservableMirrorCollection.cs#L82)
 ```C#
 protected virtual void ApplyCollectionChange(NotifyCollectionChangedEventArgs e) {
 	switch (e.Action) {

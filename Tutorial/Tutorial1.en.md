@@ -268,7 +268,6 @@ var layer4 = new List<NamedRow>() {
   new NamedRow(){ Id = 7, ParentId = 6, Name="Ubuntu"},
   new NamedRow(){ Id = 8, ParentId = 7, Name="Mint"},
   new NamedRow(){ Id = 9, ParentId = 7, Name="ZorinOS"},
-
 }.AssembleForestById(x => x.Id, x => x.ParentId, x => new NamedLayer() { Name = x.Name }, (p, c) => p.ChildLayers.Add(c));
 
 foreach (var t in layer4) PrintHierarchy(t);
