@@ -44,7 +44,8 @@ var NodeD = new NamedNode() { Name = "D" };
 var NodeE = new NamedNode() { Name = "E" };
 var NodeF = new NamedNode() { Name = "F" };
 
-NodeA.AddChild(NodeB).AddChild(NodeC);
+NodeA.AddChild(NodeB)
+  .AddChild(NodeC);
 NodeB.AddChild(NodeD);
 NodeC.AddChild(NodeE);
 NodeA.InsertChild(0, NodeF);

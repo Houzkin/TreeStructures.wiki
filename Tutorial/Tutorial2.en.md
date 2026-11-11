@@ -39,8 +39,12 @@ When a node that already has a parent is added as a child, its parent-child rela
 var nodes = "ABCDEF".ToDictionary(x => x.ToString(), x => new NamedNode() { Name = x.ToString() });
 
 // Add,Insert
-nodes["A"].AddChild(nodes["B"]).AddChild(nodes["C"]).InsertChild(0, nodes["D"]).InsertChild(3, nodes["E"]);
+nodes["A"].AddChild(nodes["B"])
+  .AddChild(nodes["C"])
+  .InsertChild(0, nodes["D"])
+  .InsertChild(3, nodes["E"]);
 nodes["E"].AddChild(nodes["F"]);
+
 foreach(var root in nodes.Values.Where(n => n.IsRoot())) 
     Console.WriteLine(root.ToTreeDiagram(x => x.Name));
 /*
