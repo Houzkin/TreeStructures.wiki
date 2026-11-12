@@ -3,6 +3,24 @@ I designed this library to make tree structures easier to work with and more fle
 In the process, I also needed to define a number of supporting classes beyond the tree structures themselves.  
 The standard library did not provide sufficient support for tree-structure change notifications and collection-related functionality, so this library provides its own implementations.  
 
++ [ITreeNode](#itreenode)
+    + [NodeIndex and NodePath, Which Represent Positions Within a Tree](#nodeindex-and-nodepath-which-represent-positions-within-a-tree)
+    + [Handling null Values and Duplicates During Enumeration](#handling-null-values-and-duplicates-during-enumeration)
++ [The TreeNodeBase Hierarchy](#the-treenodebase-hierarchy)
+    + [Retrun Values of IMutableTreeNode Members](#return-values-of-imutabletreenode-members)
+    + [ObservableGeneralTreeNode, Which Observes Tree Structure Changes](#observablegeneraltreenode-which-observes-tree-structure-changes)
+        + [UniqueOperationExecutor, Which Controls Duplicate Operations](#uniqueoperationexecutor-which-controls-duplicate-operations)
+        + [StructureChangedEventExecutor, Which Raises Tree Structure Change Notifications](#structurechangedeventexecutor-which-raises-tree-structure-change-notifications)
++ [The HierarchyWrapper Hierarchy](#the-hierarchywrapper-hierarchy)
++ [Collections](#collections)
+    + [ImitableCollection, Which Allows Synchronization to Be Controlled](#imitablecollection-which-allows-synchronization-to-be-controlled)
+    + [ObservableMirrorCollection, Which Handles Synchronization](#observablemirrorcollection-which-handles-synchronization)
+        + [ObservableCombinableCollection, Which Combines Collections](#observablecombinablecollection-which-combines-collections)
+        + [CombinableMirroredChildrenCollection, Which Contains a Wrapper's Child-Node Collection](#combinablemirroredchildrencollection-which-contains-a-wrappers-child-node-collection)
+        + [ObservableFilterSortMirrorCollection, Which Supports Filtering and Sorting](#observablefiltersortmirrorcollection-which-supports-filtering-and-sorting)
+    + [PropertyTrackingCollection, Which Monitors Element Properties](#propertytrackingcollection-which-monitors-element-properties)
++ [ObservedPropertyTree, Which Monitors Specified Properties](#observedpropertytree-which-monitors-specified-properties)
+
 # `ITreeNode`
 ![UML1](Images/UML1-ITreeNode.png)  
 
@@ -235,7 +253,7 @@ In `BindableHierarchyWrapper`, when a child wrapper is removed, its `Dispose` me
 If you want to keep using a wrapper after it has been removed, you can intercept the removal here.  
 You can also retain wrappers in a cache by overriding `HandleRemoveChild`. To reuse them, override `GenerateChild` as well. (If the source contains `null`, you may need to take care when managing `null` wrappers and preventing duplicate wrappers for descendant nodes.)  
 
-Overriding `SetupPublicChildCollection` to customize the child-wrapper collection can change how wrappers are handled. [This is discussed later](#combinablemirroredchildrencollection).  
+Overriding `SetupPublicChildCollection` to customize the child-wrapper collection can change how wrappers are handled. [This is discussed later](#combinablemirroredchildrencollection-which-contains-a-wrappers-child-node-collection).  
 
 Since wrapping is the primary purpose, these classes are likely to be used as ViewModels. In such cases, you may want to add specific elements at the beginning or end independently of the collection in the hierarchical Model, or control the order and visibility of elements.  
 

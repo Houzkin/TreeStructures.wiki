@@ -1,5 +1,8 @@
 # Caveats
 
++ [Wrapping a Hierarchical Structure Containing a Cycle](#wrapping-a-hierarchical-structure-containing-a-cycle)
++ [Demonstrating a Cycle with TreeNode](#demonstrating-a-cycle-with-treenode)
+
 ## Wrapping a Hierarchical Structure Containing a Cycle
 
 The following code wraps the hierarchy while `layerA` and `layerC` form a cycle, using each of them in turn as the root of a wrapper node.
@@ -154,8 +157,8 @@ The `Convert` and `ToNodeMap` methods use `LevelOrder` internally.
 ## Demonstrating a Cycle with TreeNode
 
 Nodes in the `TreeNodeBase` hierarchy check for cycles and duplicate nodes in the `CanAddChildNode` method when a child is added.  
-If you override this method without calling the base-class implementation, cycles will be allowed.
-
+If you override this method, be sure to call the base class implementation.  
+Otherwise, cycles and duplicate nodes may be allowed, potentially compromising the consistency of the bidirectional references between parent and child nodes.  
 ```c#
 public class LoopNode : NamedNode {
 	protected override bool CanAddChildNode(NamedNode child) {

@@ -54,6 +54,7 @@ ver.3.0.0
 
 ## [定義済みTree](Tutorial7.ja)
 + CategoryTree
++ ReactiveCategoryTree
 + ObservedPropertyTree
 
 # [内部設計](InternalDesign1.ja)

@@ -3,6 +3,24 @@
 その過程でツリー構造以外の周辺クラスも多く定義する必要がありました。  
 ツリー構造変更通知、コレクション周りは標準ライブラリでは不十分だったので、当ライブラリにて用意しています。  
 
++ [ITreeNode](#itreenode)
+    + [ツリー内の位置を表すNodeIndexとNodePath](#ツリー内の位置を表すnodeindexとnodepath) 
+    + [列挙における null と重複への対応](#列挙におけるnullと重複への対応)
++ [TreeNodeBase系譜](#treenodebase系譜)
+    + [IMutableTreeNodeのメンバーの戻り値](#imutabletreenodeのメンバーの戻り値)
+    + [ツリー構造の変化を観測できるObservableGeneralTreeNode](#ツリー構造の変化を観測できるobservablegeneraltreenode)
+        + [処理の重複を制御するUniqueOperationExecutor](#処理の重複を制御するuniqueoperationexecutor)
+        + [ツリー構造の変更通知を発行するStructureChangedEventExecutor](#ツリー構造の変更通知を発行するstructurechangedeventexecutor)
++ [HierarchyWrapper系譜](#hierarchywrapper系譜)
++ [Collections](#collections)
+    + [連動状態を指定できるImitableCollection](#連動状態を指定できるimitablecollection)
+    + [連動を担うObservableMirrorCollection](#連動を担うobservablemirrorcollection)
+        + [コレクションを結合するObservableCombinableCollection](#コレクションを結合するobservablecombinablecollection)
+        + [ラッパーの子ノードコレクションを内包するCombinableMirroredChildrenCollection](#ラッパーの子ノードコレクションを内包するcombinablemirroredchildrencollection)
+        + [フィルターとソート機能を持つObservableFilterSortMirrorCollection](#フィルターとソート機能を持つobservablefiltersortmirrorcollection)
+    + [要素のプロパティを監視するPropertyTrackingCollection](#要素のプロパティを監視するpropertytrackingcollection)
++ [指定したプロパティを監視するObservedPropertyTree](#指定したプロパティを監視するobservedpropertytree)
+
 # `ITreeNode`
 ![UML1](Images/UML1-ITreeNode.png)  
 
@@ -236,7 +254,7 @@ protected virtual void Dispose(bool disposing) {
 削除後も参照を継続したい場合はここでインターセプトできます。  
 キャッシュとして保持しておきたい場合も`HandleRemoveChild`をオーバーライドし、再利用する場合は、合わせて`GenerateChild`メソッドのオーバーライドによって実現することができます。（ソースに`null`を含む場合は`null`のラッパーの管理や、子孫ノードのラッパーの重複防止に気を遣うかもしれませんが。）  
 
-`SetupPublicChildCollection`のオーバーライドにて、子ノードラッパーコレクションのカスタマイズによってラッパーの扱いが変わってくるのですが、[その話は後述](#combinablemirroredchildrencollection)します。  
+`SetupPublicChildCollection`のオーバーライドにて、子ノードラッパーコレクションのカスタマイズによってラッパーの扱いが変わってくるのですが、[その話は後述](#ラッパーの子ノードコレクションを内包するcombinablemirroredchildrencollection)します。  
 
 ラップすることが主目的である以上、使用場面はViewModelであることが多いと想定できます。その時、Modelとなる階層構造のコレクションとは別で、先頭または末尾に特定の要素を追加しておきたいとか、並び順や表示のOn-Offを指定したい、という場面もでてきます。  
 
