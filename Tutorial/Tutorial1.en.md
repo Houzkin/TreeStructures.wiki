@@ -7,7 +7,7 @@
 + [Assembling Multiple Trees From an Adjacency List](#assembling-multiple-trees-from-an-adjacency-list)
 + [Assembling Other Hierarchical Structures (Types That Do Not Implement ITreeNode)](#assembling-other-hierarchical-structures-types-that-do-not-implement-itreenode)
 + [Converting Between Tree Structures and Other Hierarchical Structures](#converting-between-tree-structures-and-other-hierarchical-structures)
-+ [Converting a Tree to a Dictionary](#converting-a-tree-to-a-dictionary)
++ [Flattening a Tree to a Dictionary](#flattening-a-tree-to-a-dictionary)
 + [Serialization and Deserialization](#serialization-and-deserialization)
   + [Serializing and Deserializing a Single Tree](#serializing-and-deserializing-a-single-tree)
   + [Flattening, Serializing, and Deserializing a Single Tree](#flattening-serializing-and-deserializing-a-single-tree)
@@ -332,7 +332,7 @@ A
   └ D
 */
 ```
-## Converting a Tree to a Dictionary
+## Flattening a Tree to a Dictionary
 The tree is converted into a `Dictionary<NodeIndex, T>` using `NodeIndex` as the key.  
 ```c#
 var t = "ABCDEFG".ToCharArray().AssembleAsNAryTree(2, x => new NamedNode() { Name = x.ToString() });

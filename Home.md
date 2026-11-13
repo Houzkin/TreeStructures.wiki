@@ -9,6 +9,7 @@ ver.3.0.0
 + Assembling Multiple Trees from Adjacency List
 + Assembling Other Hierarchical Structures (Types That Do Not Implement `ITreeNode`)
 + Converting Between Tree Structures and Other Hierarchical Structures
++ Flattening a Tree to a Dictionary
 + Serialization and Deserialization
 
 ## [Editing and Traversing Tree Structures](Tutorial2.en)
