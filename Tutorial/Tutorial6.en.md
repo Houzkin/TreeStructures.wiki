@@ -54,15 +54,15 @@ public static class EnumerableExtensions{
 The following example demonstrates how to use it.
 ```c#
 var srcList = new ObservableCollection<char>("ABCDEFG".ToCharArray());
-var pxyList = new ObservableMirrorCollection<char, string>(
+var mrrList = new ObservableMirrorCollection<char, string>(
     srcList, 
     x => x.ToString().ToLower(), 
     (chr, str) => chr.ToString().ToLower() == str);
 
 Console.WriteLine($"source:{string.Join(",", srcList)}");
 //source:A,B,C,D,E,F,G
-Console.WriteLine($"proxy :{string.Join(",", pxyList)}");
-//proxy :a,b,c,d,e,f,g
+Console.WriteLine($"mirror:{string.Join(",", mrrList)}");
+//mirror:a,b,c,d,e,f,g
 
 srcList.Add('X');
 srcList.Move(1, 0);
@@ -70,11 +70,11 @@ srcList.Remove('F');
 
 Console.WriteLine($"source:{string.Join(",", srcList)}");
 //source:B,A,C,D,E,G,X
-Console.WriteLine($"proxy :{string.Join(",", pxyList)}");
-//proxy :b,a,c,d,e,g,x
+Console.WriteLine($"mirror:{string.Join(",", mrrList)}");
+//mirror:b,a,c,d,e,g,x
 
 //Unsubscribe from the collection change notifications
-pxyList.Dispose();
+mrrList.Dispose();
 ```
 `ObservableMirrorCollection<char,string>` can be used as an `IEnumerable<string>`.  
 
@@ -170,36 +170,36 @@ The following code applies filtering and sorting to the source collection.
 ```c#
 var rmd = new Random();
 var srcList = new ObservableCollection<int>(Enumerable.Range(0,5).Select(x=> rmd.Next(100)));
-var pxyList = srcList.ToObservableFilterSortMirror();
+var mrrList = srcList.ToObservableFilterSortMirror();
 
 Console.WriteLine($"source:{string.Join(",", srcList)}");
-Console.WriteLine($"proxy :{string.Join(",", pxyList)}");
+Console.WriteLine($"mirror:{string.Join(",", mrrList)}");
 //source:92,32,90,13,83
-//proxy :92,32,90,13,83
+//mirror:92,32,90,13,83
 
-pxyList.SortBy(x => x);
-Console.WriteLine($"proxy :{string.Join(",", pxyList)}");
-//proxy :13,32,83,90,92
+mrrList.SortBy(x => x);
+Console.WriteLine($"mirror:{string.Join(",", mrrList)}");
+//mirror:13,32,83,90,92
 
-pxyList.FilterBy(x => 30 < x);
-Console.WriteLine($"proxy :{string.Join(",", pxyList)}");
-//proxy :32,83,90,92
+mrrList.FilterBy(x => 30 < x);
+Console.WriteLine($"mirror:{string.Join(",", mrrList)}");
+//mirror:32,83,90,92
 
 
 srcList.Add(rmd.Next(100));//add element
-Console.WriteLine($"proxy :{string.Join(",", pxyList)}");
-//proxy :31,32,83,90,92
+Console.WriteLine($"mirror:{string.Join(",", mrrList)}");
+//mirror:31,32,83,90,92
 
-pxyList.ClearSorts();
-Console.WriteLine($"proxy :{string.Join(",", pxyList)}");
-//proxy :92,32,90,83,31
+mrrList.ClearSorts();
+Console.WriteLine($"mirror:{string.Join(",", mrrList)}");
+//mirror:92,32,90,83,31
 
-pxyList.ClearFilter();
-Console.WriteLine($"proxy :{string.Join(",", pxyList)}");
-//proxy :92,32,90,13,83,31
+mrrList.ClearFilter();
+Console.WriteLine($"mirror:{string.Join(",", mrrList)}");
+//mirror:92,32,90,13,83,31
 
 // after use
-pxyList.Dispose();
+mrrList.Dispose();
 ```
 
 The following code filters the collection using properties of its elements.
@@ -236,9 +236,9 @@ var srcList = new ObservableCollection<ItemData>() {
 	new ItemData(){Name = "Ivy", Number = 33, IsActive = false}
 };
 
-var pxyList = srcList.ToObservableFilterSortMirror();
-pxyList.FilterBy(x => x.IsActive && 30 < x.Number, x=>x.IsActive,x=>x.Number);
-foreach(var p in pxyList) {
+var mrrList = srcList.ToObservableFilterSortMirror();
+mrrList.FilterBy(x => x.IsActive && 30 < x.Number, x=>x.IsActive,x=>x.Number);
+foreach(var p in mrrList) {
 	Console.WriteLine(p);
 }
 /*
@@ -249,7 +249,7 @@ Name:Hank, Number:60, IsActive:True
 */
 
 srcList.First(x => x.Name == "Alice").IsActive = false;
-foreach(var p in pxyList) {
+foreach(var p in mrrList) {
 	Console.WriteLine(p);
 }
 /*
@@ -258,8 +258,8 @@ Name:Frank, Number:35, IsActive:True
 Name:Hank, Number:60, IsActive:True
 */
 
-pxyList.FilterProperty(x => x.IsActive);
-foreach(var p in pxyList) {
+mrrList.FilterProperty(x => x.IsActive);
+foreach(var p in mrrList) {
 	Console.WriteLine(p);
 }
 /*
@@ -270,7 +270,7 @@ Name:Hank, Number:60, IsActive:True
 */
 
 //after use
-pxyList.Dispose();
+mrrList.Dispose();
 ```
 
 ## ObservableCombinableCollection

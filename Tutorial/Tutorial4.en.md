@@ -37,7 +37,7 @@ public abstract class HierarchyWrapper<TSrc,TWrpr>
 
     /// <summary>Sets the collection to be exposed externally.</summary>
     /// <param name="children">A combinable collection wrapping each node of <see cref="SourceChildren"/>.</param>
-    protected virtual IEnumerable<TWrpr> SetupPublicChildCollection(CombinableChildrenProxyCollection<TWrpr> children)
+    protected virtual IEnumerable<TWrpr> SetupPublicChildCollection(CombinableMirroredChildrenCollection<TWrpr> children)
         => children;
 
     /// <summary>Handles processing of a decomposed child node.</summary>
