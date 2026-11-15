@@ -282,6 +282,8 @@ The classes can be broadly divided into three groups:
 
 These are the three groups.
 
+The resulting collections are `CombinableMirroredChildrenCollection` and `ObservableFilterSortMirrorCollection`.
+
 ## `ImitableCollection`, Which Allows Synchronization to Be Controlled
 It can be obtained by using the `ToImitable` extension method.
 

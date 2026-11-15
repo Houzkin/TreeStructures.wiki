@@ -283,6 +283,8 @@ protected virtual void Dispose(bool disposing) {
 
 の３つになります。
 
+最終的な成果物は`CombinableMirroredChildrenCollection`と`ObservableFilterSortMirrorCollection`です。
+
 ## 連動状態を指定できる`ImitableCollection`
 拡張メソッドの`ToImitable`にて取得できます。
 
