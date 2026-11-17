@@ -203,6 +203,138 @@ Console.WriteLine(dateTreeView.ToTreeDiagram(x => x.HasItem ? x.Item.ToString("y
       └ 2027/1/17
 */
 ```
+Here is an example of customizing the display of a tree so that it can be used in a `TreeView`.  
+
+The fiscal year starts in April, and nodes representing individual dates are displayed as leaf nodes.
+
+```c#
+public class DateViewModel : BindableTreeNodeWrapper<CategoryTree<DateTime, int>.Node, DateViewModel>, IComparable<DateViewModel> {
+	public DateViewModel(CategoryTree<DateTime, int>.Node sourceNode) : base(sourceNode) { }
+
+	protected override DateViewModel GenerateChild(CategoryTree<DateTime, int>.Node sourceChildNode) 
+		=> new DateViewModel(sourceChildNode);
+
+	protected override IEnumerable<DateViewModel> SetupPublicChildCollection(CombinableMirroredChildrenCollection<DateViewModel> children) {
+		var lst = children.ToObservableFilterSortMirror();
+		lst.FilterBy(x => !x.HasItem);
+		lst.SortBy(x => x);
+		return lst;
+	}
+	public int CompareTo(DateViewModel? other) 
+		=> this.Category.CompareTo(other?.Category);
+
+	public int Category => Source.Category;
+
+	public bool HasItem => Source.HasItem;
+
+	public string HeaderString {
+		get {
+			if (this.Source.HasItem) return this.Source.Item.ToString();
+			var str = this.Source.Depth() switch {
+				0 => string.Empty,
+				1 => $"FY{Source.Category}",
+				2 => toMonth(Source.Category > 12 ? Source.Category - 12 : Source.Category),
+				3 => Source.Category.ToString() + "th",
+				_ => Source.ToString()
+			};
+			return str;
+		}
+	}
+	string toMonth(int month) {
+		string str = month switch {
+			1 => "Jan.",
+			2 => "Feb.",
+			3 => "Mar.",
+			4 => "Apr.",
+			5 => "May",
+			6 => "Jun.",
+			7 => "Jul.",
+			8 => "Aug.",
+			9 => "Sep.",
+			10 => "Oct.",
+			11 => "Nov.",
+			12 => "Dec.",
+			_ => string.Empty,
+		};
+		return str;
+	}
+}
+```
+
+The calendar year and fiscal year are adjusted when categorizing the source tree.
+
+In the following code, January 2027 is treated as the 13th month of fiscal year 2026. The `DateViewModel` above then converts this category to `"Jan."` for display.
+
+For comparison, both the source tree and the tree represented by the view model are displayed below.
+
+```c#
+var dateTree = new CategoryTree<DateTime, int>(
+  x => x.Month < 4 ? x.Year - 1 : x.Year,
+  x => x.Month < 4 ? x.Month + 12 : x.Month,
+  x => x.Day);
+
+var datelist = new List<DateTime>() {
+  new(2026,8,23),
+  new(2026,8,15),
+  new(2026,2,5),
+  new(2026,4,5),
+  new(2027,1,27),
+  new(2027,5,18),
+  new(2025,11,30),
+};
+
+dateTree.Add(datelist);
+
+Console.WriteLine(dateTree.Root.ToTreeDiagram(x => x.HasItem ? x.Item.ToString("yyyy/MM/dd") : x.Category.ToString()));
+/*
+0
+├ 2026
+│ ├ 8
+│ │ ├ 23
+│ │ │ └ 2026/08/23
+│ │ └ 15
+│ │   └ 2026/08/15
+│ ├ 4
+│ │ └ 5
+│ │   └ 2026/04/05
+│ └ 13
+│   └ 27
+│     └ 2027/01/27
+├ 2025
+│ ├ 14
+│ │ └ 5
+│ │   └ 2026/02/05
+│ └ 11
+│   └ 30
+│     └ 2025/11/30
+└ 2027
+  └ 5
+    └ 18
+      └ 2027/05/18
+*/
+
+var dateTreeVm = new DateViewModel(dateTree.Root);
+Console.WriteLine(dateTreeVm.ToTreeDiagram(x => x.HeaderString));
+/*
+
+├ FY2025
+│ ├ Nov.
+│ │ └ 30th
+│ └ Feb.
+│   └ 5th
+├ FY2026
+│ ├ Apr.
+│ │ └ 5th
+│ ├ Aug.
+│ │ ├ 15th
+│ │ └ 23th
+│ └ Jan.
+│   └ 27th
+└ FY2027
+  └ May
+    └ 18th
+*/
+```
 ## ReactiveCategoryTree
 Monitors the specified properties and reclassifies items when those properties change.  
 [ReactiveCategoryTree.cs](https://github.com/Houzkin/TreeStructures/blob/master/src/TreeStructuresStd/Tree/CategoryTree.cs)
